@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "executable": "/home/shelter/ros2_ws/install/deta100_process/lib/deta100_process/deta100_process",
+  "received": 20,
+  "frame_id": "imu_link",
+  "level_residual_mps2": 0.0,
+  "wrap_mean_degrees": 180.0,
+  "yaw_variance_rad2": 0.00033846379976300664,
+  "gyro_flu": [
+    1.0,
+    -2.0,
+    -3.0
+  ]
+}

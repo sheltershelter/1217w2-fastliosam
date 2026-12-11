@@ -1,0 +1,28 @@
+[INFO] [1794900757.276201862] [local_planning]: [LocalPlanning]: map_flag = 0, path_flag = 0, odom_flag = 0
+[INFO] [1794900758.276525492] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 0, odom_flag = 1
+[INFO] [1794900759.376419638] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 0, odom_flag = 1
+[WARN] [1794900759.476440815] [local_planning]: [LocalPlanning]: replan: path_pdt is empty
+[WARN] [1794900759.576699680] [local_planning]: [LocalPlanning]: replan: new global path
+[INFO] [1794900759.676419542] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1794900760.376420055] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1794900760.676442887] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1794900761.476414520] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1794900761.676467218] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1794900762.476629575] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1794900762.676593133] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1794900763.576392578] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1794900763.776423234] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1794900764.576393571] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[WARN] [1794900764.676491958] [local_planning]: [LocalPlanning]: stale input: map=0.013s odom=0.593s TF=0.513s
+[WARN] [1794900765.176401254] [local_planning]: [LocalPlanning]: replan: path_pdt is empty
+[INFO] [1794900765.276421599] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1794900765.576394868] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1794900766.276494862] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1794900766.576527133] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1794900767.276574601] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1794900767.676410693] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1794900768.376846992] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1794900768.776386794] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1794900769.476585502] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1794900769.776604171] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1794900770.377870801] [rclcpp]: signal_handler(SIGINT/SIGTERM)

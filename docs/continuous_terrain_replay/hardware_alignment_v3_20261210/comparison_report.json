@@ -1,0 +1,506 @@
+{
+  "bag": "/home/shelter/data/bags/stage4_w2_flat_20261209_1030",
+  "driving_window_s": [
+    2,
+    57
+  ],
+  "replan_window_s": [
+    24.9,
+    25.5
+  ],
+  "ros_domain_id": 198,
+  "use_sim_time": true,
+  "shared_yaml": "/home/shelter/ros2_ws/src/common/config/scout_mini_continuous_trial.yaml",
+  "open_loop": true,
+  "paired_map_frames_total": 818,
+  "audit_scope": "Ideal 1x arrival-time reconstruction, with recorded NDT/wheel and live map arrivals. Timing and continuity gates only; no assertion of INS fallback or obstacle recovery authorization.",
+  "map_roi_y_m": [
+    -1,
+    1
+  ],
+  "runs": {
+    "baseline_w2": {
+      "controller": {
+        "metric_frames": 1100,
+        "tracking_frames": 1087,
+        "blocked_frames": 13,
+        "waiting_frames": 0,
+        "reached_frames": 0,
+        "cmd_vel_frames": 1100,
+        "brake_true_frames": 13,
+        "stop_reasons": {
+          "planner navigation permission unavailable": 13
+        },
+        "limits": {
+          "angular_acceleration": 140,
+          "steering_attenuation": 334,
+          "linear_deceleration": 21,
+          "terrain_preview": 1087,
+          "linear_acceleration": 434,
+          "obstacle_approach": 1076,
+          "angular_max": 38,
+          "protection_stop": 13
+        },
+        "cmd_v_p10_p50_p90_max": [
+          0.1117322107,
+          0.300000012,
+          0.300000012,
+          0.300000012
+        ],
+        "cmd_v_le_012_pct": 10.454545454545453,
+        "cmd_v_ge_040_pct": 0.0,
+        "abs_cmd_w_p50_p90_max": [
+          0.06330318134999999,
+          0.21078302680000008,
+          0.3
+        ],
+        "w_zero_pct": 1.2727272727272727,
+        "w_micro_pct": 26.636363636363637,
+        "w_effective_pct": 57.81818181818181,
+        "tracking_only_w_zero_pct": 0.09199632014719411,
+        "tracking_only_w_micro_pct": 26.954921803127874,
+        "tracking_only_w_effective_pct": 58.50965961361545,
+        "max_abs_dw_dt": 4.272643734796267,
+        "max_tracking_abs_dw_dt": 0.37341033618730024,
+        "tracking_only_w_frames": 1087
+      },
+      "planner": {
+        "profile_frames": 552,
+        "empty": 9,
+        "replan_window_empty": 6,
+        "empty_excl_replan": 3,
+        "empty_times": [
+          24.960888562,
+          24.960888562,
+          25.060869489,
+          25.160817934,
+          25.260739162,
+          25.360651914,
+          44.462782632,
+          45.656238476,
+          56.958224895
+        ],
+        "speed_030_pct": 100.0,
+        "target_v_p10_p50_p90_max": [
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        "offset_frames_26_57s": 307,
+        "abs_offset_mean": 0.38306195736320514,
+        "zero_offset_pct": 30.944625407166125,
+        "offset_switches": 23
+      },
+      "map": {
+        "all_frames": 818,
+        "paired_driving": {
+          "frames": 548,
+          "front_unknown_mean": 82.42518248175182,
+          "near_unknown_mean": 44.48357664233577
+        },
+        "paired_26_29s": {
+          "frames": 30,
+          "front_unknown_mean": 81.33333333333333,
+          "near_unknown_mean": 45.5
+        }
+      },
+      "node_commands": {
+        "grid_cost_map": [
+          "/home/shelter/.cache/scout-continuous-w2/install/grid_cost_map/lib/grid_cost_map/build_cost_map",
+          "--ros-args",
+          "--params-file",
+          "/home/shelter/.cache/scout-continuous-w2/install/grid_cost_map/share/grid_cost_map/config/legacy_terrain_filters.yaml",
+          "--params-file",
+          "/home/shelter/ros2_ws/src/common/config/scout_mini_continuous_trial.yaml",
+          "-p",
+          "use_sim_time:=true",
+          "-p",
+          "enable_temporal_ground_prior:=false"
+        ],
+        "local_planning": [
+          "/home/shelter/.cache/scout-continuous-w2/install/local_planning/lib/local_planning/local_planning",
+          "--ros-args",
+          "--params-file",
+          "/home/shelter/ros2_ws/src/common/config/scout_mini_continuous_trial.yaml",
+          "-p",
+          "use_sim_time:=true",
+          "-p",
+          "rear_collision_circle_spacing:=0.12",
+          "-p",
+          "terrain_reaction_time_sec:=0.30"
+        ],
+        "tracking": [
+          "/home/shelter/.cache/scout-continuous-w2/install/tracking/lib/tracking/main_path_follow",
+          "--ros-args",
+          "--params-file",
+          "/home/shelter/ros2_ws/src/common/config/scout_mini_continuous_trial.yaml",
+          "-p",
+          "use_sim_time:=true"
+        ]
+      },
+      "bag_command": [
+        "ros2",
+        "bag",
+        "play",
+        "/home/shelter/data/bags/stage4_w2_flat_20261209_1030",
+        "--clock",
+        "100",
+        "--rate",
+        "1.0",
+        "--topics",
+        "/ndt_out/ins_pose_guess_marker",
+        "/ndt_out/ndt_pose",
+        "/global_planning/replan_speed_limit",
+        "/global_planning/path",
+        "/gnss_origin",
+        "/gnss",
+        "/auxiliary_info",
+        "/chassis/measured_twist",
+        "/all_lidars_preprocessed_ground_ros",
+        "/processed_map",
+        "/ins/bytes",
+        "/chassis/state",
+        "/all_lidars_preprocessed_without_ground_ros",
+        "/all_lidars_preprocessed_ros",
+        "/ins/raw",
+        "/odom_by_imu_gnss",
+        "/all_lidars_preprocessed_ndt_ros",
+        "/tf_static",
+        "/rslidar_points_fairy",
+        "/odom_by_imu_gnss_init",
+        "/imu/raw_data",
+        "/robot_description",
+        "/tf"
+      ],
+      "bag_returncode": 0,
+      "early_node_exit": false,
+      "node_returncodes": {
+        "grid_cost_map": -11,
+        "local_planning": 0,
+        "tracking": 0
+      },
+      "goals": [
+        [
+          1796783441942574388,
+          1796783340111003394,
+          17.51893234252929,
+          1.602928638458252
+        ]
+      ],
+      "path_outputs": 786
+    },
+    "hw_aligned_v3": {
+      "controller": {
+        "metric_frames": 1100,
+        "tracking_frames": 1090,
+        "blocked_frames": 10,
+        "waiting_frames": 0,
+        "reached_frames": 0,
+        "cmd_vel_frames": 1100,
+        "brake_true_frames": 10,
+        "stop_reasons": {
+          "planner navigation permission unavailable": 10
+        },
+        "limits": {
+          "terrain_preview": 1046,
+          "linear_acceleration": 498,
+          "obstacle_approach": 1012,
+          "linear_deceleration": 49,
+          "protection_stop": 10,
+          "angular_acceleration": 151,
+          "steering_attenuation": 19,
+          "angular_max": 12,
+          "steering_hard_cap": 1
+        },
+        "cmd_v_p10_p50_p90_max": [
+          0.300000012,
+          0.3247112895,
+          0.3814307429,
+          0.418458139
+        ],
+        "cmd_v_le_012_pct": 1.6363636363636365,
+        "cmd_v_ge_040_pct": 3.3636363636363638,
+        "abs_cmd_w_p50_p90_max": [
+          0.0,
+          0.08258344027,
+          0.3
+        ],
+        "w_zero_pct": 50.90909090909091,
+        "w_micro_pct": 16.818181818181817,
+        "w_effective_pct": 17.545454545454543,
+        "tracking_only_w_zero_pct": 50.45871559633027,
+        "tracking_only_w_micro_pct": 16.972477064220186,
+        "tracking_only_w_effective_pct": 17.706422018348626,
+        "max_abs_dw_dt": 3.1935154932110588,
+        "max_tracking_abs_dw_dt": 0.3759985110458963,
+        "tracking_only_w_frames": 1090
+      },
+      "planner": {
+        "profile_frames": 553,
+        "empty": 8,
+        "replan_window_empty": 6,
+        "empty_excl_replan": 2,
+        "empty_times": [
+          24.993614557,
+          25.00375266,
+          25.10378305,
+          25.203867708,
+          25.304072916,
+          25.394036891,
+          44.500173925,
+          56.997935222
+        ],
+        "speed_030_pct": 40.0,
+        "target_v_p10_p50_p90_max": [
+          0.3,
+          0.32662492441064434,
+          0.36758496097252563,
+          0.4193505625472641
+        ],
+        "offset_frames_26_57s": 309,
+        "abs_offset_mean": 0.14498384707648132,
+        "zero_offset_pct": 63.75404530744336,
+        "offset_switches": 23
+      },
+      "map": {
+        "all_frames": 818,
+        "paired_driving": {
+          "frames": 548,
+          "front_unknown_mean": 5.105839416058394,
+          "near_unknown_mean": 3.3047445255474455
+        },
+        "paired_26_29s": {
+          "frames": 30,
+          "front_unknown_mean": 0.0,
+          "near_unknown_mean": 0.0
+        }
+      },
+      "node_commands": {
+        "grid_cost_map": [
+          "/home/shelter/.cache/scout-lattice-fix/install/grid_cost_map/lib/grid_cost_map/build_cost_map",
+          "--ros-args",
+          "--params-file",
+          "/home/shelter/.cache/scout-continuous-w2/install/grid_cost_map/share/grid_cost_map/config/legacy_terrain_filters.yaml",
+          "--params-file",
+          "/home/shelter/ros2_ws/src/common/config/scout_mini_continuous_trial.yaml",
+          "-p",
+          "use_sim_time:=true",
+          "-p",
+          "enable_temporal_ground_prior:=true",
+          "-p",
+          "temporal_ground_window_sec:=15.0",
+          "-p",
+          "temporal_hard_window_sec:=2.0",
+          "-p",
+          "temporal_ground_max_age_sec:=0.50",
+          "-p",
+          "terrain_prior_tf_max_staleness_sec:=0.25",
+          "-p",
+          "global_prior_allow_single_return:=true",
+          "-p",
+          "terrain_height_dead_m:=0.03"
+        ],
+        "local_planning": [
+          "/home/shelter/.cache/scout-lattice-fix/install/local_planning/lib/local_planning/local_planning",
+          "--ros-args",
+          "--params-file",
+          "/home/shelter/ros2_ws/src/common/config/scout_mini_continuous_trial.yaml",
+          "-p",
+          "use_sim_time:=true",
+          "-p",
+          "rear_collision_circle_spacing:=0.12",
+          "-p",
+          "terrain_reaction_time_sec:=0.42",
+          "-p",
+          "terrain_unknown_fraction_threshold:=0.25",
+          "-p",
+          "terrain_offset_weight:=0.9",
+          "-p",
+          "fallback_ndt_timeout_sec:=0.55",
+          "-p",
+          "fallback_map_timeout_sec:=0.50"
+        ],
+        "tracking": [
+          "/home/shelter/.cache/scout-lattice-fix/install/tracking/lib/tracking/main_path_follow",
+          "--ros-args",
+          "--params-file",
+          "/home/shelter/ros2_ws/src/common/config/scout_mini_continuous_trial.yaml",
+          "-p",
+          "use_sim_time:=true",
+          "-p",
+          "angular_deadband_radps:=0.03",
+          "-p",
+          "skid_steer_angular_gain:=1.6",
+          "-p",
+          "w_threshold_gentle_turn:=0.22",
+          "-p",
+          "w_threshold_sharp_turn:=0.30",
+          "-p",
+          "turn_linear_limit:=0.25",
+          "-p",
+          "Q_Set:=[1.5, 1.5, 3.0]"
+        ]
+      },
+      "bag_command": [
+        "ros2",
+        "bag",
+        "play",
+        "/home/shelter/data/bags/stage4_w2_flat_20261209_1030",
+        "--clock",
+        "100",
+        "--rate",
+        "1.0",
+        "--topics",
+        "/ndt_out/ins_pose_guess_marker",
+        "/ndt_out/ndt_pose",
+        "/global_planning/replan_speed_limit",
+        "/global_planning/path",
+        "/gnss_origin",
+        "/gnss",
+        "/auxiliary_info",
+        "/chassis/measured_twist",
+        "/all_lidars_preprocessed_ground_ros",
+        "/processed_map",
+        "/ins/bytes",
+        "/chassis/state",
+        "/all_lidars_preprocessed_without_ground_ros",
+        "/all_lidars_preprocessed_ros",
+        "/ins/raw",
+        "/odom_by_imu_gnss",
+        "/all_lidars_preprocessed_ndt_ros",
+        "/tf_static",
+        "/rslidar_points_fairy",
+        "/odom_by_imu_gnss_init",
+        "/imu/raw_data",
+        "/robot_description",
+        "/tf"
+      ],
+      "bag_returncode": 0,
+      "early_node_exit": false,
+      "node_returncodes": {
+        "grid_cost_map": 0,
+        "local_planning": 0,
+        "tracking": 0
+      },
+      "goals": [
+        [
+          1796783441944444905,
+          1796783340111003394,
+          17.51893234252929,
+          1.602928638458252
+        ]
+      ],
+      "path_outputs": 793
+    }
+  },
+  "continuity": {
+    "baseline_w2": {
+      "old_thresholds": {
+        "ndt_accepted": 483,
+        "messages_confirmed_and_fresh": 425,
+        "driving_ticks": 550,
+        "ndt_fresh_and_confirmed_ticks": 402,
+        "resume_map_and_ndt_ticks": 371,
+        "fallback_map_and_ndt_ticks": 402,
+        "resume_freshness_and_stationary_ticks": 58,
+        "fallback_freshness_and_wheel_ticks": 402,
+        "ndt_limit_s": 0.35,
+        "resume_map_limit_s": 0.3,
+        "fallback_map_limit_s": 0.35,
+        "ndt_messages": 511,
+        "resets_by_reason": {
+          "header_gap": 28
+        },
+        "resets_total": 28,
+        "ndt_messages_confirmed_and_fresh_pct": 83.17025440313111,
+        "ndt_fresh_and_confirmed_pct": 73.0909090909091,
+        "resume_map_and_ndt_pct": 67.45454545454545,
+        "fallback_map_and_ndt_pct": 73.0909090909091,
+        "resume_freshness_and_stationary_pct": 10.545454545454545,
+        "fallback_freshness_and_wheel_pct": 73.0909090909091
+      },
+      "new_thresholds": {
+        "ndt_accepted": 506,
+        "messages_confirmed_and_fresh": 494,
+        "driving_ticks": 550,
+        "ndt_fresh_and_confirmed_ticks": 528,
+        "resume_map_and_ndt_ticks": 528,
+        "fallback_map_and_ndt_ticks": 528,
+        "resume_freshness_and_stationary_ticks": 84,
+        "fallback_freshness_and_wheel_ticks": 528,
+        "ndt_limit_s": 0.55,
+        "resume_map_limit_s": 0.5,
+        "fallback_map_limit_s": 0.5,
+        "ndt_messages": 511,
+        "resets_by_reason": {
+          "header_gap": 5
+        },
+        "resets_total": 5,
+        "ndt_messages_confirmed_and_fresh_pct": 96.67318982387475,
+        "ndt_fresh_and_confirmed_pct": 96.0,
+        "resume_map_and_ndt_pct": 96.0,
+        "fallback_map_and_ndt_pct": 96.0,
+        "resume_freshness_and_stationary_pct": 15.272727272727273,
+        "fallback_freshness_and_wheel_pct": 96.0
+      }
+    },
+    "hw_aligned_v3": {
+      "old_thresholds": {
+        "ndt_accepted": 483,
+        "messages_confirmed_and_fresh": 425,
+        "driving_ticks": 550,
+        "ndt_fresh_and_confirmed_ticks": 402,
+        "resume_map_and_ndt_ticks": 370,
+        "fallback_map_and_ndt_ticks": 402,
+        "resume_freshness_and_stationary_ticks": 58,
+        "fallback_freshness_and_wheel_ticks": 402,
+        "ndt_limit_s": 0.35,
+        "resume_map_limit_s": 0.3,
+        "fallback_map_limit_s": 0.35,
+        "ndt_messages": 511,
+        "resets_by_reason": {
+          "header_gap": 28
+        },
+        "resets_total": 28,
+        "ndt_messages_confirmed_and_fresh_pct": 83.17025440313111,
+        "ndt_fresh_and_confirmed_pct": 73.0909090909091,
+        "resume_map_and_ndt_pct": 67.27272727272727,
+        "fallback_map_and_ndt_pct": 73.0909090909091,
+        "resume_freshness_and_stationary_pct": 10.545454545454545,
+        "fallback_freshness_and_wheel_pct": 73.0909090909091
+      },
+      "new_thresholds": {
+        "ndt_accepted": 506,
+        "messages_confirmed_and_fresh": 494,
+        "driving_ticks": 550,
+        "ndt_fresh_and_confirmed_ticks": 528,
+        "resume_map_and_ndt_ticks": 528,
+        "fallback_map_and_ndt_ticks": 528,
+        "resume_freshness_and_stationary_ticks": 84,
+        "fallback_freshness_and_wheel_ticks": 528,
+        "ndt_limit_s": 0.55,
+        "resume_map_limit_s": 0.5,
+        "fallback_map_limit_s": 0.5,
+        "ndt_messages": 511,
+        "resets_by_reason": {
+          "header_gap": 5
+        },
+        "resets_total": 5,
+        "ndt_messages_confirmed_and_fresh_pct": 96.67318982387475,
+        "ndt_fresh_and_confirmed_pct": 96.0,
+        "resume_map_and_ndt_pct": 96.0,
+        "fallback_map_and_ndt_pct": 96.0,
+        "resume_freshness_and_stationary_pct": 15.272727272727273,
+        "fallback_freshness_and_wheel_pct": 96.0
+      }
+    }
+  },
+  "verification": {
+    "tracking_more_than_500_each": true,
+    "v3_empty_frames_at_most_3": false,
+    "v3_empty_excl_replan_at_most_3": true,
+    "v3_empty_no_regression": true,
+    "brake_true_delta": -3
+  }
+}

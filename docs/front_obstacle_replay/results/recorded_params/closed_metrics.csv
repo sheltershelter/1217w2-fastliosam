@@ -1,0 +1,5 @@
+scene,mode,plan_frames,closed_ticks,end,end_time,first_detection_s,first_detection_time,detection_frames,first_noncentral_candidate_s,first_noncentral_candidate_time,first_candidate_difference_s,first_candidate_difference_time,signed_candidate_m,fixed_candidate_m,pose_difference_at_first_candidate_m,first_brake_s,first_brake_time,brake_ticks,brake_command_duration_s,minimum_clearance_m,minimum_clearance_s,clear_reference_clearance_m,max_feedback_error
+bollard,fixed,58,115,window_end,13:59:27.000,,,0,0.0,13:59:21.300,,,,,,1.6,13:59:22.900,83,4.15,1.8995416635790876,1.6,,0.0
+bollard,speed,58,115,window_end,13:59:27.000,0.4,13:59:21.700,5,0.0,13:59:21.300,,,,,,1.6,13:59:22.900,83,4.15,1.8995416635790876,1.6,,0.0
+bollard,swept,58,115,window_end,13:59:27.000,0.4,13:59:21.700,5,0.0,13:59:21.300,,,,,,1.6,13:59:22.900,83,4.15,1.8995416635790876,1.6,,0.0
+bollard,terrain,58,115,window_end,13:59:27.000,,,0,0.0,13:59:21.300,,,,,,1.6,13:59:22.900,83,4.15,1.8995416635790876,1.6,,0.0

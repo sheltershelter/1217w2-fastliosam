@@ -1,0 +1,45 @@
+[WARN] [1796267485.518388088] [tf2_buffer]: Detected time source change. Clearing TF buffer.
+[WARN] [1796267485.518445131] [tf2_buffer]: Detected time source change. Clearing TF buffer.
+[INFO] [1796267485.523230733] [path_follow]: Goal received in frame [map]: x=19.329 y=-29.178
+[INFO] [1796267485.544684073] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[WARN] [1796267485.544714261] [local_planning]: [LocalPlanning]: replan: path_pdt is empty
+[INFO] [1796267485.548162363] [path_follow]: [4] cmd_v = 0.025 ; cmd_w = 0.036
+[WARN] [1796267485.573630630] [local_planning]: [LocalPlanning]: replan: new global path
+[INFO] [1796267485.602735476] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1796267485.614055396] [path_follow]: [4] cmd_v = 0.150 ; cmd_w = 0.042
+[INFO] [1796267485.695780256] [path_follow]: [4] cmd_v = 0.275 ; cmd_w = 0.044
+[INFO] [1796267485.770424851] [path_follow]: [4] cmd_v = 0.400 ; cmd_w = 0.044
+[INFO] [1796267485.846707798] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796267485.850044063] [path_follow]: [4] cmd_v = 0.525 ; cmd_w = 0.055
+[INFO] [1796267485.907545966] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1796267485.918639054] [path_follow]: [4] cmd_v = 0.650 ; cmd_w = 0.081
+[WARN] [1796267485.967186981] [local_planning]: [LocalPlanning]: replan: path_pdt should be updated
+[INFO] [1796267485.999697201] [path_follow]: [4] cmd_v = 0.775 ; cmd_w = -0.019
+[INFO] [1796267486.067983682] [path_follow]: [4] cmd_v = 0.900 ; cmd_w = 0.079
+[WARN] [1796267486.085848061] [local_planning]: [LocalPlanning]: replan: path_pdt should be updated
+[INFO] [1796267486.152311930] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[WARN] [1796267486.152347647] [local_planning]: [LocalPlanning]: replan: path_pdt should be updated
+[INFO] [1796267486.155805510] [path_follow]: [4] cmd_v = 1.025 ; cmd_w = -0.121
+[INFO] [1796267486.215491995] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1796267486.226727799] [path_follow]: [4] cmd_v = 1.150 ; cmd_w = -0.151
+[INFO] [1796267486.305592066] [path_follow]: [4] cmd_v = 1.275 ; cmd_w = -0.053
+[WARN] [1796267486.331245313] [local_planning]: [LocalPlanning]: replan: path_pdt should be updated
+[INFO] [1796267486.371513424] [path_follow]: [4] cmd_v = 1.400 ; cmd_w = -0.202
+[WARN] [1796267486.418614184] [local_planning]: [LocalPlanning]: replan: path_pdt should be updated
+[INFO] [1796267486.448768409] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796267486.452127355] [path_follow]: [4] cmd_v = 1.470 ; cmd_w = -0.402
+[INFO] [1796267486.510506391] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1796267486.522049219] [path_follow]: [4] cmd_v = 1.323 ; cmd_w = -0.428
+[WARN] [1796267486.541155350] [local_planning]: [LocalPlanning]: replan: path_pdt should be updated
+[INFO] [1796267486.602598105] [path_follow]: [4] cmd_v = 1.258 ; cmd_w = -0.420
+[WARN] [1796267486.657246998] [local_planning]: [LocalPlanning]: replan: path_pdt should be updated
+[INFO] [1796267486.668891310] [path_follow]: [4] cmd_v = 1.275 ; cmd_w = -0.462
+[INFO] [1796267486.746459495] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796267486.749731923] [path_follow]: [4] cmd_v = 1.149 ; cmd_w = -0.351
+[WARN] [1796267486.777345489] [local_planning]: [LocalPlanning]: replan: path_pdt should be updated
+[INFO] [1796267486.808955545] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1796267486.820728837] [path_follow]: [4] cmd_v = 0.999 ; cmd_w = -0.475
+[WARN] [1796267486.875490838] [local_planning]: [LocalPlanning]: replan: path_pdt should be updated
+[INFO] [1796267486.908538759] [path_follow]: [4] cmd_v = 0.904 ; cmd_w = -0.515
+[WARN] [1796267486.968343443] [local_planning]: [LocalPlanning]: replan: path_pdt should be updated
+[INFO] [1796267486.980290624] [path_follow]: [4] cmd_v = 0.754 ; cmd_w = -0.505

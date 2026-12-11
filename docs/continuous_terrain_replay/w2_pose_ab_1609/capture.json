@@ -1,0 +1,45 @@
+{
+  "counts": {
+    "relay_scans": 476,
+    "relay_finite_points": 29778041,
+    "received_registered_scans": 473,
+    "frames": {
+      "fast": 473,
+      "ins": 4761,
+      "lego": 119
+    }
+  },
+  "level": {
+    "samples": 151,
+    "mean_acc_m_s2": [
+      0.16621736968984663,
+      -0.0556665519511463,
+      9.710112427086232
+    ],
+    "az_std_m_s2": 0.0019263336768040318,
+    "ins_stationary_speed_max_m_s": 0.02406834496666878,
+    "pitch_deg": -0.9806752845833941,
+    "roll_deg": -0.32846412134206865,
+    "level_angle_deg": 1.0342157207080722,
+    "rotation": [
+      [
+        0.999853523428776,
+        4.905531640212218e-05,
+        -0.01711517690933752
+      ],
+      [
+        4.905531640212218e-05,
+        0.9999835712698133,
+        0.005731909284537879
+      ],
+      [
+        0.01711517690933752,
+        -0.005731909284537879,
+        0.9998370946985893
+      ]
+    ]
+  },
+  "playback_rate": 0.5,
+  "point_time": "Estimated relative seconds = firing-row index × 0.1 s / frame row count. The recorded 48 s cloud has no native per-point timestamp.",
+  "scope": "Offline replay of the recorded scan and IMU stream; no live-rate or surveyed accuracy validation."
+}

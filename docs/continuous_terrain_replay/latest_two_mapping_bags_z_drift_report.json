@@ -1,0 +1,146 @@
+{
+  "runs": [
+    {
+      "bag": "mapping_2026-12-09_1558",
+      "active_duration_s": 258.85842061042786,
+      "moving_duration_s": 45.671234130859375,
+      "slam_xy_length_m": 49.335292930303524,
+      "ins_xy_length_m": 47.282047093162156,
+      "xy_length_rel_diff_pct": 4.342548521843304,
+      "speed_moving_mean_m_s": 1.0203132808924558,
+      "speed_moving_max_m_s": 1.5725271859678716,
+      "slam_z_end_cm": -50.06929043904643,
+      "slam_z_min_cm": -51.55330548919432,
+      "ins_z_end_cm": 9.49732776223209,
+      "laser_z_end_cm": 194.22946469302588,
+      "laser_z_max_cm": 367.9167422939763,
+      "slam_minus_ins_end_cm": -59.56661820127852,
+      "slam_minus_ins_max_abs_cm": 61.063455790112684,
+      "slam_minus_ins_rms_cm": 50.301071691087564,
+      "slam_minus_ins_end_cm_per_10m": 12.073834908698908,
+      "leg2_breakdown": {
+        "xy_length_m": 25.791703388766418,
+        "slam_z_change_cm": -45.061697201497886,
+        "ins_z_change_cm": 0.9997160928474719,
+        "dz_change_cm": -46.06141329434536,
+        "dz_rate_cm_per_10m": 17.85900395954748,
+        "mean_speed_m_s": 0.12622550585240086,
+        "max_speed_m_s": 1.5725271859678716
+      },
+      "imu_moving": {
+        "roll_std_deg": 1.0192509375892262,
+        "roll_p99_abs_deg": 2.8336211296074034,
+        "pitch_std_deg": 0.8749677923127892,
+        "pitch_p99_abs_deg": 2.5919307558910893,
+        "az_std_m_s2": 0.5880608940088948
+      },
+      "dynamic_filter": {
+        "moving_dyn_ratio_p50_pct": 40.198836393413195,
+        "moving_dyn_ratio_p95_pct": 60.43195608948546,
+        "moving_dyn_ratio_max_pct": 75.316002310803,
+        "stationary_dyn_ratio_p50_pct": 0.12458552969277199
+      },
+      "raw_lidar_max_dt_s": 0.5379073619842529,
+      "rosout_warn_count": 3,
+      "pcd": {
+        "points": 61588,
+        "road_cells": 1487,
+        "road_multi_cells": 631,
+        "road_multi_dz_cm": {
+          "n": 631,
+          "min": 0.0023381550075307622,
+          "max": 28.710037098907115,
+          "p50": 2.8882464522774374,
+          "p90": 11.79033269047248,
+          "p95": 14.146895607091253,
+          "p99": 20.622762193909526
+        },
+        "thresholds": {
+          "0.15": {
+            "raw_corridor_raw": 66,
+            "raw_corridor_confirmed": 48,
+            "road_raw": 25,
+            "road_confirmed": 14
+          },
+          "0.20": {
+            "raw_corridor_raw": 42,
+            "raw_corridor_confirmed": 26,
+            "road_raw": 10,
+            "road_confirmed": 3
+          }
+        }
+      }
+    },
+    {
+      "bag": "mapping_2026-12-09_1609",
+      "active_duration_s": 161.48335599899292,
+      "moving_duration_s": 41.98077917098999,
+      "slam_xy_length_m": 45.15184710961802,
+      "ins_xy_length_m": 44.61971112065804,
+      "xy_length_rel_diff_pct": 1.1926029451894202,
+      "speed_moving_mean_m_s": 1.0594516365347073,
+      "speed_moving_max_m_s": 1.4572490166560976,
+      "slam_z_end_cm": -44.41488244617156,
+      "slam_z_min_cm": -47.843626986228024,
+      "ins_z_end_cm": -0.34988457818008745,
+      "laser_z_end_cm": 685.0429022691542,
+      "laser_z_max_cm": 686.364643698069,
+      "slam_minus_ins_end_cm": -44.06499786799147,
+      "slam_minus_ins_max_abs_cm": 47.54735359105303,
+      "slam_minus_ins_rms_cm": 25.308358287938194,
+      "slam_minus_ins_end_cm_per_10m": 9.759290192716163,
+      "leg2_breakdown": {
+        "xy_length_m": 24.1929912982647,
+        "slam_z_change_cm": -34.04555091578995,
+        "ins_z_change_cm": -11.36604982413629,
+        "dz_change_cm": -22.679501091653663,
+        "dz_rate_cm_per_10m": 9.374409642878845,
+        "mean_speed_m_s": 0.4230823067852768,
+        "max_speed_m_s": 1.4572490166560976
+      },
+      "imu_moving": {
+        "roll_std_deg": 1.5882869318179589,
+        "roll_p99_abs_deg": 5.638325121524622,
+        "pitch_std_deg": 0.9880955594224938,
+        "pitch_p99_abs_deg": 2.779193980206071,
+        "az_std_m_s2": 0.6108074071275348
+      },
+      "dynamic_filter": {
+        "moving_dyn_ratio_p50_pct": 37.72967922765494,
+        "moving_dyn_ratio_p95_pct": 68.12563542105798,
+        "moving_dyn_ratio_max_pct": 79.87850985532087,
+        "stationary_dyn_ratio_p50_pct": 0.26218436791534616
+      },
+      "raw_lidar_max_dt_s": 0.12560319900512695,
+      "rosout_warn_count": 0,
+      "pcd": {
+        "points": 50913,
+        "road_cells": 1344,
+        "road_multi_cells": 527,
+        "road_multi_dz_cm": {
+          "n": 527,
+          "min": 0.005518514624081039,
+          "max": 35.20000689811996,
+          "p50": 3.1286597894651544,
+          "p90": 21.75860906636875,
+          "p95": 28.425576084834205,
+          "p99": 32.477689611105816
+        },
+        "thresholds": {
+          "0.15": {
+            "raw_corridor_raw": 137,
+            "raw_corridor_confirmed": 93,
+            "road_raw": 63,
+            "road_confirmed": 45
+          },
+          "0.20": {
+            "raw_corridor_raw": 117,
+            "raw_corridor_confirmed": 79,
+            "road_raw": 55,
+            "road_confirmed": 40
+          }
+        }
+      }
+    }
+  ]
+}

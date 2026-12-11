@@ -1,0 +1,112 @@
+{
+  "stage": 2,
+  "deployment": "isolated build only; normal workspace install remains at Stage 1",
+  "vehicle_started": false,
+  "acceptance": {
+    "T2-1": {
+      "points": 1,
+      "baseline_m": 0,
+      "rmse_m": null,
+      "max_stamp_skew_s": 0.075,
+      "calibration_valid": false,
+      "service": "Saved PCD for manual RViz localization only: not enough time-paired GNSS/map points"
+    },
+    "T2-2": {
+      "online": {
+        "points": 26,
+        "baseline_m": 52.50152378741021,
+        "rmse_m": 1.208230227970294e-10,
+        "max_stamp_skew_s": 0.045,
+        "calibration_valid": true,
+        "service": "Saved PCD with valid GNSS/map calibration"
+      },
+      "recorder": {
+        "points": 26,
+        "baseline_m": 52.50152378741021,
+        "rmse_m": 1.208230227970294e-10,
+        "max_stamp_skew_s": 0.045,
+        "calibration_valid": true,
+        "service": "Saved PCD with valid GNSS/map calibration"
+      },
+      "bad_stamp": {
+        "points": 1,
+        "baseline_m": 0,
+        "rmse_m": null,
+        "max_stamp_skew_s": 0.025,
+        "calibration_valid": false,
+        "service": "Saved PCD for manual RViz localization only: not enough time-paired GNSS/map points"
+      },
+      "new_config_reader": {
+        "xy_error_m": 1.572653969587286e-10,
+        "yaw_error_deg": 1.0661219292265707e-11
+      }
+    },
+    "T2-3": {
+      "short": {
+        "points": 1,
+        "baseline_m": 0,
+        "rmse_m": null,
+        "max_stamp_skew_s": 0.025,
+        "calibration_valid": false,
+        "service": "Saved PCD for manual RViz localization only: not enough time-paired GNSS/map points"
+      },
+      "no_origin": {
+        "service": "Saved PCD for manual RViz localization only: GNSS origin unavailable",
+        "metadata_file_written": false,
+        "ndt_scans_until_pose_tf": 1
+      },
+      "strict_no_origin": "GNSS origin unavailable"
+    },
+    "T2-4": {
+      "acceptance_passed": false,
+      "reason": "All four bag holdouts exceeded the 0.50 m horizontal limit. The recorded NDT pose is a replay reference, not an independently surveyed control point.",
+      "fit_method": "Use first time-paired track samples with 2 m minimum SLAM spacing, GNSS/SLAM ratio 0.7–1.3, skew at most 0.10 s, and 12 m fit span. Compare against subsequent points 15–30 m from the map origin.",
+      "thresholds": {
+        "yaw_deg": 2.0,
+        "horizontal_m": 0.5
+      },
+      "bags": {
+        "navigation_20261126_135544_342810": {
+          "fit_points": 7,
+          "calibration_yaw_deg": -96.406,
+          "fit_rmse_m": 0.176,
+          "held_out_points": 1790,
+          "held_out_fit_yaw_difference_deg": 0.37,
+          "held_out_xy_p50_m": 0.343,
+          "held_out_xy_p95_m": 0.844,
+          "held_out_xy_max_m": 0.998
+        },
+        "navigation_20261202_142035_639261": {
+          "fit_points": 7,
+          "calibration_yaw_deg": -93.091,
+          "fit_rmse_m": 0.313,
+          "held_out_points": 487,
+          "held_out_fit_yaw_difference_deg": 3.213,
+          "held_out_xy_p50_m": 1.262,
+          "held_out_xy_p95_m": 2.418,
+          "held_out_xy_max_m": 2.599
+        },
+        "navigation_20261202_141110_392659": {
+          "fit_points": 6,
+          "calibration_yaw_deg": -99.054,
+          "fit_rmse_m": 1.151,
+          "held_out_points": 332,
+          "held_out_fit_yaw_difference_deg": 3.47,
+          "held_out_xy_p50_m": 2.595,
+          "held_out_xy_p95_m": 3.271,
+          "held_out_xy_max_m": 3.395
+        },
+        "navigation_20261202_113010_490332": {
+          "fit_points": 10,
+          "calibration_yaw_deg": -95.572,
+          "fit_rmse_m": 1.639,
+          "held_out_points": 283,
+          "held_out_fit_yaw_difference_deg": 2.043,
+          "held_out_xy_p50_m": 1.146,
+          "held_out_xy_p95_m": 1.973,
+          "held_out_xy_max_m": 2.129
+        }
+      }
+    }
+  }
+}

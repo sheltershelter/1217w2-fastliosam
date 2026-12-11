@@ -1,0 +1,17 @@
+{
+  "/imageProjection": {
+    "point_cloud_topic": "/rslidar_points_fairy"
+  },
+  "/map_saver": {
+    "gnss_origin_topic": "/gnss_origin",
+    "gnss_topic": "/gnss",
+    "map_dir": "/tmp/map_launch_check",
+    "point_cloud_topic": "/laser_cloud_surround",
+    "require_gnss": true,
+    "save_timeout_sec": 3600.0,
+    "target_frame": "map",
+    "track_distance_m": 2.0,
+    "track_point_count": 4,
+    "wait_for_save_trigger": true
+  }
+}

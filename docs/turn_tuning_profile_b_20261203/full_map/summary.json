@@ -1,0 +1,133 @@
+{
+  "primary": [
+    "turn2_recorded",
+    "turn4_replanned_recorded"
+  ],
+  "runs": {
+    "turn2_aligned": {
+      "status": "reached_and_settled",
+      "simulated_distance_m": 18.9902,
+      "time_s": 12.65,
+      "first_reached_s": 11.6,
+      "final_goal_distance_m": 0.5831,
+      "minimum_recorded_bollard_clearance_m": 4.3566,
+      "max_command_speed_mps": 2.0,
+      "lidar_updates": 127,
+      "path_reference": "/home/shelter/ros2_ws/docs/turn_tuning_profile_b_20261203/fit/profile_b-2.0/turn2-fixed.json.gz",
+      "sensor_ceiling_m": 1.0,
+      "trace": "docs/turn_tuning_profile_b_20261203/full_map/turn2_aligned/trace.json.gz"
+    },
+    "turn2_height_sensitivity": {
+      "status": "reached_and_settled",
+      "simulated_distance_m": 23.2298,
+      "time_s": 19.9,
+      "first_reached_s": 18.85,
+      "final_goal_distance_m": 0.5659,
+      "minimum_recorded_bollard_clearance_m": 4.3575,
+      "max_command_speed_mps": 2.0,
+      "lidar_updates": 200,
+      "path_reference": "/home/shelter/ros2_ws/docs/turn_tuning_profile_b_20261203/fit/profile_b-2.0/turn2-fixed.json.gz",
+      "sensor_ceiling_m": 10.0,
+      "trace": "docs/turn_tuning_profile_b_20261203/full_map/turn2_height_sensitivity/trace.json.gz"
+    },
+    "turn2_recorded": {
+      "status": "reached_and_settled",
+      "simulated_distance_m": 23.2298,
+      "time_s": 19.9,
+      "first_reached_s": 18.85,
+      "final_goal_distance_m": 0.5659,
+      "minimum_recorded_bollard_clearance_m": 4.3575,
+      "max_command_speed_mps": 2.0,
+      "lidar_updates": 200,
+      "path_reference": "/home/shelter/ros2_ws/docs/turn_tuning_profile_b_20261203/fit/profile_b-2.0/turn2-fixed.json.gz",
+      "sensor_ceiling_m": 1.0,
+      "trace": "docs/turn_tuning_profile_b_20261203/full_map/turn2_recorded/trace.json.gz"
+    },
+    "turn4_aligned": {
+      "status": "bollard_footprint_overlap",
+      "simulated_distance_m": 29.4145,
+      "time_s": 17.35,
+      "first_reached_s": null,
+      "final_goal_distance_m": 29.5026,
+      "minimum_recorded_bollard_clearance_m": -0.0474,
+      "max_command_speed_mps": 2.0,
+      "lidar_updates": 174,
+      "path_reference": "/home/shelter/ros2_ws/docs/turn_tuning_profile_b_20261203/fit/profile_b-2.0/turn4-fixed.json.gz",
+      "sensor_ceiling_m": 1.0,
+      "trace": "docs/turn_tuning_profile_b_20261203/full_map/turn4_aligned/trace.json.gz"
+    },
+    "turn4_height_sensitivity": {
+      "status": "reached_and_settled",
+      "simulated_distance_m": 73.0127,
+      "time_s": 67.0,
+      "first_reached_s": 65.95,
+      "final_goal_distance_m": 0.5925,
+      "minimum_recorded_bollard_clearance_m": 1.0957,
+      "max_command_speed_mps": 2.0,
+      "lidar_updates": 671,
+      "path_reference": "/home/shelter/ros2_ws/docs/turn_tuning_profile_b_20261203/full_map/turn4_replanned_recorded/replanned_reference.json",
+      "sensor_ceiling_m": 10.0,
+      "trace": "docs/turn_tuning_profile_b_20261203/full_map/turn4_height_sensitivity/trace.json.gz"
+    },
+    "turn4_recorded": {
+      "status": "stalled",
+      "simulated_distance_m": 15.2763,
+      "time_s": 18.7,
+      "first_reached_s": null,
+      "final_goal_distance_m": 63.8824,
+      "minimum_recorded_bollard_clearance_m": 28.9641,
+      "max_command_speed_mps": 2.0,
+      "lidar_updates": 188,
+      "path_reference": "/home/shelter/ros2_ws/docs/turn_tuning_profile_b_20261203/fit/profile_b-2.0/turn4-fixed.json.gz",
+      "sensor_ceiling_m": 1.0,
+      "trace": "docs/turn_tuning_profile_b_20261203/full_map/turn4_recorded/trace.json.gz"
+    },
+    "turn4_replanned_aligned": {
+      "status": "reached_and_settled",
+      "simulated_distance_m": 59.2614,
+      "time_s": 48.85,
+      "first_reached_s": 47.8,
+      "final_goal_distance_m": 0.5396,
+      "minimum_recorded_bollard_clearance_m": 0.7517,
+      "max_command_speed_mps": 2.0,
+      "lidar_updates": 489,
+      "path_reference": "/home/shelter/ros2_ws/docs/turn_tuning_profile_b_20261203/full_map/turn4_replanned_aligned/replanned_reference.json",
+      "sensor_ceiling_m": 1.0,
+      "trace": "docs/turn_tuning_profile_b_20261203/full_map/turn4_replanned_aligned/trace.json.gz"
+    },
+    "turn4_replanned_recorded": {
+      "status": "reached_and_settled",
+      "simulated_distance_m": 73.0056,
+      "time_s": 67.5,
+      "first_reached_s": 66.45,
+      "final_goal_distance_m": 0.5889,
+      "minimum_recorded_bollard_clearance_m": 1.0932,
+      "max_command_speed_mps": 2.0,
+      "lidar_updates": 676,
+      "path_reference": "/home/shelter/ros2_ws/docs/turn_tuning_profile_b_20261203/full_map/turn4_replanned_recorded/replanned_reference.json",
+      "sensor_ceiling_m": 1.0,
+      "trace": "docs/turn_tuning_profile_b_20261203/full_map/turn4_replanned_recorded/trace.json.gz"
+    }
+  },
+  "desired_speed_mps": 2.0,
+  "vehicle_hardware_connected": false,
+  "map_pcd": "/home/shelter/ros2_ws/src/map/2026-11-26_134714_online/2026-11-26_13-47-14.pcd",
+  "map_sha256": "63874187b2ddd0648022376e32a5a35cd2ca2468375a514afd81e71b69c5f554",
+  "sensor": {
+    "source": "visible returns selected from real static PCD using nearest return per angle bin",
+    "max_planar_range_m": 18,
+    "azimuth_bin_deg": 0.5,
+    "elevation_bin_deg": 1,
+    "updates_hz": 10,
+    "vehicle_base_z": "estimated from local PCD ground samples",
+    "processed_height_band_m": [
+      -0.55,
+      1.0
+    ],
+    "height_sensitivity_ceiling_m": 10
+  },
+  "simulated_pose": "ground truth; NDT not run",
+  "actual_runtime_control_hz": 20,
+  "goal_controller_tolerance_m": 1.0,
+  "global_plan": "archived route for target 2; TSHAstar plan made before driving for target 4 on PCD grid with measured stone marked occupied, including 0.30m margin"
+}

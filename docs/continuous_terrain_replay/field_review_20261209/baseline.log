@@ -1,0 +1,12 @@
+{
+  "rear_spacing": 0.12,
+  "bag_returncode": 0,
+  "planner_exited_early": false,
+  "planner_returncode": 0,
+  "warning_count_stdout": 8
+}
+profiled_empty {'startup': (37, 39), 'driving': (3, 561), 'global_replan_gap': (6, 8), 'post_goal_reached': (24, 251), 'window_26_33': (0, 75), 'outside_window': (0, 0)}
+pdt_empty {'startup': (37, 39), 'driving': (3, 561), 'global_replan_gap': (6, 8), 'post_goal_reached': (24, 251), 'window_26_33': (0, 75), 'outside_window': (0, 0)}
+fallback_mode0 {'startup': (37, 39), 'driving': (3, 561), 'global_replan_gap': (6, 8), 'post_goal_reached': (24, 251), 'window_26_33': (0, 75), 'outside_window': (0, 0)}
+terrain_warnings {'startup': (0, 0), 'driving': (3, 3), 'global_replan_gap': (0, 0), 'post_goal_reached': (5, 5), 'window_26_33': (0, 0), 'outside_window': (0, 0)}
+target_030 {'startup': (2, 39), 'driving': (549, 561), 'global_replan_gap': (2, 8), 'post_goal_reached': (227, 251), 'window_26_33': (73, 75), 'outside_window': (0, 0)}

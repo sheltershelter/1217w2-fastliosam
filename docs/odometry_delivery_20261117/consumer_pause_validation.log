@@ -1,0 +1,46 @@
+{
+  "label": "light_consumer_pause",
+  "domain": 89,
+  "localhost_only": false,
+  "fault": "consumer_pause",
+  "hardware_started": false,
+  "control_outputs_remapped": true,
+  "published": {
+    "odom": 1300
+  },
+  "steady_tracking_states": {
+    "TRACKING: ": 196
+  },
+  "consumer_freshness_warnings": [
+    {
+      "t": 1794901287.502997,
+      "node": "local_planning",
+      "text": "[LocalPlanning]: stale input: map=0.900s odom=0.800s TF=0.800s"
+    }
+  ],
+  "max_command_mps": 0.5,
+  "empty_paths_after_warmup": 1,
+  "recorder_odom_max_age_sec": 0.004085063934326172,
+  "input_diagnostics": {
+    "local_planning": {
+      "count": 91,
+      "max_loop_gap_ms": 884.186264,
+      "max_work_ms": 0.719632,
+      "max_work_cpu_ms": 0.718345,
+      "max_spin_ms": 0.606584,
+      "max_odom_entry_age_sec": 0.800259584,
+      "max_odom_since_callback_sec": 0.000597245,
+      "max_odom_accepted_age_sec": 0.800397093
+    },
+    "tracking": {
+      "count": 196,
+      "max_loop_gap_ms": 50.146692,
+      "max_work_ms": 0.445325,
+      "max_work_cpu_ms": 0.445216,
+      "max_spin_ms": 0.224355,
+      "max_odom_entry_age_sec": 0.006331815,
+      "max_odom_since_callback_sec": 0.000318193,
+      "max_odom_accepted_age_sec": 0.006612574
+    }
+  }
+}

@@ -1,0 +1,821 @@
+{
+  "flat": {
+    "baseline_w2": {
+      "map_all_frames": 818,
+      "paired_driving": {
+        "front": {
+          "frames": 561,
+          "unknown_mean": 82.45276292335116,
+          "hard_mean": 1.1354723707664884,
+          "soft_mean": 10.144385026737968,
+          "unknown_zero_frames": 0,
+          "hard_frames": 135,
+          "max_cell_cost": 100
+        },
+        "near": {
+          "frames": 561,
+          "unknown_mean": 44.5668449197861,
+          "hard_mean": 0.20320855614973263,
+          "soft_mean": 1.9090909090909092,
+          "unknown_zero_frames": 0,
+          "hard_frames": 88,
+          "max_cell_cost": 100
+        },
+        "footprint_rectangle": {
+          "frames": 561,
+          "unknown_mean": 7.508021390374331,
+          "hard_mean": 0.0106951871657754,
+          "soft_mean": 0.3778966131907308,
+          "unknown_zero_frames": 0,
+          "hard_frames": 4,
+          "max_cell_cost": 100
+        }
+      },
+      "paired_26_29s": {
+        "front": {
+          "frames": 30,
+          "unknown_mean": 81.03333333333333,
+          "hard_mean": 0.13333333333333333,
+          "soft_mean": 11.0,
+          "unknown_zero_frames": 0,
+          "hard_frames": 4,
+          "max_cell_cost": 100
+        },
+        "near": {
+          "frames": 30,
+          "unknown_mean": 45.43333333333333,
+          "hard_mean": 0.13333333333333333,
+          "soft_mean": 1.1333333333333333,
+          "unknown_zero_frames": 0,
+          "hard_frames": 4,
+          "max_cell_cost": 100
+        },
+        "footprint_rectangle": {
+          "frames": 30,
+          "unknown_mean": 7.733333333333333,
+          "hard_mean": 0.0,
+          "soft_mean": 0.13333333333333333,
+          "unknown_zero_frames": 0,
+          "hard_frames": 0,
+          "max_cell_cost": 15
+        }
+      },
+      "profile_frames": 562,
+      "empty": 3,
+      "empty_times": [
+        44.467806038,
+        45.671322904,
+        56.969910585
+      ],
+      "replan_window_profiles": 8,
+      "replan_window_empty": 6,
+      "fallback_mode0": 3,
+      "speed_p10_p50_p90_max": [
+        0.3,
+        0.3,
+        0.3,
+        0.3
+      ],
+      "speed_030_pct": 98.38998211091234,
+      "offset_frames": 317,
+      "abs_offset_mean": 0.3507887060726948,
+      "zero_offset_pct": 30.5993690851735,
+      "offset_switches": 21,
+      "tf_log_messages_throttled": 77,
+      "tf_log_pose_available": 47,
+      "tf_log_fallback": 0
+    },
+    "fix_costmap_only": {
+      "map_all_frames": 818,
+      "paired_driving": {
+        "front": {
+          "frames": 561,
+          "unknown_mean": 5.376114081996435,
+          "hard_mean": 1.2477718360071302,
+          "soft_mean": 87.41176470588235,
+          "unknown_zero_frames": 312,
+          "hard_frames": 138,
+          "max_cell_cost": 100
+        },
+        "near": {
+          "frames": 561,
+          "unknown_mean": 3.4028520499108734,
+          "hard_mean": 0.26024955436720143,
+          "soft_mean": 43.046345811051694,
+          "unknown_zero_frames": 339,
+          "hard_frames": 90,
+          "max_cell_cost": 100
+        },
+        "footprint_rectangle": {
+          "frames": 561,
+          "unknown_mean": 2.231729055258467,
+          "hard_mean": 0.008912655971479501,
+          "soft_mean": 5.759358288770054,
+          "unknown_zero_frames": 227,
+          "hard_frames": 3,
+          "max_cell_cost": 100
+        }
+      },
+      "paired_26_29s": {
+        "front": {
+          "frames": 30,
+          "unknown_mean": 0.0,
+          "hard_mean": 0.13333333333333333,
+          "soft_mean": 92.03333333333333,
+          "unknown_zero_frames": 30,
+          "hard_frames": 4,
+          "max_cell_cost": 100
+        },
+        "near": {
+          "frames": 30,
+          "unknown_mean": 0.0,
+          "hard_mean": 0.13333333333333333,
+          "soft_mean": 46.56666666666667,
+          "unknown_zero_frames": 30,
+          "hard_frames": 4,
+          "max_cell_cost": 100
+        },
+        "footprint_rectangle": {
+          "frames": 30,
+          "unknown_mean": 1.3,
+          "hard_mean": 0.0,
+          "soft_mean": 6.7,
+          "unknown_zero_frames": 19,
+          "hard_frames": 0,
+          "max_cell_cost": 30
+        }
+      },
+      "profile_frames": 562,
+      "empty": 1,
+      "empty_times": [
+        57.00849981
+      ],
+      "replan_window_profiles": 8,
+      "replan_window_empty": 5,
+      "fallback_mode0": 1,
+      "speed_p10_p50_p90_max": [
+        0.3,
+        0.3,
+        0.4421720294962126,
+        0.5836134333692841
+      ],
+      "speed_030_pct": 59.001782531194294,
+      "offset_frames": 319,
+      "abs_offset_mean": 0.37868345925955726,
+      "zero_offset_pct": 17.24137931034483,
+      "offset_switches": 15,
+      "tf_log_messages_throttled": 77,
+      "tf_log_pose_available": 75,
+      "tf_log_fallback": 26
+    },
+    "fix_full": {
+      "map_all_frames": 818,
+      "paired_driving": {
+        "front": {
+          "frames": 561,
+          "unknown_mean": 5.0606060606060606,
+          "hard_mean": 1.2477718360071302,
+          "soft_mean": 88.81818181818181,
+          "unknown_zero_frames": 312,
+          "hard_frames": 138,
+          "max_cell_cost": 100
+        },
+        "near": {
+          "frames": 561,
+          "unknown_mean": 3.2210338680926918,
+          "hard_mean": 0.26024955436720143,
+          "soft_mean": 43.228163992869874,
+          "unknown_zero_frames": 339,
+          "hard_frames": 90,
+          "max_cell_cost": 100
+        },
+        "footprint_rectangle": {
+          "frames": 561,
+          "unknown_mean": 2.1390374331550803,
+          "hard_mean": 0.008912655971479501,
+          "soft_mean": 5.85204991087344,
+          "unknown_zero_frames": 229,
+          "hard_frames": 3,
+          "max_cell_cost": 100
+        }
+      },
+      "paired_26_29s": {
+        "front": {
+          "frames": 30,
+          "unknown_mean": 0.0,
+          "hard_mean": 0.13333333333333333,
+          "soft_mean": 92.2,
+          "unknown_zero_frames": 30,
+          "hard_frames": 4,
+          "max_cell_cost": 100
+        },
+        "near": {
+          "frames": 30,
+          "unknown_mean": 0.0,
+          "hard_mean": 0.13333333333333333,
+          "soft_mean": 46.56666666666667,
+          "unknown_zero_frames": 30,
+          "hard_frames": 4,
+          "max_cell_cost": 100
+        },
+        "footprint_rectangle": {
+          "frames": 30,
+          "unknown_mean": 1.2666666666666666,
+          "hard_mean": 0.0,
+          "soft_mean": 6.733333333333333,
+          "unknown_zero_frames": 19,
+          "hard_frames": 0,
+          "max_cell_cost": 30
+        }
+      },
+      "profile_frames": 562,
+      "empty": 2,
+      "empty_times": [
+        44.406564915,
+        57.005633187
+      ],
+      "replan_window_profiles": 8,
+      "replan_window_empty": 5,
+      "fallback_mode0": 2,
+      "speed_p10_p50_p90_max": [
+        0.3,
+        0.3343395554345403,
+        0.38232068797247437,
+        0.43024358819288977
+      ],
+      "speed_030_pct": 33.75,
+      "offset_frames": 318,
+      "abs_offset_mean": 0.17610066273519379,
+      "zero_offset_pct": 55.9748427672956,
+      "offset_switches": 22,
+      "tf_log_messages_throttled": 79,
+      "tf_log_pose_available": 76,
+      "tf_log_fallback": 21
+    }
+  },
+  "safety": {
+    "bollard": {
+      "paired_stamps": 137,
+      "evaluation_stamps": 137,
+      "scene_roi": "bollard_roi",
+      "extra_hard_frames_roi": 0,
+      "baseline": {
+        "front": {
+          "frames": 137,
+          "unknown_mean": 95.31386861313868,
+          "hard_mean": 14.182481751824817,
+          "soft_mean": 6.321167883211679,
+          "unknown_zero_frames": 0,
+          "hard_frames": 137,
+          "max_cell_cost": 100
+        },
+        "bollard_roi": {
+          "frames": 137,
+          "unknown_mean": 7.912408759124087,
+          "hard_mean": 14.182481751824817,
+          "soft_mean": 0.0,
+          "unknown_zero_frames": 0,
+          "hard_frames": 137,
+          "max_cell_cost": 100
+        },
+        "near": {
+          "frames": 137,
+          "unknown_mean": 32.33576642335766,
+          "hard_mean": 13.751824817518248,
+          "soft_mean": 0.4306569343065693,
+          "unknown_zero_frames": 0,
+          "hard_frames": 137,
+          "max_cell_cost": 100
+        },
+        "footprint_rectangle": {
+          "frames": 137,
+          "unknown_mean": 7.007299270072993,
+          "hard_mean": 0.8759124087591241,
+          "soft_mean": 0.0364963503649635,
+          "unknown_zero_frames": 0,
+          "hard_frames": 116,
+          "max_cell_cost": 100
+        },
+        "tf_log_messages_throttled": 13,
+        "tf_log_pose_available": 5,
+        "tf_log_fallback": 0,
+        "nonempty_input_frames": {
+          "/all_lidars_preprocessed_ros": 137,
+          "/all_lidars_preprocessed_ground_ros": 137,
+          "/all_lidars_preprocessed_without_ground_ros": 137
+        },
+        "frames_with_matching_three_cloud_stamps": 137
+      },
+      "fixed": {
+        "front": {
+          "frames": 137,
+          "unknown_mean": 36.72992700729927,
+          "hard_mean": 18.18978102189781,
+          "soft_mean": 61.0,
+          "unknown_zero_frames": 11,
+          "hard_frames": 137,
+          "max_cell_cost": 100
+        },
+        "bollard_roi": {
+          "frames": 137,
+          "unknown_mean": 3.8905109489051095,
+          "hard_mean": 17.467153284671532,
+          "soft_mean": 0.7372262773722628,
+          "unknown_zero_frames": 54,
+          "hard_frames": 137,
+          "max_cell_cost": 100
+        },
+        "near": {
+          "frames": 137,
+          "unknown_mean": 14.72992700729927,
+          "hard_mean": 16.875912408759124,
+          "soft_mean": 14.934306569343066,
+          "unknown_zero_frames": 11,
+          "hard_frames": 137,
+          "max_cell_cost": 100
+        },
+        "footprint_rectangle": {
+          "frames": 137,
+          "unknown_mean": 3.5255474452554743,
+          "hard_mean": 0.8759124087591241,
+          "soft_mean": 3.5985401459854014,
+          "unknown_zero_frames": 0,
+          "hard_frames": 116,
+          "max_cell_cost": 100
+        },
+        "tf_log_messages_throttled": 13,
+        "tf_log_pose_available": 8,
+        "tf_log_fallback": 4,
+        "nonempty_input_frames": {
+          "/all_lidars_preprocessed_ros": 137,
+          "/all_lidars_preprocessed_ground_ros": 137,
+          "/all_lidars_preprocessed_without_ground_ros": 137
+        },
+        "frames_with_matching_three_cloud_stamps": 137
+      },
+      "lost_hard_frames_front": [],
+      "lost_hard_frames_bollard_roi": [],
+      "map_input_topics_not_replayed_from_bag": [
+        "/all_lidars_preprocessed_ground_ros",
+        "/all_lidars_preprocessed_ros",
+        "/all_lidars_preprocessed_without_ground_ros"
+      ]
+    },
+    "curb": {
+      "paired_stamps": 142,
+      "evaluation_stamps": 142,
+      "scene_roi": "curb_roi",
+      "extra_hard_frames_roi": 0,
+      "baseline": {
+        "front": {
+          "frames": 142,
+          "unknown_mean": 77.66197183098592,
+          "hard_mean": 51.61971830985915,
+          "soft_mean": 6.408450704225352,
+          "unknown_zero_frames": 0,
+          "hard_frames": 142,
+          "max_cell_cost": 100
+        },
+        "curb_roi": {
+          "frames": 142,
+          "unknown_mean": 0.0,
+          "hard_mean": 2.0,
+          "soft_mean": 1.0,
+          "unknown_zero_frames": 142,
+          "hard_frames": 142,
+          "max_cell_cost": 100
+        },
+        "near": {
+          "frames": 142,
+          "unknown_mean": 40.04225352112676,
+          "hard_mean": 0.09859154929577464,
+          "soft_mean": 2.176056338028169,
+          "unknown_zero_frames": 0,
+          "hard_frames": 14,
+          "max_cell_cost": 100
+        },
+        "footprint_rectangle": {
+          "frames": 142,
+          "unknown_mean": 8.0,
+          "hard_mean": 0.0,
+          "soft_mean": 0.0,
+          "unknown_zero_frames": 0,
+          "hard_frames": 0,
+          "max_cell_cost": -1
+        },
+        "tf_log_messages_throttled": 14,
+        "tf_log_pose_available": 3,
+        "tf_log_fallback": 0,
+        "nonempty_input_frames": {
+          "/all_lidars_preprocessed_ros": 142,
+          "/all_lidars_preprocessed_ground_ros": 142,
+          "/all_lidars_preprocessed_without_ground_ros": 142
+        },
+        "frames_with_matching_three_cloud_stamps": 142
+      },
+      "fixed": {
+        "front": {
+          "frames": 142,
+          "unknown_mean": 43.83098591549296,
+          "hard_mean": 64.69014084507042,
+          "soft_mean": 31.725352112676056,
+          "unknown_zero_frames": 0,
+          "hard_frames": 142,
+          "max_cell_cost": 100
+        },
+        "curb_roi": {
+          "frames": 142,
+          "unknown_mean": 0.0,
+          "hard_mean": 2.5492957746478875,
+          "soft_mean": 0.4507042253521127,
+          "unknown_zero_frames": 142,
+          "hard_frames": 142,
+          "max_cell_cost": 100
+        },
+        "near": {
+          "frames": 142,
+          "unknown_mean": 19.281690140845072,
+          "hard_mean": 0.29577464788732394,
+          "soft_mean": 23.746478873239436,
+          "unknown_zero_frames": 33,
+          "hard_frames": 42,
+          "max_cell_cost": 100
+        },
+        "footprint_rectangle": {
+          "frames": 142,
+          "unknown_mean": 3.5492957746478875,
+          "hard_mean": 0.0,
+          "soft_mean": 4.450704225352113,
+          "unknown_zero_frames": 79,
+          "hard_frames": 0,
+          "max_cell_cost": 30
+        },
+        "tf_log_messages_throttled": 14,
+        "tf_log_pose_available": 9,
+        "tf_log_fallback": 8,
+        "nonempty_input_frames": {
+          "/all_lidars_preprocessed_ros": 144,
+          "/all_lidars_preprocessed_ground_ros": 144,
+          "/all_lidars_preprocessed_without_ground_ros": 144
+        },
+        "frames_with_matching_three_cloud_stamps": 144
+      },
+      "lost_hard_frames_front": [],
+      "lost_hard_frames_curb_roi": [],
+      "map_input_topics_not_replayed_from_bag": [
+        "/all_lidars_preprocessed_ground_ros",
+        "/all_lidars_preprocessed_ros",
+        "/all_lidars_preprocessed_without_ground_ros"
+      ]
+    },
+    "bumpy": {
+      "paired_stamps": 537,
+      "evaluation_stamps": 456,
+      "scene_roi": "bumpy_roi",
+      "extra_hard_frames_roi": 73,
+      "baseline": {
+        "front": {
+          "frames": 456,
+          "unknown_mean": 62.99780701754386,
+          "hard_mean": 20.364035087719298,
+          "soft_mean": 16.61842105263158,
+          "unknown_zero_frames": 0,
+          "hard_frames": 354,
+          "max_cell_cost": 100
+        },
+        "bumpy_roi": {
+          "frames": 456,
+          "unknown_mean": 18.56140350877193,
+          "hard_mean": 5.719298245614035,
+          "soft_mean": 4.276315789473684,
+          "unknown_zero_frames": 1,
+          "hard_frames": 246,
+          "max_cell_cost": 100
+        },
+        "near": {
+          "frames": 456,
+          "unknown_mean": 33.800438596491226,
+          "hard_mean": 7.103070175438597,
+          "soft_mean": 5.771929824561403,
+          "unknown_zero_frames": 0,
+          "hard_frames": 254,
+          "max_cell_cost": 100
+        },
+        "footprint_rectangle": {
+          "frames": 456,
+          "unknown_mean": 5.699561403508772,
+          "hard_mean": 1.4429824561403508,
+          "soft_mean": 0.8135964912280702,
+          "unknown_zero_frames": 17,
+          "hard_frames": 224,
+          "max_cell_cost": 100
+        },
+        "tf_log_messages_throttled": 51,
+        "tf_log_pose_available": 50,
+        "tf_log_fallback": 0,
+        "nonempty_input_frames": {
+          "/all_lidars_preprocessed_ros": 537,
+          "/all_lidars_preprocessed_ground_ros": 536,
+          "/all_lidars_preprocessed_without_ground_ros": 537
+        },
+        "frames_with_matching_three_cloud_stamps": 536
+      },
+      "fixed": {
+        "front": {
+          "frames": 456,
+          "unknown_mean": 21.12280701754386,
+          "hard_mean": 36.55263157894737,
+          "soft_mean": 55.223684210526315,
+          "unknown_zero_frames": 10,
+          "hard_frames": 427,
+          "max_cell_cost": 100
+        },
+        "bumpy_roi": {
+          "frames": 456,
+          "unknown_mean": 8.81140350877193,
+          "hard_mean": 14.103070175438596,
+          "soft_mean": 13.135964912280702,
+          "unknown_zero_frames": 24,
+          "hard_frames": 319,
+          "max_cell_cost": 100
+        },
+        "near": {
+          "frames": 456,
+          "unknown_mean": 14.175438596491228,
+          "hard_mean": 12.230263157894736,
+          "soft_mean": 20.105263157894736,
+          "unknown_zero_frames": 14,
+          "hard_frames": 354,
+          "max_cell_cost": 100
+        },
+        "footprint_rectangle": {
+          "frames": 456,
+          "unknown_mean": 4.072368421052632,
+          "hard_mean": 2.258771929824561,
+          "soft_mean": 1.6074561403508771,
+          "unknown_zero_frames": 70,
+          "hard_frames": 266,
+          "max_cell_cost": 100
+        },
+        "tf_log_messages_throttled": 51,
+        "tf_log_pose_available": 50,
+        "tf_log_fallback": 0,
+        "nonempty_input_frames": {
+          "/all_lidars_preprocessed_ros": 537,
+          "/all_lidars_preprocessed_ground_ros": 536,
+          "/all_lidars_preprocessed_without_ground_ros": 537
+        },
+        "frames_with_matching_three_cloud_stamps": 536
+      },
+      "lost_hard_frames_front": [],
+      "lost_hard_frames_bumpy_roi": [],
+      "map_input_topics_not_replayed_from_bag": []
+    }
+  },
+  "limits": [
+    "Open-loop: recorded global path, vehicle feedback and pose. No controller or vehicle actuation.",
+    "Obstacle and bumpy replays are costmap-only. Bollard and curb three clouds regenerated with W2; bumpy uses recorded mapping TF, not navigation localization.",
+    "Bollard/curb ROIs are based on previous measurement; metrics do not establish physical safe speed.",
+    "TF counts are from throttled logs, not per-scan rejection rates.",
+    "Full variant changes dead zone and centering weight together with code: not individually attributable."
+  ],
+  "v1_flat_empty": {
+    "baseline_w2": 3,
+    "fix_costmap_only": 13,
+    "fix_full": 12
+  },
+  "flat_gate_passed": true,
+  "runs": [
+    {
+      "bag": "stage4_w2_flat_20261209_1030",
+      "case": "flat",
+      "mode": "baseline_w2",
+      "topics": [
+        "/rslidar_points_fairy",
+        "/all_lidars_preprocessed_ros",
+        "/all_lidars_preprocessed_ground_ros",
+        "/all_lidars_preprocessed_without_ground_ros",
+        "/tf",
+        "/tf_static",
+        "/ndt_out/ndt_pose",
+        "/global_planning/path",
+        "/odom_by_imu_gnss",
+        "/chassis/measured_twist"
+      ],
+      "bag_returncode": 0,
+      "early_node_exit": false,
+      "map_returncode": -11,
+      "planner_returncode": 0,
+      "invalid_maps": 0,
+      "nonempty_input_frames": {},
+      "frames_with_matching_three_cloud_stamps": null,
+      "bounded_end_reached": false,
+      "preprocess_returncode": null,
+      "frames": 818
+    },
+    {
+      "bag": "stage4_w2_flat_20261209_1030",
+      "case": "flat",
+      "mode": "fix_costmap_only",
+      "topics": [
+        "/rslidar_points_fairy",
+        "/all_lidars_preprocessed_ros",
+        "/all_lidars_preprocessed_ground_ros",
+        "/all_lidars_preprocessed_without_ground_ros",
+        "/tf",
+        "/tf_static",
+        "/ndt_out/ndt_pose",
+        "/global_planning/path",
+        "/odom_by_imu_gnss",
+        "/chassis/measured_twist"
+      ],
+      "bag_returncode": 0,
+      "early_node_exit": false,
+      "map_returncode": -11,
+      "planner_returncode": 0,
+      "invalid_maps": 0,
+      "nonempty_input_frames": {},
+      "frames_with_matching_three_cloud_stamps": null,
+      "bounded_end_reached": false,
+      "preprocess_returncode": null,
+      "frames": 818
+    },
+    {
+      "bag": "stage4_w2_flat_20261209_1030",
+      "case": "flat",
+      "mode": "fix_full",
+      "topics": [
+        "/rslidar_points_fairy",
+        "/all_lidars_preprocessed_ros",
+        "/all_lidars_preprocessed_ground_ros",
+        "/all_lidars_preprocessed_without_ground_ros",
+        "/tf",
+        "/tf_static",
+        "/ndt_out/ndt_pose",
+        "/global_planning/path",
+        "/odom_by_imu_gnss",
+        "/chassis/measured_twist"
+      ],
+      "bag_returncode": 0,
+      "early_node_exit": false,
+      "map_returncode": 0,
+      "planner_returncode": 0,
+      "invalid_maps": 0,
+      "nonempty_input_frames": {},
+      "frames_with_matching_three_cloud_stamps": null,
+      "bounded_end_reached": false,
+      "preprocess_returncode": null,
+      "frames": 818
+    },
+    {
+      "bag": "stage4_w2_c1_bollard_20261208_144041",
+      "case": "bollard",
+      "mode": "baseline_w2",
+      "topics": [
+        "/rslidar_points_fairy",
+        "/tf",
+        "/tf_static"
+      ],
+      "bag_returncode": 0,
+      "early_node_exit": false,
+      "map_returncode": -11,
+      "planner_returncode": null,
+      "invalid_maps": 0,
+      "nonempty_input_frames": {
+        "/all_lidars_preprocessed_ros": 137,
+        "/all_lidars_preprocessed_ground_ros": 137,
+        "/all_lidars_preprocessed_without_ground_ros": 137
+      },
+      "frames_with_matching_three_cloud_stamps": 137,
+      "bounded_end_reached": false,
+      "preprocess_returncode": 0,
+      "frames": 137
+    },
+    {
+      "bag": "stage4_w2_c1_bollard_20261208_144041",
+      "case": "bollard",
+      "mode": "fix_full",
+      "topics": [
+        "/rslidar_points_fairy",
+        "/tf",
+        "/tf_static"
+      ],
+      "bag_returncode": 0,
+      "early_node_exit": false,
+      "map_returncode": -11,
+      "planner_returncode": null,
+      "invalid_maps": 0,
+      "nonempty_input_frames": {
+        "/all_lidars_preprocessed_ros": 137,
+        "/all_lidars_preprocessed_ground_ros": 137,
+        "/all_lidars_preprocessed_without_ground_ros": 137
+      },
+      "frames_with_matching_three_cloud_stamps": 137,
+      "bounded_end_reached": false,
+      "preprocess_returncode": 0,
+      "frames": 137
+    },
+    {
+      "bag": "stage4_w2_c1_curb_7p5cm_20261208_144439",
+      "case": "curb",
+      "mode": "baseline_w2",
+      "topics": [
+        "/rslidar_points_fairy",
+        "/tf",
+        "/tf_static"
+      ],
+      "bag_returncode": 0,
+      "early_node_exit": false,
+      "map_returncode": -11,
+      "planner_returncode": null,
+      "invalid_maps": 0,
+      "nonempty_input_frames": {
+        "/all_lidars_preprocessed_ros": 142,
+        "/all_lidars_preprocessed_ground_ros": 142,
+        "/all_lidars_preprocessed_without_ground_ros": 142
+      },
+      "frames_with_matching_three_cloud_stamps": 142,
+      "bounded_end_reached": false,
+      "preprocess_returncode": 0,
+      "frames": 142
+    },
+    {
+      "bag": "stage4_w2_c1_curb_7p5cm_20261208_144439",
+      "case": "curb",
+      "mode": "fix_full",
+      "topics": [
+        "/rslidar_points_fairy",
+        "/tf",
+        "/tf_static"
+      ],
+      "bag_returncode": 0,
+      "early_node_exit": false,
+      "map_returncode": -11,
+      "planner_returncode": null,
+      "invalid_maps": 0,
+      "nonempty_input_frames": {
+        "/all_lidars_preprocessed_ros": 144,
+        "/all_lidars_preprocessed_ground_ros": 144,
+        "/all_lidars_preprocessed_without_ground_ros": 144
+      },
+      "frames_with_matching_three_cloud_stamps": 144,
+      "bounded_end_reached": false,
+      "preprocess_returncode": 0,
+      "frames": 144
+    },
+    {
+      "bag": "mapping_2026-12-09_1609",
+      "case": "bumpy",
+      "mode": "baseline_w2",
+      "topics": [
+        "/rslidar_points_fairy",
+        "/all_lidars_preprocessed_ros",
+        "/all_lidars_preprocessed_ground_ros",
+        "/all_lidars_preprocessed_without_ground_ros",
+        "/tf",
+        "/tf_static"
+      ],
+      "bag_returncode": 0,
+      "early_node_exit": false,
+      "map_returncode": -11,
+      "planner_returncode": null,
+      "invalid_maps": 0,
+      "nonempty_input_frames": {
+        "/all_lidars_preprocessed_ros": 537,
+        "/all_lidars_preprocessed_ground_ros": 536,
+        "/all_lidars_preprocessed_without_ground_ros": 537
+      },
+      "frames_with_matching_three_cloud_stamps": 536,
+      "bounded_end_reached": true,
+      "preprocess_returncode": null,
+      "frames": 537
+    },
+    {
+      "bag": "mapping_2026-12-09_1609",
+      "case": "bumpy",
+      "mode": "fix_full",
+      "topics": [
+        "/rslidar_points_fairy",
+        "/all_lidars_preprocessed_ros",
+        "/all_lidars_preprocessed_ground_ros",
+        "/all_lidars_preprocessed_without_ground_ros",
+        "/tf",
+        "/tf_static"
+      ],
+      "bag_returncode": 0,
+      "early_node_exit": false,
+      "map_returncode": -11,
+      "planner_returncode": null,
+      "invalid_maps": 0,
+      "nonempty_input_frames": {
+        "/all_lidars_preprocessed_ros": 537,
+        "/all_lidars_preprocessed_ground_ros": 536,
+        "/all_lidars_preprocessed_without_ground_ros": 537
+      },
+      "frames_with_matching_three_cloud_stamps": 536,
+      "bounded_end_reached": true,
+      "preprocess_returncode": null,
+      "frames": 537
+    }
+  ]
+}

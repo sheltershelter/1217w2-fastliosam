@@ -1,0 +1,8 @@
+/grid_cost_map:
+  ros__parameters:
+    global_clearance_auto: true
+    global_overhead_clearance: 0.80
+    global_ground_obstacle_height: 0.10
+/global_planning:
+  ros__parameters:
+    input_terrain_map_topic: /grid_cost_map/global_terrain_cost

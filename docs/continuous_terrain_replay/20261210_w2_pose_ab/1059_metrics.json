@@ -1,0 +1,245 @@
+{
+  "run": "1059",
+  "capture": {
+    "counts": {
+      "raw_lidar": 1870,
+      "ineligible_in_FAST_replay": 25,
+      "published": 1845
+    },
+    "output_frames": 1845,
+    "original_ins_pair_limit_ms": 15.0,
+    "static_source": "W2 guarded ground merge, 0.22 m ray-classified ground, same existing dynamic filter for both maps"
+  },
+  "matching": {
+    "same_input_frames": 1833,
+    "exact_backend": 460,
+    "same_static_input_points": 55763198,
+    "same_ground_input_points": 3048264,
+    "strong_vibration_input_frames": 280,
+    "vibration_windows": 14,
+    "first": "10:59:58.196",
+    "last": "11:03:02.150",
+    "original_motion_pair_p95_ms": 3.5948755999999995,
+    "yaw_alignment_deg": 0.0330487173117843,
+    "outbound_return_split_s": 84.96266454500001
+  },
+  "maps": {
+    "LeGO-LOAM": {
+      "file": "1059_lego_w2_static.pcd",
+      "points": 242333
+    },
+    "FAST-LIO2": {
+      "file": "1059_fastlio2_w2_static.pcd",
+      "points": 151679
+    }
+  },
+  "results": {
+    "thickness": {
+      "eligible": {
+        "LeGO-LOAM": 1230,
+        "FAST-LIO2": 1230
+      },
+      "common_cells": 1230,
+      "faster_smaller_cells": 1209,
+      "paired_delta_median_cm": -8.25585888698697,
+      "metrics": {
+        "LeGO-LOAM": {
+          "median_cm": 16.879588589072224,
+          "p95_cm": 23.109070606529688,
+          "cells_ge_20_cm": 242,
+          "cells_ge_10_cm": 1217
+        },
+        "FAST-LIO2": {
+          "median_cm": 8.600161321228368,
+          "p95_cm": 12.243116140831262,
+          "cells_ge_20_cm": 1,
+          "cells_ge_10_cm": 337
+        }
+      }
+    },
+    "strong_vibration_only": {
+      "eligible": {
+        "LeGO-LOAM": 1217,
+        "FAST-LIO2": 1217
+      },
+      "common_cells": 1207,
+      "faster_smaller_cells": 1097,
+      "paired_delta_median_cm": -7.627038806676858,
+      "metrics": {
+        "LeGO-LOAM": {
+          "median_cm": 17.62722760438919,
+          "p95_cm": 29.372079372406002,
+          "cells_ge_20_cm": 433,
+          "cells_ge_10_cm": 1117
+        },
+        "FAST-LIO2": {
+          "median_cm": 9.6900275349617,
+          "p95_cm": 16.517566245049238,
+          "cells_ge_20_cm": 26,
+          "cells_ge_10_cm": 557
+        }
+      }
+    },
+    "repeat_ghost": {
+      "eligible": {
+        "LeGO-LOAM": 1230,
+        "FAST-LIO2": 1230
+      },
+      "common_cells": 1230,
+      "faster_smaller_cells": 1137,
+      "paired_delta_median_cm": -2.3907365277409554,
+      "metrics": {
+        "LeGO-LOAM": {
+          "median_cm": 2.8881072998046875,
+          "p95_cm": 11.26437209546566,
+          "cells_ge_20_cm": 0,
+          "cells_ge_10_cm": 104
+        },
+        "FAST-LIO2": {
+          "median_cm": 0.42057838290929794,
+          "p95_cm": 1.1896463111042974,
+          "cells_ge_20_cm": 0,
+          "cells_ge_10_cm": 0
+        }
+      }
+    },
+    "thickness_shifted": {
+      "eligible": {
+        "LeGO-LOAM": 1238,
+        "FAST-LIO2": 1238
+      },
+      "common_cells": 1238,
+      "faster_smaller_cells": 1211,
+      "paired_delta_median_cm": -8.382187932729721,
+      "metrics": {
+        "LeGO-LOAM": {
+          "median_cm": 16.956290453672406,
+          "p95_cm": 22.95607927441596,
+          "cells_ge_20_cm": 256,
+          "cells_ge_10_cm": 1222
+        },
+        "FAST-LIO2": {
+          "median_cm": 8.502281401306387,
+          "p95_cm": 12.300542912678793,
+          "cells_ge_20_cm": 0,
+          "cells_ge_10_cm": 333
+        }
+      }
+    },
+    "repeat_ghost_shifted": {
+      "eligible": {
+        "LeGO-LOAM": 1238,
+        "FAST-LIO2": 1238
+      },
+      "common_cells": 1238,
+      "faster_smaller_cells": 1144,
+      "paired_delta_median_cm": -2.353416755795479,
+      "metrics": {
+        "LeGO-LOAM": {
+          "median_cm": 2.9386676847934723,
+          "p95_cm": 11.386972740292546,
+          "cells_ge_20_cm": 0,
+          "cells_ge_10_cm": 108
+        },
+        "FAST-LIO2": {
+          "median_cm": 0.4477526992559433,
+          "p95_cm": 1.2797504849731918,
+          "cells_ge_20_cm": 0,
+          "cells_ge_10_cm": 0
+        }
+      }
+    },
+    "exact_backend_thickness": {
+      "eligible": {
+        "LeGO-LOAM": 1230,
+        "FAST-LIO2": 1230
+      },
+      "common_cells": 1230,
+      "faster_smaller_cells": 988,
+      "paired_delta_median_cm": -4.339750441722569,
+      "metrics": {
+        "LeGO-LOAM": {
+          "median_cm": 12.133414372801779,
+          "p95_cm": 20.643434152007103,
+          "cells_ge_20_cm": 68,
+          "cells_ge_10_cm": 887
+        },
+        "FAST-LIO2": {
+          "median_cm": 7.776727896416561,
+          "p95_cm": 13.772211619652799,
+          "cells_ge_20_cm": 5,
+          "cells_ge_10_cm": 294
+        }
+      }
+    },
+    "exact_backend_repeat_ghost": {
+      "eligible": {
+        "LeGO-LOAM": 1199,
+        "FAST-LIO2": 1225
+      },
+      "common_cells": 1195,
+      "faster_smaller_cells": 1030,
+      "paired_delta_median_cm": -2.1605558693408966,
+      "metrics": {
+        "LeGO-LOAM": {
+          "median_cm": 2.924242615699768,
+          "p95_cm": 11.146307587623596,
+          "cells_ge_20_cm": 0,
+          "cells_ge_10_cm": 105
+        },
+        "FAST-LIO2": {
+          "median_cm": 0.6137445569038391,
+          "p95_cm": 1.9689065776765342,
+          "cells_ge_20_cm": 0,
+          "cells_ge_10_cm": 0
+        }
+      }
+    },
+    "equal_pose_cadence_thickness": {
+      "frames": 1833,
+      "anchors": 460,
+      "common_cells": 1230,
+      "lego": {
+        "median_cm": 16.879588589072224,
+        "p95_cm": 23.109070606529688,
+        "cells_ge_20_cm": 242,
+        "cells_ge_10_cm": 1217
+      },
+      "fastlio": {
+        "median_cm": 8.600161321228368,
+        "p95_cm": 12.243116140831262,
+        "cells_ge_20_cm": 1,
+        "cells_ge_10_cm": 337
+      },
+      "fastlio_resampled": {
+        "median_cm": 13.986037685535843,
+        "p95_cm": 19.418825727887455,
+        "cells_ge_20_cm": 45,
+        "cells_ge_10_cm": 1136
+      }
+    },
+    "equal_pose_cadence_repeat_ghost": {
+      "frames": 1833,
+      "anchors": 460,
+      "common_cells": 1230,
+      "lego": {
+        "median_cm": 2.8881072998046875,
+        "p95_cm": 11.26437209546566,
+        "cells_ge_20_cm": 0,
+        "cells_ge_10_cm": 104
+      },
+      "fastlio": {
+        "median_cm": 0.42057838290929794,
+        "p95_cm": 1.1896463111042974,
+        "cells_ge_20_cm": 0,
+        "cells_ge_10_cm": 0
+      },
+      "fastlio_resampled": {
+        "median_cm": 0.6260210648179054,
+        "p95_cm": 1.7529887333512306,
+        "cells_ge_20_cm": 0,
+        "cells_ge_10_cm": 0
+      }
+    }
+  }
+}

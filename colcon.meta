@@ -1,0 +1,10 @@
+{
+  "names": {
+    "lego_loam": {
+      "cmake-args": [
+        "-DGTSAM_DIR=/home/shelter/ros2_ws/deps/gtsam/lib/cmake/GTSAM",
+        "-DGTSAM_INCLUDE_DIR=/home/shelter/ros2_ws/deps/gtsam/include"
+      ]
+    }
+  }
+}

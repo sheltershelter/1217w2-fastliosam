@@ -1,0 +1,2951 @@
+{
+  "schema_version": 1,
+  "method": {
+    "speed": "centered +/-0.10 s differencing of INS odometry XY; receiver clocks; interpolate at IMU times",
+    "az": "demeaned within each speed bin or 5 s window (no gravity compensation)",
+    "terrain": "h_eff=max(elevation, step, roughness) only on cells with finite elevation; arccos(nz) slopes empirically, no local/prior normal separation",
+    "sweep": "fixed recorded layers, 1..98 soft costs with rounding, threshold hard at >= lethal minus 1um; aggregate non-hard ROI tail, not footprint or full replanning",
+    "calibration_status": "candidate-only; no ground truth labels for all hard cells and no matched high-speed flat bins"
+  },
+  "samples": {
+    "static_flat": {
+      "bag": "/home/shelter/ros2_ws/bags/stage4_w2_c1_flat_20261208_143629",
+      "duration_s": 14.691614727,
+      "start_local": "2026-12-08T14:36:30+08:00",
+      "message_count": 8481,
+      "topic_counts": {
+        "/grid_cost_map/local_grid_map": 137,
+        "/grid_cost_map/local_occupancy_grid_map": 137
+      },
+      "capture_topic_counts": {
+        "/processed_map": 1,
+        "/ndt_out/ins_pose_guess_marker": 126,
+        "/grid_cost_map/global_occupancy_grid_map": 1,
+        "/grid_cost_map/local_occupancy_grid_map": 137,
+        "/move_base_simple/goal": 0,
+        "/initialpose": 0,
+        "/chassis/state": 148,
+        "/gnss_origin": 1,
+        "/gnss": 1480,
+        "/chassis/measured_twist": 368,
+        "/odom_by_imu_gnss": 1480,
+        "/local_planning/speed_profiled_path": 147,
+        "/tracking/input_timing": 294,
+        "/rosout": 185,
+        "/local_planning/speed_limited_path": 147,
+        "/grid_cost_map/global_grid_map": 1,
+        "/tf": 90,
+        "/all_lidars_preprocessed_ndt_ros": 149,
+        "/tf_static": 5,
+        "/parameter_events": 0,
+        "/local_planning/obstacle_speed_limit": 113,
+        "/cmd_vel": 294,
+        "/imu/raw_data": 1478,
+        "/ins/heading_invalid": 0,
+        "/global_laser_cloud_map": 1,
+        "/ins/imu": 0,
+        "/local_planning/navigation_fallback": 147,
+        "/global_planning/path": 0,
+        "/local_planning/input_timing": 147,
+        "/all_lidars_preprocessed_ros": 147,
+        "/brake": 294,
+        "/rslidar_points_fairy": 148,
+        "/local_planning/pdt_path_in_map": 147,
+        "/tracking/metrics": 294,
+        "/tracking/state": 295,
+        "/grid_cost_map/local_grid_map": 137,
+        "/ndt_out/ndt_pose": 79
+      },
+      "height": {
+        "roi_veh_m": [
+          0.8,
+          5.5,
+          -0.6,
+          0.6
+        ],
+        "window_s": null,
+        "frames": 137,
+        "layers": {
+          "elevation": {
+            "n": 4887,
+            "p50": 0.0005178600549697876,
+            "p90": 0.004999259114265442,
+            "p95": 0.00558786541223526,
+            "p99": 0.006481779217720038,
+            "max": 0.007719293236732483,
+            "frame_max_p50": 0.006222039461135864,
+            "frame_max_p95": 0.007122460007667542
+          },
+          "terrain_step": {
+            "n": 4887,
+            "p50": 0.0028346478939056396,
+            "p90": 0.006629273295402529,
+            "p95": 0.007434134185314178,
+            "p99": 0.008190330713987351,
+            "max": 0.008938834071159363,
+            "frame_max_p50": 0.00798315554857254,
+            "frame_max_p95": 0.008614654839038848
+          },
+          "terrain_roughness": {
+            "n": 4887,
+            "p50": 0.0013440350303426385,
+            "p90": 0.003479097317904234,
+            "p95": 0.003825321258045733,
+            "p99": 0.005115092778578404,
+            "max": 0.006152528803795576,
+            "frame_max_p50": 0.004924764856696129,
+            "frame_max_p95": 0.0056848347187042235
+          },
+          "slope_deg": {
+            "n": 4993,
+            "p50": 0.41684067249298096,
+            "p90": 0.9342730641365052,
+            "p95": 1.1693890333175654,
+            "p99": 1.4433899974822997,
+            "max": 1.5464894771575928,
+            "frame_max_p50": 1.413331389427185,
+            "frame_max_p95": 1.5006867170333862
+          },
+          "h_eff": {
+            "n": 4887,
+            "p50": 0.003341941861435771,
+            "p90": 0.00675297528505326,
+            "p95": 0.0074372850358486176,
+            "p99": 0.008190330713987351,
+            "max": 0.008938834071159363,
+            "frame_max_p50": 0.00798315554857254,
+            "frame_max_p95": 0.008614654839038848
+          }
+        },
+        "sweep": [
+          {
+            "dead_m": 0.025,
+            "lethal_m": 0.15,
+            "soft_fraction": 0.0,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 0.0,
+            "top20_nonhard_roi_cost": 0.0,
+            "implied_cruise_0p8_mps": 0.8,
+            "implied_cruise_1p5_mps": 1.5
+          },
+          {
+            "dead_m": 0.03,
+            "lethal_m": 0.15,
+            "soft_fraction": 0.0,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 0.0,
+            "top20_nonhard_roi_cost": 0.0,
+            "implied_cruise_0p8_mps": 0.8,
+            "implied_cruise_1p5_mps": 1.5
+          },
+          {
+            "dead_m": 0.035,
+            "lethal_m": 0.15,
+            "soft_fraction": 0.0,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 0.0,
+            "top20_nonhard_roi_cost": 0.0,
+            "implied_cruise_0p8_mps": 0.8,
+            "implied_cruise_1p5_mps": 1.5
+          },
+          {
+            "dead_m": 0.04,
+            "lethal_m": 0.15,
+            "soft_fraction": 0.0,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 0.0,
+            "top20_nonhard_roi_cost": 0.0,
+            "implied_cruise_0p8_mps": 0.8,
+            "implied_cruise_1p5_mps": 1.5
+          },
+          {
+            "dead_m": 0.06,
+            "lethal_m": 0.15,
+            "soft_fraction": 0.0,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 0.0,
+            "top20_nonhard_roi_cost": 0.0,
+            "implied_cruise_0p8_mps": 0.8,
+            "implied_cruise_1p5_mps": 1.5
+          },
+          {
+            "dead_m": 0.025,
+            "lethal_m": 0.18,
+            "soft_fraction": 0.0,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 0.0,
+            "top20_nonhard_roi_cost": 0.0,
+            "implied_cruise_0p8_mps": 0.8,
+            "implied_cruise_1p5_mps": 1.5
+          },
+          {
+            "dead_m": 0.03,
+            "lethal_m": 0.18,
+            "soft_fraction": 0.0,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 0.0,
+            "top20_nonhard_roi_cost": 0.0,
+            "implied_cruise_0p8_mps": 0.8,
+            "implied_cruise_1p5_mps": 1.5
+          },
+          {
+            "dead_m": 0.035,
+            "lethal_m": 0.18,
+            "soft_fraction": 0.0,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 0.0,
+            "top20_nonhard_roi_cost": 0.0,
+            "implied_cruise_0p8_mps": 0.8,
+            "implied_cruise_1p5_mps": 1.5
+          },
+          {
+            "dead_m": 0.04,
+            "lethal_m": 0.18,
+            "soft_fraction": 0.0,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 0.0,
+            "top20_nonhard_roi_cost": 0.0,
+            "implied_cruise_0p8_mps": 0.8,
+            "implied_cruise_1p5_mps": 1.5
+          },
+          {
+            "dead_m": 0.06,
+            "lethal_m": 0.18,
+            "soft_fraction": 0.0,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 0.0,
+            "top20_nonhard_roi_cost": 0.0,
+            "implied_cruise_0p8_mps": 0.8,
+            "implied_cruise_1p5_mps": 1.5
+          },
+          {
+            "dead_m": 0.025,
+            "lethal_m": 0.2,
+            "soft_fraction": 0.0,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 0.0,
+            "top20_nonhard_roi_cost": 0.0,
+            "implied_cruise_0p8_mps": 0.8,
+            "implied_cruise_1p5_mps": 1.5
+          },
+          {
+            "dead_m": 0.03,
+            "lethal_m": 0.2,
+            "soft_fraction": 0.0,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 0.0,
+            "top20_nonhard_roi_cost": 0.0,
+            "implied_cruise_0p8_mps": 0.8,
+            "implied_cruise_1p5_mps": 1.5
+          },
+          {
+            "dead_m": 0.035,
+            "lethal_m": 0.2,
+            "soft_fraction": 0.0,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 0.0,
+            "top20_nonhard_roi_cost": 0.0,
+            "implied_cruise_0p8_mps": 0.8,
+            "implied_cruise_1p5_mps": 1.5
+          },
+          {
+            "dead_m": 0.04,
+            "lethal_m": 0.2,
+            "soft_fraction": 0.0,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 0.0,
+            "top20_nonhard_roi_cost": 0.0,
+            "implied_cruise_0p8_mps": 0.8,
+            "implied_cruise_1p5_mps": 1.5
+          },
+          {
+            "dead_m": 0.06,
+            "lethal_m": 0.2,
+            "soft_fraction": 0.0,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 0.0,
+            "top20_nonhard_roi_cost": 0.0,
+            "implied_cruise_0p8_mps": 0.8,
+            "implied_cruise_1p5_mps": 1.5
+          },
+          {
+            "dead_m": 0.025,
+            "lethal_m": 0.22,
+            "soft_fraction": 0.0,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 0.0,
+            "top20_nonhard_roi_cost": 0.0,
+            "implied_cruise_0p8_mps": 0.8,
+            "implied_cruise_1p5_mps": 1.5
+          },
+          {
+            "dead_m": 0.03,
+            "lethal_m": 0.22,
+            "soft_fraction": 0.0,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 0.0,
+            "top20_nonhard_roi_cost": 0.0,
+            "implied_cruise_0p8_mps": 0.8,
+            "implied_cruise_1p5_mps": 1.5
+          },
+          {
+            "dead_m": 0.035,
+            "lethal_m": 0.22,
+            "soft_fraction": 0.0,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 0.0,
+            "top20_nonhard_roi_cost": 0.0,
+            "implied_cruise_0p8_mps": 0.8,
+            "implied_cruise_1p5_mps": 1.5
+          },
+          {
+            "dead_m": 0.04,
+            "lethal_m": 0.22,
+            "soft_fraction": 0.0,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 0.0,
+            "top20_nonhard_roi_cost": 0.0,
+            "implied_cruise_0p8_mps": 0.8,
+            "implied_cruise_1p5_mps": 1.5
+          },
+          {
+            "dead_m": 0.06,
+            "lethal_m": 0.22,
+            "soft_fraction": 0.0,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 0.0,
+            "top20_nonhard_roi_cost": 0.0,
+            "implied_cruise_0p8_mps": 0.8,
+            "implied_cruise_1p5_mps": 1.5
+          }
+        ],
+        "recorded_occupancy_frames": 137,
+        "recorded_occupancy_counts": {
+          "unknown": 3227,
+          "zero": 4887,
+          "soft": 106,
+          "hard": 0
+        },
+        "recorded_occupancy_hard_frames": 0
+      }
+    },
+    "curb": {
+      "bag": "/home/shelter/ros2_ws/bags/stage4_w2_c1_curb_7p5cm_20261208_144439",
+      "duration_s": 14.726900305,
+      "start_local": "2026-12-08T14:44:39+08:00",
+      "message_count": 3101,
+      "topic_counts": {
+        "/grid_cost_map/local_grid_map": 127,
+        "/grid_cost_map/local_occupancy_grid_map": 127
+      },
+      "capture_topic_counts": {
+        "/processed_map": 1,
+        "/gnss_origin": 1,
+        "/gnss": 0,
+        "/odom_by_imu_gnss": 0,
+        "/imu/raw_data": 0,
+        "/ins/heading_invalid": 0,
+        "/all_lidars_preprocessed_ros": 128,
+        "/local_planning/input_timing": 128,
+        "/rslidar_points_fairy": 148,
+        "/tracking/metrics": 255,
+        "/local_planning/pdt_path_in_map": 128,
+        "/chassis/state": 129,
+        "/grid_cost_map/global_grid_map": 1,
+        "/tf": 34,
+        "/ins/imu": 0,
+        "/global_laser_cloud_map": 1,
+        "/rosout": 214,
+        "/local_planning/speed_limited_path": 128,
+        "/move_base_simple/goal": 0,
+        "/parameter_events": 0,
+        "/local_planning/obstacle_speed_limit": 106,
+        "/cmd_vel": 255,
+        "/local_planning/speed_profiled_path": 128,
+        "/tracking/state": 256,
+        "/ndt_out/ndt_pose": 34,
+        "/grid_cost_map/local_grid_map": 127,
+        "/brake": 255,
+        "/ndt_out/ins_pose_guess_marker": 0,
+        "/chassis/measured_twist": 0,
+        "/all_lidars_preprocessed_ndt_ros": 128,
+        "/tf_static": 5,
+        "/grid_cost_map/global_occupancy_grid_map": 1,
+        "/grid_cost_map/local_occupancy_grid_map": 127,
+        "/global_planning/path": 0,
+        "/local_planning/navigation_fallback": 128,
+        "/tracking/input_timing": 255,
+        "/initialpose": 0
+      },
+      "height": {
+        "roi_veh_m": [
+          3.5,
+          4.6,
+          -0.6,
+          0.6
+        ],
+        "window_s": null,
+        "frames": 127,
+        "layers": {
+          "elevation": {
+            "n": 1345,
+            "p50": 0.43066754937171936,
+            "p90": 1.7649261474609375,
+            "p95": 1.766650915145874,
+            "p99": 1.7683219909667969,
+            "max": 1.7685754299163818,
+            "frame_max_p50": 1.7666524648666382,
+            "frame_max_p95": 1.7684147357940674
+          },
+          "terrain_step": {
+            "n": 1345,
+            "p50": 0.00840693712234497,
+            "p90": 0.07491538673639302,
+            "p95": 0.0885697066783905,
+            "p99": 0.08939955979585647,
+            "max": 0.09055019915103912,
+            "frame_max_p50": 0.088636115193367,
+            "frame_max_p95": 0.08965197131037712
+          },
+          "terrain_roughness": {
+            "n": 762,
+            "p50": 0.024801092222332954,
+            "p90": 0.03044398743659258,
+            "p95": 0.030896125175058842,
+            "p99": 0.03160806503146887,
+            "max": 0.03215174376964569,
+            "frame_max_p50": 0.030643882229924202,
+            "frame_max_p95": 0.03177735917270183
+          },
+          "slope_deg": {
+            "n": 822,
+            "p50": 8.003441333770752,
+            "p90": 15.491116905212403,
+            "p95": 74.29116897583008,
+            "p99": 74.30365852355958,
+            "max": 75.73722839355469,
+            "frame_max_p50": 15.45240592956543,
+            "frame_max_p95": 74.30408096313477
+          },
+          "h_eff": {
+            "n": 1345,
+            "p50": 0.43066754937171936,
+            "p90": 1.7649261474609375,
+            "p95": 1.766650915145874,
+            "p99": 1.7683219909667969,
+            "max": 1.7685754299163818,
+            "frame_max_p50": 1.7666524648666382,
+            "frame_max_p95": 1.7684147357940674
+          }
+        },
+        "sweep": [
+          {
+            "dead_m": 0.025,
+            "lethal_m": 0.15,
+            "soft_fraction": 0.40892193308550184,
+            "hard_fraction": 0.5814126394052045,
+            "hard_frames": 127,
+            "hard_frame_fraction": 1.0,
+            "mean_cost": 74.69293680297397,
+            "top20_nonhard_roi_cost": 60.336283185840706,
+            "implied_cruise_0p8_mps": 0.3813400758533503,
+            "implied_cruise_1p5_mps": 0.7150126422250317
+          },
+          {
+            "dead_m": 0.03,
+            "lethal_m": 0.15,
+            "soft_fraction": 0.40892193308550184,
+            "hard_fraction": 0.5814126394052045,
+            "hard_frames": 127,
+            "hard_frame_fraction": 1.0,
+            "mean_cost": 73.70185873605948,
+            "top20_nonhard_roi_cost": 58.75221238938053,
+            "implied_cruise_0p8_mps": 0.3923315875022575,
+            "implied_cruise_1p5_mps": 0.7356217265667329
+          },
+          {
+            "dead_m": 0.035,
+            "lethal_m": 0.15,
+            "soft_fraction": 0.40892193308550184,
+            "hard_fraction": 0.5814126394052045,
+            "hard_frames": 127,
+            "hard_frame_fraction": 1.0,
+            "mean_cost": 72.6453531598513,
+            "top20_nonhard_roi_cost": 56.982300884955755,
+            "implied_cruise_0p8_mps": 0.40461260610438865,
+            "implied_cruise_1p5_mps": 0.7586486364457288
+          },
+          {
+            "dead_m": 0.04,
+            "lethal_m": 0.15,
+            "soft_fraction": 0.40892193308550184,
+            "hard_fraction": 0.5814126394052045,
+            "hard_frames": 127,
+            "hard_frame_fraction": 1.0,
+            "mean_cost": 71.48327137546468,
+            "top20_nonhard_roi_cost": 55.07964601769911,
+            "implied_cruise_0p8_mps": 0.4178147011016797,
+            "implied_cruise_1p5_mps": 0.7834025645656493
+          },
+          {
+            "dead_m": 0.06,
+            "lethal_m": 0.15,
+            "soft_fraction": 0.40892193308550184,
+            "hard_fraction": 0.5814126394052045,
+            "hard_frames": 127,
+            "hard_frame_fraction": 1.0,
+            "mean_cost": 65.54795539033458,
+            "top20_nonhard_roi_cost": 45.584070796460175,
+            "implied_cruise_0p8_mps": 0.48370236590211313,
+            "implied_cruise_1p5_mps": 0.9069419360664621
+          },
+          {
+            "dead_m": 0.025,
+            "lethal_m": 0.18,
+            "soft_fraction": 0.40892193308550184,
+            "hard_fraction": 0.5814126394052045,
+            "hard_frames": 127,
+            "hard_frame_fraction": 1.0,
+            "mean_cost": 71.57472118959107,
+            "top20_nonhard_roi_cost": 48.769911504424776,
+            "implied_cruise_0p8_mps": 0.4615965324182771,
+            "implied_cruise_1p5_mps": 0.8654934982842695
+          },
+          {
+            "dead_m": 0.03,
+            "lethal_m": 0.18,
+            "soft_fraction": 0.40892193308550184,
+            "hard_fraction": 0.5814126394052045,
+            "hard_frames": 127,
+            "hard_frame_fraction": 1.0,
+            "mean_cost": 70.6825278810409,
+            "top20_nonhard_roi_cost": 47.11504424778761,
+            "implied_cruise_0p8_mps": 0.4730792848112697,
+            "implied_cruise_1p5_mps": 0.8870236590211307
+          },
+          {
+            "dead_m": 0.035,
+            "lethal_m": 0.18,
+            "soft_fraction": 0.40892193308550184,
+            "hard_fraction": 0.5814126394052045,
+            "hard_frames": 127,
+            "hard_frame_fraction": 1.0,
+            "mean_cost": 69.7360594795539,
+            "top20_nonhard_roi_cost": 45.38053097345133,
+            "implied_cruise_0p8_mps": 0.4851146830413582,
+            "implied_cruise_1p5_mps": 0.9095900307025465
+          },
+          {
+            "dead_m": 0.04,
+            "lethal_m": 0.18,
+            "soft_fraction": 0.40892193308550184,
+            "hard_fraction": 0.5814126394052045,
+            "hard_frames": 127,
+            "hard_frame_fraction": 1.0,
+            "mean_cost": 68.71672862453532,
+            "top20_nonhard_roi_cost": 43.60176991150443,
+            "implied_cruise_0p8_mps": 0.4974571067364999,
+            "implied_cruise_1p5_mps": 0.9327320751309374
+          },
+          {
+            "dead_m": 0.06,
+            "lethal_m": 0.18,
+            "soft_fraction": 0.40892193308550184,
+            "hard_fraction": 0.5814126394052045,
+            "hard_frames": 127,
+            "hard_frame_fraction": 1.0,
+            "mean_cost": 63.79479553903346,
+            "top20_nonhard_roi_cost": 34.4070796460177,
+            "implied_cruise_0p8_mps": 0.5612569983745711,
+            "implied_cruise_1p5_mps": 1.0523568719523209
+          },
+          {
+            "dead_m": 0.025,
+            "lethal_m": 0.2,
+            "soft_fraction": 0.40892193308550184,
+            "hard_fraction": 0.5814126394052045,
+            "hard_frames": 127,
+            "hard_frame_fraction": 1.0,
+            "mean_cost": 70.08698884758364,
+            "top20_nonhard_roi_cost": 43.30088495575221,
+            "implied_cruise_0p8_mps": 0.49954487989886226,
+            "implied_cruise_1p5_mps": 0.9366466498103667
+          },
+          {
+            "dead_m": 0.03,
+            "lethal_m": 0.2,
+            "soft_fraction": 0.40892193308550184,
+            "hard_fraction": 0.5814126394052045,
+            "hard_frames": 127,
+            "hard_frame_fraction": 1.0,
+            "mean_cost": 69.26245353159851,
+            "top20_nonhard_roi_cost": 41.743362831858406,
+            "implied_cruise_0p8_mps": 0.5103521762687376,
+            "implied_cruise_1p5_mps": 0.9569103305038831
+          },
+          {
+            "dead_m": 0.035,
+            "lethal_m": 0.2,
+            "soft_fraction": 0.40892193308550184,
+            "hard_fraction": 0.5814126394052045,
+            "hard_frames": 127,
+            "hard_frame_fraction": 1.0,
+            "mean_cost": 68.37249070631971,
+            "top20_nonhard_roi_cost": 40.14159292035398,
+            "implied_cruise_0p8_mps": 0.5214664981036663,
+            "implied_cruise_1p5_mps": 0.9777496839443742
+          },
+          {
+            "dead_m": 0.04,
+            "lethal_m": 0.2,
+            "soft_fraction": 0.40892193308550184,
+            "hard_fraction": 0.5814126394052045,
+            "hard_frames": 127,
+            "hard_frame_fraction": 1.0,
+            "mean_cost": 67.44832713754647,
+            "top20_nonhard_roi_cost": 38.36283185840708,
+            "implied_cruise_0p8_mps": 0.5338089217988081,
+            "implied_cruise_1p5_mps": 1.0008917283727652
+          },
+          {
+            "dead_m": 0.06,
+            "lethal_m": 0.2,
+            "soft_fraction": 0.40892193308550184,
+            "hard_fraction": 0.5814126394052045,
+            "hard_frames": 127,
+            "hard_frame_fraction": 1.0,
+            "mean_cost": 63.04014869888476,
+            "top20_nonhard_roi_cost": 29.663716814159294,
+            "implied_cruise_0p8_mps": 0.5941701282282825,
+            "implied_cruise_1p5_mps": 1.1140689904280296
+          },
+          {
+            "dead_m": 0.025,
+            "lethal_m": 0.22,
+            "soft_fraction": 0.40892193308550184,
+            "hard_fraction": 0.5814126394052045,
+            "hard_frames": 127,
+            "hard_frame_fraction": 1.0,
+            "mean_cost": 68.91970260223049,
+            "top20_nonhard_roi_cost": 39.06194690265487,
+            "implied_cruise_0p8_mps": 0.5289579194509663,
+            "implied_cruise_1p5_mps": 0.9917960989705616
+          },
+          {
+            "dead_m": 0.03,
+            "lethal_m": 0.22,
+            "soft_fraction": 0.40892193308550184,
+            "hard_fraction": 0.5814126394052045,
+            "hard_frames": 127,
+            "hard_frame_fraction": 1.0,
+            "mean_cost": 68.14721189591079,
+            "top20_nonhard_roi_cost": 37.389380530973455,
+            "implied_cruise_0p8_mps": 0.5405634820299801,
+            "implied_cruise_1p5_mps": 1.0135565288062125
+          },
+          {
+            "dead_m": 0.035,
+            "lethal_m": 0.22,
+            "soft_fraction": 0.40892193308550184,
+            "hard_fraction": 0.5814126394052045,
+            "hard_frames": 127,
+            "hard_frame_fraction": 1.0,
+            "mean_cost": 67.3085501858736,
+            "top20_nonhard_roi_cost": 35.75221238938053,
+            "implied_cruise_0p8_mps": 0.5519234242369514,
+            "implied_cruise_1p5_mps": 1.0348564204442838
+          },
+          {
+            "dead_m": 0.04,
+            "lethal_m": 0.22,
+            "soft_fraction": 0.40892193308550184,
+            "hard_fraction": 0.5814126394052045,
+            "hard_frames": 127,
+            "hard_frame_fraction": 1.0,
+            "mean_cost": 66.44535315985131,
+            "top20_nonhard_roi_cost": 34.08849557522124,
+            "implied_cruise_0p8_mps": 0.5634675817229547,
+            "implied_cruise_1p5_mps": 1.05650171573054
+          },
+          {
+            "dead_m": 0.06,
+            "lethal_m": 0.22,
+            "soft_fraction": 0.40892193308550184,
+            "hard_fraction": 0.5814126394052045,
+            "hard_frames": 127,
+            "hard_frame_fraction": 1.0,
+            "mean_cost": 62.493680297397766,
+            "top20_nonhard_roi_cost": 26.15929203539823,
+            "implied_cruise_0p8_mps": 0.618486545060502,
+            "implied_cruise_1p5_mps": 1.1596622719884413
+          }
+        ],
+        "recorded_occupancy_frames": 127,
+        "recorded_occupancy_counts": {
+          "unknown": 32,
+          "zero": 8,
+          "soft": 140,
+          "hard": 1344
+        },
+        "recorded_occupancy_hard_frames": 127
+      },
+      "curb_core": {
+        "roi_veh_m": [
+          4.0,
+          4.1,
+          0.1,
+          0.8
+        ],
+        "window_s": null,
+        "frames": 127,
+        "layers": {
+          "elevation": {
+            "n": 381,
+            "p50": 0.03254079073667526,
+            "p90": 0.03476666659116745,
+            "p95": 0.03542964905500412,
+            "p99": 0.036626820266246786,
+            "max": 0.03789746016263962,
+            "frame_max_p50": 0.03426831215620041,
+            "frame_max_p95": 0.036076097190380095
+          },
+          "terrain_step": {
+            "n": 381,
+            "p50": 0.0837121456861496,
+            "p90": 0.08897529542446136,
+            "p95": 0.08931530267000198,
+            "p99": 0.08988414108753204,
+            "max": 0.09055019915103912,
+            "frame_max_p50": 0.088636115193367,
+            "frame_max_p95": 0.08965197131037712
+          },
+          "terrain_roughness": {
+            "n": 381,
+            "p50": 0.015008923597633839,
+            "p90": 0.026751061901450157,
+            "p95": 0.027030861005187035,
+            "p99": 0.0289813794195652,
+            "max": 0.03018842451274395,
+            "frame_max_p50": 0.0263795368373394,
+            "frame_max_p95": 0.02863532081246376
+          },
+          "slope_deg": {
+            "n": 381,
+            "p50": 11.076292991638184,
+            "p90": 15.425619125366211,
+            "p95": 15.497267723083496,
+            "p99": 15.727320480346679,
+            "max": 15.793614387512207,
+            "frame_max_p50": 15.329133033752441,
+            "frame_max_p95": 15.66154613494873
+          },
+          "h_eff": {
+            "n": 381,
+            "p50": 0.0837121456861496,
+            "p90": 0.08897529542446136,
+            "p95": 0.08931530267000198,
+            "p99": 0.08988414108753204,
+            "max": 0.09055019915103912,
+            "frame_max_p50": 0.088636115193367,
+            "frame_max_p95": 0.08965197131037712
+          }
+        },
+        "sweep": [
+          {
+            "dead_m": 0.025,
+            "lethal_m": 0.15,
+            "soft_fraction": 1.0,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 44.249343832021,
+            "top20_nonhard_roi_cost": 50.675324675324674,
+            "implied_cruise_0p8_mps": 0.4483752981712166,
+            "implied_cruise_1p5_mps": 0.8407036840710311
+          },
+          {
+            "dead_m": 0.03,
+            "lethal_m": 0.15,
+            "soft_fraction": 1.0,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 42.00524934383202,
+            "top20_nonhard_roi_cost": 48.701298701298704,
+            "implied_cruise_0p8_mps": 0.4620726212562947,
+            "implied_cruise_1p5_mps": 0.8663861648555526
+          },
+          {
+            "dead_m": 0.035,
+            "lethal_m": 0.15,
+            "soft_fraction": 1.0,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 39.58005249343832,
+            "top20_nonhard_roi_cost": 46.54545454545455,
+            "implied_cruise_0p8_mps": 0.4770315398886828,
+            "implied_cruise_1p5_mps": 0.8944341372912802
+          },
+          {
+            "dead_m": 0.04,
+            "lethal_m": 0.15,
+            "soft_fraction": 1.0,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 36.92125984251968,
+            "top20_nonhard_roi_cost": 44.23376623376623,
+            "implied_cruise_0p8_mps": 0.4930718261330507,
+            "implied_cruise_1p5_mps": 0.9245096739994699
+          },
+          {
+            "dead_m": 0.06,
+            "lethal_m": 0.15,
+            "soft_fraction": 1.0,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 23.341207349081365,
+            "top20_nonhard_roi_cost": 32.324675324675326,
+            "implied_cruise_0p8_mps": 0.5757063344818446,
+            "implied_cruise_1p5_mps": 1.0794493771534586
+          },
+          {
+            "dead_m": 0.025,
+            "lethal_m": 0.18,
+            "soft_fraction": 1.0,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 35.879265091863516,
+            "top20_nonhard_roi_cost": 41.077922077922075,
+            "implied_cruise_0p8_mps": 0.5149695202756427,
+            "implied_cruise_1p5_mps": 0.9655678505168301
+          },
+          {
+            "dead_m": 0.03,
+            "lethal_m": 0.18,
+            "soft_fraction": 1.0,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 33.813648293963254,
+            "top20_nonhard_roi_cost": 39.103896103896105,
+            "implied_cruise_0p8_mps": 0.528666843360721,
+            "implied_cruise_1p5_mps": 0.9912503313013518
+          },
+          {
+            "dead_m": 0.035,
+            "lethal_m": 0.18,
+            "soft_fraction": 1.0,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 31.606299212598426,
+            "top20_nonhard_roi_cost": 37.103896103896105,
+            "implied_cruise_0p8_mps": 0.5425443943811291,
+            "implied_cruise_1p5_mps": 1.017270739464617
+          },
+          {
+            "dead_m": 0.04,
+            "lethal_m": 0.18,
+            "soft_fraction": 1.0,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 29.246719160104988,
+            "top20_nonhard_roi_cost": 35.064935064935064,
+            "implied_cruise_0p8_mps": 0.5566922873045322,
+            "implied_cruise_1p5_mps": 1.043798038695998
+          },
+          {
+            "dead_m": 0.06,
+            "lethal_m": 0.18,
+            "soft_fraction": 1.0,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 17.761154855643046,
+            "top20_nonhard_roi_cost": 24.38961038961039,
+            "implied_cruise_0p8_mps": 0.6307659687251524,
+            "implied_cruise_1p5_mps": 1.182686191359661
+          },
+          {
+            "dead_m": 0.025,
+            "lethal_m": 0.2,
+            "soft_fraction": 1.0,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 31.88976377952756,
+            "top20_nonhard_roi_cost": 36.37662337662338,
+            "implied_cruise_0p8_mps": 0.5475907765703685,
+            "implied_cruise_1p5_mps": 1.026732706069441
+          },
+          {
+            "dead_m": 0.03,
+            "lethal_m": 0.2,
+            "soft_fraction": 1.0,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 29.95275590551181,
+            "top20_nonhard_roi_cost": 34.701298701298704,
+            "implied_cruise_0p8_mps": 0.5592154783991519,
+            "implied_cruise_1p5_mps": 1.0485290219984098
+          },
+          {
+            "dead_m": 0.035,
+            "lethal_m": 0.2,
+            "soft_fraction": 1.0,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 27.88713910761155,
+            "top20_nonhard_roi_cost": 32.87012987012987,
+            "implied_cruise_0p8_mps": 0.5719215478399152,
+            "implied_cruise_1p5_mps": 1.072352902199841
+          },
+          {
+            "dead_m": 0.04,
+            "lethal_m": 0.2,
+            "soft_fraction": 1.0,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 25.695538057742784,
+            "top20_nonhard_roi_cost": 30.77922077922078,
+            "implied_cruise_0p8_mps": 0.5864298966339784,
+            "implied_cruise_1p5_mps": 1.0995560561887094
+          },
+          {
+            "dead_m": 0.06,
+            "lethal_m": 0.2,
+            "soft_fraction": 1.0,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 15.362204724409448,
+            "top20_nonhard_roi_cost": 21.103896103896105,
+            "implied_cruise_0p8_mps": 0.6535648025443944,
+            "implied_cruise_1p5_mps": 1.2254340047707395
+          },
+          {
+            "dead_m": 0.025,
+            "lethal_m": 0.22,
+            "soft_fraction": 1.0,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 28.73490813648294,
+            "top20_nonhard_roi_cost": 33.01298701298701,
+            "implied_cruise_0p8_mps": 0.5709302941956004,
+            "implied_cruise_1p5_mps": 1.0704943016167505
+          },
+          {
+            "dead_m": 0.03,
+            "lethal_m": 0.22,
+            "soft_fraction": 1.0,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 26.921259842519685,
+            "top20_nonhard_roi_cost": 31.07792207792208,
+            "implied_cruise_0p8_mps": 0.5843572753776836,
+            "implied_cruise_1p5_mps": 1.0956698913331566
+          },
+          {
+            "dead_m": 0.035,
+            "lethal_m": 0.22,
+            "soft_fraction": 1.0,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 24.965879265091864,
+            "top20_nonhard_roi_cost": 29.22077922077922,
+            "implied_cruise_0p8_mps": 0.5972435727537768,
+            "implied_cruise_1p5_mps": 1.1198316989133315
+          },
+          {
+            "dead_m": 0.04,
+            "lethal_m": 0.22,
+            "soft_fraction": 1.0,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 22.95538057742782,
+            "top20_nonhard_roi_cost": 27.324675324675326,
+            "implied_cruise_0p8_mps": 0.6104002120328652,
+            "implied_cruise_1p5_mps": 1.1445003975616221
+          },
+          {
+            "dead_m": 0.06,
+            "lethal_m": 0.22,
+            "soft_fraction": 1.0,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 13.572178477690288,
+            "top20_nonhard_roi_cost": 18.558441558441558,
+            "implied_cruise_0p8_mps": 0.6712271402067321,
+            "implied_cruise_1p5_mps": 1.2585508878876226
+          }
+        ],
+        "recorded_occupancy_frames": 127,
+        "recorded_occupancy_counts": {
+          "unknown": 0,
+          "zero": 0,
+          "soft": 127,
+          "hard": 254
+        },
+        "recorded_occupancy_hard_frames": 127
+      }
+    },
+    "bollard": {
+      "bag": "/home/shelter/ros2_ws/bags/stage4_w2_c1_bollard_20261208_144041",
+      "duration_s": 14.720881738,
+      "start_local": "2026-12-08T14:40:41+08:00",
+      "message_count": 8260,
+      "topic_counts": {
+        "/grid_cost_map/local_grid_map": 146,
+        "/grid_cost_map/local_occupancy_grid_map": 146
+      },
+      "capture_topic_counts": {
+        "/processed_map": 1,
+        "/chassis/measured_twist": 341,
+        "/chassis/state": 138,
+        "/move_base_simple/goal": 0,
+        "/initialpose": 0,
+        "/local_planning/input_timing": 137,
+        "/local_planning/speed_profiled_path": 137,
+        "/odom_by_imu_gnss": 1474,
+        "/gnss": 1473,
+        "/gnss_origin": 1,
+        "/imu/raw_data": 1473,
+        "/parameter_events": 0,
+        "/local_planning/obstacle_speed_limit": 100,
+        "/cmd_vel": 274,
+        "/rslidar_points_fairy": 138,
+        "/ins/heading_invalid": 0,
+        "/ins/imu": 0,
+        "/global_laser_cloud_map": 1,
+        "/all_lidars_preprocessed_ndt_ros": 147,
+        "/tf_static": 5,
+        "/grid_cost_map/global_occupancy_grid_map": 1,
+        "/grid_cost_map/local_occupancy_grid_map": 146,
+        "/rosout": 256,
+        "/local_planning/speed_limited_path": 137,
+        "/tf": 43,
+        "/grid_cost_map/global_grid_map": 1,
+        "/local_planning/pdt_path_in_map": 137,
+        "/tracking/metrics": 274,
+        "/tracking/state": 275,
+        "/ndt_out/ndt_pose": 43,
+        "/grid_cost_map/local_grid_map": 146,
+        "/brake": 274,
+        "/ndt_out/ins_pose_guess_marker": 129,
+        "/tracking/input_timing": 274,
+        "/global_planning/path": 0,
+        "/local_planning/navigation_fallback": 137,
+        "/all_lidars_preprocessed_ros": 147
+      },
+      "height": {
+        "roi_veh_m": [
+          1.0,
+          2.6,
+          -0.5,
+          0.5
+        ],
+        "window_s": null,
+        "frames": 146,
+        "layers": {
+          "elevation": {
+            "n": 876,
+            "p50": 0.1997888684272766,
+            "p90": 0.2862798571586609,
+            "p95": 0.2885836958885193,
+            "p99": 0.29007869958877563,
+            "max": 0.29257041215896606,
+            "frame_max_p50": 0.287400484085083,
+            "frame_max_p95": 0.2903585433959961
+          },
+          "terrain_step": {
+            "n": 876,
+            "p50": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "max": 0.0,
+            "frame_max_p50": 0.0,
+            "frame_max_p95": 0.0
+          },
+          "terrain_roughness": {
+            "n": 278,
+            "p50": 0.0008651048119645566,
+            "p90": 0.0015459113055840137,
+            "p95": 0.0017644613049924353,
+            "p99": 0.0023561549047008187,
+            "max": 0.002891595708206296,
+            "frame_max_p50": 0.0012444714084267616,
+            "frame_max_p95": 0.0020206281915307045
+          },
+          "slope_deg": {
+            "n": 508,
+            "p50": 0.6070005893707275,
+            "p90": 7.943174123764038,
+            "p95": 8.526523447036743,
+            "p99": 8.539959239959718,
+            "max": 8.547435760498047,
+            "frame_max_p50": 0.5863153636455536,
+            "frame_max_p95": 8.537503480911255
+          },
+          "h_eff": {
+            "n": 876,
+            "p50": 0.1997888684272766,
+            "p90": 0.2862798571586609,
+            "p95": 0.2885836958885193,
+            "p99": 0.29007869958877563,
+            "max": 0.29257041215896606,
+            "frame_max_p50": 0.287400484085083,
+            "frame_max_p95": 0.2903585433959961
+          }
+        },
+        "sweep": [
+          {
+            "dead_m": 0.025,
+            "lethal_m": 0.15,
+            "soft_fraction": 0.026255707762557076,
+            "hard_fraction": 0.6255707762557078,
+            "hard_frames": 146,
+            "hard_frame_fraction": 1.0,
+            "mean_cost": 64.06392694063926,
+            "top20_nonhard_roi_cost": 20.0,
+            "implied_cruise_0p8_mps": 0.6612244897959184,
+            "implied_cruise_1p5_mps": 1.239795918367347
+          },
+          {
+            "dead_m": 0.03,
+            "lethal_m": 0.15,
+            "soft_fraction": 0.026255707762557076,
+            "hard_fraction": 0.6255707762557078,
+            "hard_frames": 146,
+            "hard_frame_fraction": 1.0,
+            "mean_cost": 64.02168949771689,
+            "top20_nonhard_roi_cost": 19.439393939393938,
+            "implied_cruise_0p8_mps": 0.6651144094001238,
+            "implied_cruise_1p5_mps": 1.247089517625232
+          },
+          {
+            "dead_m": 0.035,
+            "lethal_m": 0.15,
+            "soft_fraction": 0.026255707762557076,
+            "hard_fraction": 0.6255707762557078,
+            "hard_frames": 146,
+            "hard_frame_fraction": 1.0,
+            "mean_cost": 63.97260273972603,
+            "top20_nonhard_roi_cost": 18.78787878787879,
+            "implied_cruise_0p8_mps": 0.669635126777984,
+            "implied_cruise_1p5_mps": 1.2555658627087198
+          },
+          {
+            "dead_m": 0.04,
+            "lethal_m": 0.15,
+            "soft_fraction": 0.026255707762557076,
+            "hard_fraction": 0.6255707762557078,
+            "hard_frames": 146,
+            "hard_frame_fraction": 1.0,
+            "mean_cost": 63.92123287671233,
+            "top20_nonhard_roi_cost": 18.106060606060606,
+            "implied_cruise_0p8_mps": 0.6743661100803959,
+            "implied_cruise_1p5_mps": 1.2644364564007422
+          },
+          {
+            "dead_m": 0.06,
+            "lethal_m": 0.15,
+            "soft_fraction": 0.02511415525114155,
+            "hard_fraction": 0.6255707762557078,
+            "hard_frames": 146,
+            "hard_frame_fraction": 1.0,
+            "mean_cost": 63.667808219178085,
+            "top20_nonhard_roi_cost": 14.742424242424242,
+            "implied_cruise_0p8_mps": 0.6977056277056277,
+            "implied_cruise_1p5_mps": 1.3081980519480518
+          },
+          {
+            "dead_m": 0.025,
+            "lethal_m": 0.18,
+            "soft_fraction": 0.10273972602739725,
+            "hard_fraction": 0.5490867579908676,
+            "hard_frames": 146,
+            "hard_frame_fraction": 1.0,
+            "mean_cost": 62.97831050228311,
+            "top20_nonhard_roi_cost": 85.27848101265823,
+            "implied_cruise_0p8_mps": 0.2082717644019633,
+            "implied_cruise_1p5_mps": 0.39050955825368117
+          },
+          {
+            "dead_m": 0.03,
+            "lethal_m": 0.18,
+            "soft_fraction": 0.10273972602739725,
+            "hard_fraction": 0.5490867579908676,
+            "hard_frames": 146,
+            "hard_frame_fraction": 1.0,
+            "mean_cost": 62.906392694063925,
+            "top20_nonhard_roi_cost": 84.78481012658227,
+            "implied_cruise_0p8_mps": 0.211697235856368,
+            "implied_cruise_1p5_mps": 0.39693231723068995
+          },
+          {
+            "dead_m": 0.035,
+            "lethal_m": 0.18,
+            "soft_fraction": 0.10273972602739725,
+            "hard_fraction": 0.5490867579908676,
+            "hard_frames": 146,
+            "hard_frame_fraction": 1.0,
+            "mean_cost": 62.842465753424655,
+            "top20_nonhard_roi_cost": 84.39240506329114,
+            "implied_cruise_0p8_mps": 0.21442004649961258,
+            "implied_cruise_1p5_mps": 0.40203758718677357
+          },
+          {
+            "dead_m": 0.04,
+            "lethal_m": 0.18,
+            "soft_fraction": 0.10273972602739725,
+            "hard_fraction": 0.5490867579908676,
+            "hard_frames": 146,
+            "hard_frame_fraction": 1.0,
+            "mean_cost": 62.77283105022831,
+            "top20_nonhard_roi_cost": 83.9873417721519,
+            "implied_cruise_0p8_mps": 0.2172306897442522,
+            "implied_cruise_1p5_mps": 0.40730754327047286
+          },
+          {
+            "dead_m": 0.06,
+            "lethal_m": 0.18,
+            "soft_fraction": 0.10159817351598173,
+            "hard_fraction": 0.5490867579908676,
+            "hard_frames": 146,
+            "hard_frame_fraction": 1.0,
+            "mean_cost": 62.42009132420091,
+            "top20_nonhard_roi_cost": 81.65822784810126,
+            "implied_cruise_0p8_mps": 0.23339188840093011,
+            "implied_cruise_1p5_mps": 0.43760979075174394
+          },
+          {
+            "dead_m": 0.025,
+            "lethal_m": 0.2,
+            "soft_fraction": 0.15296803652968036,
+            "hard_fraction": 0.4988584474885845,
+            "hard_frames": 146,
+            "hard_frame_fraction": 1.0,
+            "mean_cost": 61.66324200913242,
+            "top20_nonhard_roi_cost": 86.48863636363636,
+            "implied_cruise_0p8_mps": 0.19987476808905386,
+            "implied_cruise_1p5_mps": 0.37476519016697596
+          },
+          {
+            "dead_m": 0.03,
+            "lethal_m": 0.2,
+            "soft_fraction": 0.15296803652968036,
+            "hard_fraction": 0.4988584474885845,
+            "hard_frames": 146,
+            "hard_frame_fraction": 1.0,
+            "mean_cost": 61.5662100456621,
+            "top20_nonhard_roi_cost": 86.14772727272727,
+            "implied_cruise_0p8_mps": 0.20224025974025983,
+            "implied_cruise_1p5_mps": 0.37920048701298714
+          },
+          {
+            "dead_m": 0.035,
+            "lethal_m": 0.2,
+            "soft_fraction": 0.15296803652968036,
+            "hard_fraction": 0.4988584474885845,
+            "hard_frames": 146,
+            "hard_frame_fraction": 1.0,
+            "mean_cost": 61.46803652968037,
+            "top20_nonhard_roi_cost": 85.7840909090909,
+            "implied_cruise_0p8_mps": 0.20476345083487946,
+            "implied_cruise_1p5_mps": 0.383931470315399
+          },
+          {
+            "dead_m": 0.04,
+            "lethal_m": 0.2,
+            "soft_fraction": 0.15296803652968036,
+            "hard_fraction": 0.4988584474885845,
+            "hard_frames": 146,
+            "hard_frame_fraction": 1.0,
+            "mean_cost": 61.35958904109589,
+            "top20_nonhard_roi_cost": 85.42045454545455,
+            "implied_cruise_0p8_mps": 0.20728664192949903,
+            "implied_cruise_1p5_mps": 0.38866245361781065
+          },
+          {
+            "dead_m": 0.06,
+            "lethal_m": 0.2,
+            "soft_fraction": 0.15182648401826485,
+            "hard_fraction": 0.4988584474885845,
+            "hard_frames": 146,
+            "hard_frame_fraction": 1.0,
+            "mean_cost": 60.87214611872146,
+            "top20_nonhard_roi_cost": 83.64772727272727,
+            "implied_cruise_0p8_mps": 0.21958719851577,
+            "implied_cruise_1p5_mps": 0.4117259972170687
+          },
+          {
+            "dead_m": 0.025,
+            "lethal_m": 0.22,
+            "soft_fraction": 0.16666666666666666,
+            "hard_fraction": 0.4851598173515982,
+            "hard_frames": 146,
+            "hard_frame_fraction": 1.0,
+            "mean_cost": 60.364155251141554,
+            "top20_nonhard_roi_cost": 80.43956043956044,
+            "implied_cruise_0p8_mps": 0.24184794797039705,
+            "implied_cruise_1p5_mps": 0.45346490244449444
+          },
+          {
+            "dead_m": 0.03,
+            "lethal_m": 0.22,
+            "soft_fraction": 0.16666666666666666,
+            "hard_fraction": 0.4851598173515982,
+            "hard_frames": 146,
+            "hard_frame_fraction": 1.0,
+            "mean_cost": 60.25,
+            "top20_nonhard_roi_cost": 80.03296703296704,
+            "implied_cruise_0p8_mps": 0.24466920834267772,
+            "implied_cruise_1p5_mps": 0.4587547656425207
+          },
+          {
+            "dead_m": 0.035,
+            "lethal_m": 0.22,
+            "soft_fraction": 0.16666666666666666,
+            "hard_fraction": 0.4851598173515982,
+            "hard_frames": 146,
+            "hard_frame_fraction": 1.0,
+            "mean_cost": 60.12899543378995,
+            "top20_nonhard_roi_cost": 79.54945054945055,
+            "implied_cruise_0p8_mps": 0.24802422067728191,
+            "implied_cruise_1p5_mps": 0.46504541376990355
+          },
+          {
+            "dead_m": 0.04,
+            "lethal_m": 0.22,
+            "soft_fraction": 0.16666666666666666,
+            "hard_fraction": 0.4851598173515982,
+            "hard_frames": 146,
+            "hard_frame_fraction": 1.0,
+            "mean_cost": 59.992009132420094,
+            "top20_nonhard_roi_cost": 78.97802197802197,
+            "implied_cruise_0p8_mps": 0.2519892352545415,
+            "implied_cruise_1p5_mps": 0.47247981610226525
+          },
+          {
+            "dead_m": 0.06,
+            "lethal_m": 0.22,
+            "soft_fraction": 0.16552511415525115,
+            "hard_fraction": 0.4851598173515982,
+            "hard_frames": 146,
+            "hard_frame_fraction": 1.0,
+            "mean_cost": 59.40068493150685,
+            "top20_nonhard_roi_cost": 76.65934065934066,
+            "implied_cruise_0p8_mps": 0.2680780444045751,
+            "implied_cruise_1p5_mps": 0.5026463332585782
+          }
+        ],
+        "recorded_occupancy_frames": 146,
+        "recorded_occupancy_counts": {
+          "unknown": 1183,
+          "zero": 278,
+          "soft": 0,
+          "hard": 2043
+        },
+        "recorded_occupancy_hard_frames": 146
+      }
+    },
+    "driving_flat": {
+      "bag": "/home/shelter/ros2_ws/bags/stage4_w2_flat_20261209_1030",
+      "duration_s": 82.756631081,
+      "start_local": "2026-12-09T10:30:40+08:00",
+      "message_count": 111860,
+      "topic_counts": {
+        "/grid_cost_map/local_grid_map": 817,
+        "/grid_cost_map/local_occupancy_grid_map": 817,
+        "/odom_by_imu_gnss": 8182,
+        "/imu/raw_data": 8182
+      },
+      "capture_topic_counts": {
+        "/ndt_out/ins_pose_guess_marker": 766,
+        "/ndt_out/ndt_pose": 511,
+        "/grid_cost_map/local_grid_map": 817,
+        "/grid_cost_map/local_occupancy_grid_map": 817,
+        "/grid_cost_map/global_occupancy_grid_map": 1,
+        "/offset_path_clusters": 654,
+        "/tracking/metrics": 1636,
+        "/global_planning/replan_speed_limit": 4,
+        "/local_planning/pdt_path_in_map": 820,
+        "/local_planning/input_timing": 818,
+        "/ins/heading_invalid": 0,
+        "/global_planning/path": 4,
+        "/local_planning/navigation_fallback": 820,
+        "/gnss_origin": 1,
+        "/gnss": 8182,
+        "/auxiliary_info": 4,
+        "/local_planning/obstacle_speed_limit": 632,
+        "/tracking/state": 1637,
+        "/initialpose": 0,
+        "/tracking/input_timing": 1636,
+        "/chassis/measured_twist": 2069,
+        "/all_lidars_preprocessed_ground_ros": 818,
+        "/processed_map": 13,
+        "/ins/bytes": 25703,
+        "/chassis/state": 828,
+        "/global_laser_cloud_map": 1,
+        "/cmd_vel": 1636,
+        "/all_lidars_preprocessed_without_ground_ros": 818,
+        "/all_lidars_preprocessed_ros": 818,
+        "/offset_path_in_veh": 820,
+        "/local_path_in_veh": 820,
+        "/ins/raw": 25706,
+        "/odom_by_imu_gnss": 8182,
+        "/ins/pose": 0,
+        "/local_planning/speed_profiled_path": 820,
+        "/parameter_events": 0,
+        "/all_lidars_preprocessed_ndt_ros": 818,
+        "/tf_static": 5,
+        "/events/write_split": 0,
+        "/rslidar_points_fairy": 808,
+        "/ins/odometry": 0,
+        "/odom_by_imu_gnss_init": 8182,
+        "/move_base_simple/goal": 0,
+        "/imu/raw_data": 8182,
+        "/rosout": 1264,
+        "/local_planning/speed_limited_path": 820,
+        "/pdt_path_in_veh": 820,
+        "/robot_description": 1,
+        "/grid_cost_map/global_grid_map": 1,
+        "/tf": 511,
+        "/brake": 1636,
+        "/ins/imu": 0,
+        "/clicked_point": 0
+      },
+      "height": {
+        "roi_veh_m": [
+          0.8,
+          5.5,
+          -0.6,
+          0.6
+        ],
+        "window_s": [
+          0.0,
+          55.0
+        ],
+        "frames": 536,
+        "layers": {
+          "elevation": {
+            "n": 19027,
+            "p50": 0.0006789267063140869,
+            "p90": 0.005932655930519105,
+            "p95": 0.007218234986066821,
+            "p99": 0.009734973013401042,
+            "max": 0.04028787836432457,
+            "frame_max_p50": 0.008151356130838394,
+            "frame_max_p95": 0.01799004338681698
+          },
+          "terrain_step": {
+            "n": 19027,
+            "p50": 0.004201754927635193,
+            "p90": 0.010219810903072363,
+            "p95": 0.012222858518362046,
+            "p99": 0.018609926104545593,
+            "max": 0.039472393691539764,
+            "frame_max_p50": 0.011812672019004822,
+            "frame_max_p95": 0.024657119996845722
+          },
+          "terrain_roughness": {
+            "n": 18951,
+            "p50": 0.002048044465482235,
+            "p90": 0.005135128740221262,
+            "p95": 0.0060076063964515924,
+            "p99": 0.00856084143742919,
+            "max": 0.01820884458720684,
+            "frame_max_p50": 0.00624448643065989,
+            "frame_max_p95": 0.012519679265096784
+          },
+          "slope_deg": {
+            "n": 19428,
+            "p50": 0.6439177989959717,
+            "p90": 1.51219642162323,
+            "p95": 1.7492787182331075,
+            "p99": 2.468072724342345,
+            "max": 5.767756938934326,
+            "frame_max_p50": 1.751224160194397,
+            "frame_max_p95": 2.823915958404541
+          },
+          "h_eff": {
+            "n": 19027,
+            "p50": 0.005123898386955261,
+            "p90": 0.010380345582962039,
+            "p95": 0.012318645417690283,
+            "p99": 0.018691014423966465,
+            "max": 0.04028787836432457,
+            "frame_max_p50": 0.011964231729507446,
+            "frame_max_p95": 0.025150256231427193
+          }
+        },
+        "sweep": [
+          {
+            "dead_m": 0.025,
+            "lethal_m": 0.15,
+            "soft_fraction": 0.004257108319756136,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 0.019078152099647867,
+            "top20_nonhard_roi_cost": 0.0953757225433526,
+            "implied_cruise_0p8_mps": 0.7993382092721482,
+            "implied_cruise_1p5_mps": 1.4987591423852777
+          },
+          {
+            "dead_m": 0.03,
+            "lethal_m": 0.15,
+            "soft_fraction": 0.0015767067850948652,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 0.005571030640668524,
+            "top20_nonhard_roi_cost": 0.027850761954808196,
+            "implied_cruise_0p8_mps": 0.7998067498150075,
+            "implied_cruise_1p5_mps": 1.499637655903139
+          },
+          {
+            "dead_m": 0.035,
+            "lethal_m": 0.15,
+            "soft_fraction": 0.0002627844641824775,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 0.00105113785672991,
+            "top20_nonhard_roi_cost": 0.005254860746190226,
+            "implied_cruise_0p8_mps": 0.7999635377009449,
+            "implied_cruise_1p5_mps": 1.4999316331892716
+          },
+          {
+            "dead_m": 0.04,
+            "lethal_m": 0.15,
+            "soft_fraction": 5.255689283649551e-05,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 5.255689283649551e-05,
+            "top20_nonhard_roi_cost": 0.0002627430373095113,
+            "implied_cruise_0p8_mps": 0.7999981768850473,
+            "implied_cruise_1p5_mps": 1.4999965816594636
+          },
+          {
+            "dead_m": 0.06,
+            "lethal_m": 0.15,
+            "soft_fraction": 0.0,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 0.0,
+            "top20_nonhard_roi_cost": 0.0,
+            "implied_cruise_0p8_mps": 0.8,
+            "implied_cruise_1p5_mps": 1.5
+          },
+          {
+            "dead_m": 0.025,
+            "lethal_m": 0.18,
+            "soft_fraction": 0.004257108319756136,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 0.016292636779313606,
+            "top20_nonhard_roi_cost": 0.0814503415659485,
+            "implied_cruise_0p8_mps": 0.7994348343646445,
+            "implied_cruise_1p5_mps": 1.4989403144337083
+          },
+          {
+            "dead_m": 0.03,
+            "lethal_m": 0.18,
+            "soft_fraction": 0.0015767067850948652,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 0.004835234140957587,
+            "top20_nonhard_roi_cost": 0.02417235943247504,
+            "implied_cruise_0p8_mps": 0.7998322734243462,
+            "implied_cruise_1p5_mps": 1.499685512670649
+          },
+          {
+            "dead_m": 0.035,
+            "lethal_m": 0.18,
+            "soft_fraction": 0.0002627844641824775,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 0.0009460240710569191,
+            "top20_nonhard_roi_cost": 0.004729374671571204,
+            "implied_cruise_0p8_mps": 0.7999671839308503,
+            "implied_cruise_1p5_mps": 1.4999384698703442
+          },
+          {
+            "dead_m": 0.04,
+            "lethal_m": 0.18,
+            "soft_fraction": 5.255689283649551e-05,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 5.255689283649551e-05,
+            "top20_nonhard_roi_cost": 0.0002627430373095113,
+            "implied_cruise_0p8_mps": 0.7999981768850473,
+            "implied_cruise_1p5_mps": 1.4999965816594636
+          },
+          {
+            "dead_m": 0.06,
+            "lethal_m": 0.18,
+            "soft_fraction": 0.0,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 0.0,
+            "top20_nonhard_roi_cost": 0.0,
+            "implied_cruise_0p8_mps": 0.8,
+            "implied_cruise_1p5_mps": 1.5
+          },
+          {
+            "dead_m": 0.025,
+            "lethal_m": 0.2,
+            "soft_fraction": 0.004257108319756136,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 0.015031271351237715,
+            "top20_nonhard_roi_cost": 0.07514450867052024,
+            "implied_cruise_0p8_mps": 0.7994785891235107,
+            "implied_cruise_1p5_mps": 1.4990223546065824
+          },
+          {
+            "dead_m": 0.03,
+            "lethal_m": 0.2,
+            "soft_fraction": 0.0015767067850948652,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 0.00420455142691964,
+            "top20_nonhard_roi_cost": 0.021019442984760904,
+            "implied_cruise_0p8_mps": 0.7998541508037792,
+            "implied_cruise_1p5_mps": 1.499726532757086
+          },
+          {
+            "dead_m": 0.035,
+            "lethal_m": 0.2,
+            "soft_fraction": 0.0002627844641824775,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 0.0008409102853839281,
+            "top20_nonhard_roi_cost": 0.004203888596952181,
+            "implied_cruise_0p8_mps": 0.7999708301607559,
+            "implied_cruise_1p5_mps": 1.4999453065514172
+          },
+          {
+            "dead_m": 0.04,
+            "lethal_m": 0.2,
+            "soft_fraction": 5.255689283649551e-05,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 5.255689283649551e-05,
+            "top20_nonhard_roi_cost": 0.0002627430373095113,
+            "implied_cruise_0p8_mps": 0.7999981768850473,
+            "implied_cruise_1p5_mps": 1.4999965816594636
+          },
+          {
+            "dead_m": 0.06,
+            "lethal_m": 0.2,
+            "soft_fraction": 0.0,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 0.0,
+            "top20_nonhard_roi_cost": 0.0,
+            "implied_cruise_0p8_mps": 0.8,
+            "implied_cruise_1p5_mps": 1.5
+          },
+          {
+            "dead_m": 0.025,
+            "lethal_m": 0.22,
+            "soft_fraction": 0.004257108319756136,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 0.013769905923161822,
+            "top20_nonhard_roi_cost": 0.06883867577509196,
+            "implied_cruise_0p8_mps": 0.799522343882377,
+            "implied_cruise_1p5_mps": 1.4991043947794567
+          },
+          {
+            "dead_m": 0.03,
+            "lethal_m": 0.22,
+            "soft_fraction": 0.0015767067850948652,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 0.00409943764124665,
+            "top20_nonhard_roi_cost": 0.020493956910141883,
+            "implied_cruise_0p8_mps": 0.7998577970336848,
+            "implied_cruise_1p5_mps": 1.499733369438159
+          },
+          {
+            "dead_m": 0.035,
+            "lethal_m": 0.22,
+            "soft_fraction": 0.0002627844641824775,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 0.0007357964997109371,
+            "top20_nonhard_roi_cost": 0.0036784025223331584,
+            "implied_cruise_0p8_mps": 0.7999744763906613,
+            "implied_cruise_1p5_mps": 1.49995214323249
+          },
+          {
+            "dead_m": 0.04,
+            "lethal_m": 0.22,
+            "soft_fraction": 5.255689283649551e-05,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 5.255689283649551e-05,
+            "top20_nonhard_roi_cost": 0.0002627430373095113,
+            "implied_cruise_0p8_mps": 0.7999981768850473,
+            "implied_cruise_1p5_mps": 1.4999965816594636
+          },
+          {
+            "dead_m": 0.06,
+            "lethal_m": 0.22,
+            "soft_fraction": 0.0,
+            "hard_fraction": 0.0,
+            "hard_frames": 0,
+            "hard_frame_fraction": 0.0,
+            "mean_cost": 0.0,
+            "top20_nonhard_roi_cost": 0.0,
+            "implied_cruise_0p8_mps": 0.8,
+            "implied_cruise_1p5_mps": 1.5
+          }
+        ],
+        "recorded_occupancy_frames": 536,
+        "recorded_occupancy_counts": {
+          "unknown": 12656,
+          "zero": 18994,
+          "soft": 510,
+          "hard": 0
+        },
+        "recorded_occupancy_hard_frames": 0
+      },
+      "imu": {
+        "speed_bins": [
+          {
+            "bin_mps": [
+              0.08,
+              0.35
+            ],
+            "n": 4884,
+            "speed_mean_mps": 0.2644068241917715,
+            "az_rms_mps2": 0.09569743590995523,
+            "az_abs_p95_mps2": 0.1900286614709359,
+            "pitch_rate_rms_radps": 0.014411186416441272,
+            "roll_rate_rms_radps": 0.011020935987989415,
+            "abs_roll_p95_deg": 1.1435063247881823,
+            "abs_pitch_p95_deg": 1.0019265991734965
+          },
+          {
+            "bin_mps": [
+              0.35,
+              0.6
+            ],
+            "n": 0,
+            "speed_mean_mps": null,
+            "az_rms_mps2": null,
+            "az_abs_p95_mps2": null,
+            "pitch_rate_rms_radps": null,
+            "roll_rate_rms_radps": null,
+            "abs_roll_p95_deg": null,
+            "abs_pitch_p95_deg": null
+          },
+          {
+            "bin_mps": [
+              0.6,
+              0.9
+            ],
+            "n": 0,
+            "speed_mean_mps": null,
+            "az_rms_mps2": null,
+            "az_abs_p95_mps2": null,
+            "pitch_rate_rms_radps": null,
+            "roll_rate_rms_radps": null,
+            "abs_roll_p95_deg": null,
+            "abs_pitch_p95_deg": null
+          },
+          {
+            "bin_mps": [
+              0.9,
+              2.5
+            ],
+            "n": 0,
+            "speed_mean_mps": null,
+            "az_rms_mps2": null,
+            "az_abs_p95_mps2": null,
+            "pitch_rate_rms_radps": null,
+            "roll_rate_rms_radps": null,
+            "abs_roll_p95_deg": null,
+            "abs_pitch_p95_deg": null
+          }
+        ],
+        "18_39_s_speed_bins": [
+          {
+            "bin_mps": [
+              0.08,
+              0.35
+            ],
+            "n": 1708,
+            "speed_mean_mps": 0.2604460233847392,
+            "az_rms_mps2": 0.09297446699495332,
+            "az_abs_p95_mps2": 0.17704344793840096,
+            "pitch_rate_rms_radps": 0.013623747199888406,
+            "roll_rate_rms_radps": 0.010293624330146555,
+            "abs_roll_p95_deg": 0.6302318061921739,
+            "abs_pitch_p95_deg": 0.6374335277087747
+          },
+          {
+            "bin_mps": [
+              0.35,
+              0.6
+            ],
+            "n": 0,
+            "speed_mean_mps": null,
+            "az_rms_mps2": null,
+            "az_abs_p95_mps2": null,
+            "pitch_rate_rms_radps": null,
+            "roll_rate_rms_radps": null,
+            "abs_roll_p95_deg": null,
+            "abs_pitch_p95_deg": null
+          },
+          {
+            "bin_mps": [
+              0.6,
+              0.9
+            ],
+            "n": 0,
+            "speed_mean_mps": null,
+            "az_rms_mps2": null,
+            "az_abs_p95_mps2": null,
+            "pitch_rate_rms_radps": null,
+            "roll_rate_rms_radps": null,
+            "abs_roll_p95_deg": null,
+            "abs_pitch_p95_deg": null
+          },
+          {
+            "bin_mps": [
+              0.9,
+              2.5
+            ],
+            "n": 0,
+            "speed_mean_mps": null,
+            "az_rms_mps2": null,
+            "az_abs_p95_mps2": null,
+            "pitch_rate_rms_radps": null,
+            "roll_rate_rms_radps": null,
+            "abs_roll_p95_deg": null,
+            "abs_pitch_p95_deg": null
+          }
+        ],
+        "timeline_5s": [
+          {
+            "window_s": [
+              0,
+              5
+            ],
+            "step_p95_m": 0.00829840637743473,
+            "height_p95_m": 0.008311249315738678,
+            "elevation_p95_m": 0.006359316408634186,
+            "recorded_hard_roi_cells": 0,
+            "n": 403,
+            "speed_mean_mps": 0.25093884683586226,
+            "az_rms_mps2": 0.09493007623925255,
+            "az_abs_p95_mps2": 0.21797395157163196,
+            "pitch_rate_rms_radps": 0.013315097553986188,
+            "roll_rate_rms_radps": 0.008148068559296406,
+            "abs_roll_p95_deg": 1.3326643899371666,
+            "abs_pitch_p95_deg": 0.4555190556342612
+          },
+          {
+            "window_s": [
+              5,
+              10
+            ],
+            "step_p95_m": 0.009621422737836838,
+            "height_p95_m": 0.009703977406024933,
+            "elevation_p95_m": 0.00670115202665329,
+            "recorded_hard_roi_cells": 0,
+            "n": 499,
+            "speed_mean_mps": 0.26538456529784255,
+            "az_rms_mps2": 0.1271086360152848,
+            "az_abs_p95_mps2": 0.3628668745151733,
+            "pitch_rate_rms_radps": 0.014083801937162561,
+            "roll_rate_rms_radps": 0.00946865530311892,
+            "abs_roll_p95_deg": 1.2068564003234579,
+            "abs_pitch_p95_deg": 0.33107382780553735
+          },
+          {
+            "window_s": [
+              10,
+              15
+            ],
+            "step_p95_m": 0.009974265843629836,
+            "height_p95_m": 0.010208084434270856,
+            "elevation_p95_m": 0.006306269764900207,
+            "recorded_hard_roi_cells": 0,
+            "n": 499,
+            "speed_mean_mps": 0.1810421333729018,
+            "az_rms_mps2": 0.13466086139169622,
+            "az_abs_p95_mps2": 0.40061024272131196,
+            "pitch_rate_rms_radps": 0.01662331087382532,
+            "roll_rate_rms_radps": 0.008830577914964905,
+            "abs_roll_p95_deg": 0.626555858890765,
+            "abs_pitch_p95_deg": 0.4842151295933672
+          },
+          {
+            "window_s": [
+              15,
+              20
+            ],
+            "step_p95_m": 0.00861772038042545,
+            "height_p95_m": 0.00869192220270633,
+            "elevation_p95_m": 0.005866609141230581,
+            "recorded_hard_roi_cells": 0,
+            "n": 500,
+            "speed_mean_mps": 0.3052894289355074,
+            "az_rms_mps2": 0.04281622434146994,
+            "az_abs_p95_mps2": 0.08786498056411755,
+            "pitch_rate_rms_radps": 0.007677929720316947,
+            "roll_rate_rms_radps": 0.008589044355846774,
+            "abs_roll_p95_deg": 0.6848683227454261,
+            "abs_pitch_p95_deg": 0.5704941576233072
+          },
+          {
+            "window_s": [
+              20,
+              25
+            ],
+            "step_p95_m": 0.009898586571216584,
+            "height_p95_m": 0.009956248104572294,
+            "elevation_p95_m": 0.006666961312294005,
+            "recorded_hard_roi_cells": 0,
+            "n": 495,
+            "speed_mean_mps": 0.3014575304161169,
+            "az_rms_mps2": 0.04591555581060053,
+            "az_abs_p95_mps2": 0.09254105795272628,
+            "pitch_rate_rms_radps": 0.008244510757215256,
+            "roll_rate_rms_radps": 0.009356267957111935,
+            "abs_roll_p95_deg": 0.6018064192042579,
+            "abs_pitch_p95_deg": 0.40694554076066625
+          },
+          {
+            "window_s": [
+              25,
+              30
+            ],
+            "step_p95_m": 0.012386403977870941,
+            "height_p95_m": 0.012793444097042084,
+            "elevation_p95_m": 0.008012965321540833,
+            "recorded_hard_roi_cells": 0,
+            "n": 492,
+            "speed_mean_mps": 0.17515681761303653,
+            "az_rms_mps2": 0.16540607393543227,
+            "az_abs_p95_mps2": 0.434060768034399,
+            "pitch_rate_rms_radps": 0.02056051930723517,
+            "roll_rate_rms_radps": 0.009947626907454087,
+            "abs_roll_p95_deg": 0.49129904165556026,
+            "abs_pitch_p95_deg": 0.5019902569438575
+          },
+          {
+            "window_s": [
+              30,
+              35
+            ],
+            "step_p95_m": 0.013582572340965271,
+            "height_p95_m": 0.013734329491853714,
+            "elevation_p95_m": 0.0069051943719387054,
+            "recorded_hard_roi_cells": 0,
+            "n": 496,
+            "speed_mean_mps": 0.19249482092686512,
+            "az_rms_mps2": 0.13027295002874523,
+            "az_abs_p95_mps2": 0.34383604045837224,
+            "pitch_rate_rms_radps": 0.01752825623828489,
+            "roll_rate_rms_radps": 0.011912227070413567,
+            "abs_roll_p95_deg": 0.5853539724961865,
+            "abs_pitch_p95_deg": 0.5794402228265324
+          },
+          {
+            "window_s": [
+              35,
+              40
+            ],
+            "step_p95_m": 0.014017642289400098,
+            "height_p95_m": 0.014157036691904067,
+            "elevation_p95_m": 0.007844606041908264,
+            "recorded_hard_roi_cells": 0,
+            "n": 498,
+            "speed_mean_mps": 0.1951481562304639,
+            "az_rms_mps2": 0.17254060095395155,
+            "az_abs_p95_mps2": 0.4621625720640739,
+            "pitch_rate_rms_radps": 0.020830781789446737,
+            "roll_rate_rms_radps": 0.012167409344998424,
+            "abs_roll_p95_deg": 0.5295697866346252,
+            "abs_pitch_p95_deg": 0.7604708411430088
+          },
+          {
+            "window_s": [
+              40,
+              45
+            ],
+            "step_p95_m": 0.012600793689489364,
+            "height_p95_m": 0.012600793689489364,
+            "elevation_p95_m": 0.007839715853333472,
+            "recorded_hard_roi_cells": 0,
+            "n": 498,
+            "speed_mean_mps": 0.2532547271452403,
+            "az_rms_mps2": 0.10577399311339124,
+            "az_abs_p95_mps2": 0.23608335228808952,
+            "pitch_rate_rms_radps": 0.015589008378623566,
+            "roll_rate_rms_radps": 0.008961502322469332,
+            "abs_roll_p95_deg": 0.8601006425036443,
+            "abs_pitch_p95_deg": 0.5555649202095698
+          },
+          {
+            "window_s": [
+              45,
+              50
+            ],
+            "step_p95_m": 0.012063005566596985,
+            "height_p95_m": 0.012063005566596985,
+            "elevation_p95_m": 0.007945733517408368,
+            "recorded_hard_roi_cells": 0,
+            "n": 499,
+            "speed_mean_mps": 0.20211609062013317,
+            "az_rms_mps2": 0.14934400616949478,
+            "az_abs_p95_mps2": 0.4085092448137088,
+            "pitch_rate_rms_radps": 0.019049339552102734,
+            "roll_rate_rms_radps": 0.008530381695671477,
+            "abs_roll_p95_deg": 0.7856530459993054,
+            "abs_pitch_p95_deg": 0.5642410673690915
+          },
+          {
+            "window_s": [
+              50,
+              55
+            ],
+            "step_p95_m": 0.01589903011918068,
+            "height_p95_m": 0.01593069247901439,
+            "elevation_p95_m": 0.008162974566221235,
+            "recorded_hard_roi_cells": 0,
+            "n": 500,
+            "speed_mean_mps": 0.2770595557591457,
+            "az_rms_mps2": 0.11450495324822621,
+            "az_abs_p95_mps2": 0.288355634784698,
+            "pitch_rate_rms_radps": 0.022952986327093455,
+            "roll_rate_rms_radps": 0.02118707476371569,
+            "abs_roll_p95_deg": 0.9302689723808728,
+            "abs_pitch_p95_deg": 0.9574085158006532
+          },
+          {
+            "window_s": [
+              55,
+              60
+            ],
+            "step_p95_m": 0.026266612112522122,
+            "height_p95_m": 0.026266612112522122,
+            "elevation_p95_m": 0.00608924031257629,
+            "recorded_hard_roi_cells": 0,
+            "n": 509,
+            "speed_mean_mps": 0.13792597654216554,
+            "az_rms_mps2": 0.13895699898583896,
+            "az_abs_p95_mps2": 0.3873899737135131,
+            "pitch_rate_rms_radps": 0.017401546043456964,
+            "roll_rate_rms_radps": 0.00753820682065314,
+            "abs_roll_p95_deg": 0.8513482283431042,
+            "abs_pitch_p95_deg": 1.2719277672994551
+          },
+          {
+            "window_s": [
+              60,
+              65
+            ],
+            "step_p95_m": 0.02829529345035553,
+            "height_p95_m": 0.02829529345035553,
+            "elevation_p95_m": 0.0056235939264297485,
+            "recorded_hard_roi_cells": 0,
+            "n": 508,
+            "speed_mean_mps": 0.004867151303680481,
+            "az_rms_mps2": 0.0025545439586180693,
+            "az_abs_p95_mps2": 0.005116876842469331,
+            "pitch_rate_rms_radps": 0.0006126992184520871,
+            "roll_rate_rms_radps": 0.0009008108598546977,
+            "abs_roll_p95_deg": 0.7816079176051735,
+            "abs_pitch_p95_deg": 1.248345700890982
+          },
+          {
+            "window_s": [
+              65,
+              70
+            ],
+            "step_p95_m": 0.028192260861396787,
+            "height_p95_m": 0.028192260861396787,
+            "elevation_p95_m": 0.005852645635604855,
+            "recorded_hard_roi_cells": 0,
+            "n": 505,
+            "speed_mean_mps": 0.0018834972949810984,
+            "az_rms_mps2": 0.0024397147036957834,
+            "az_abs_p95_mps2": 0.004911470507631319,
+            "pitch_rate_rms_radps": 0.0006416136926611384,
+            "roll_rate_rms_radps": 0.0009900673448804038,
+            "abs_roll_p95_deg": 0.8103211161364884,
+            "abs_pitch_p95_deg": 1.2236794924293812
+          },
+          {
+            "window_s": [
+              70,
+              75
+            ],
+            "step_p95_m": 0.02808608114719391,
+            "height_p95_m": 0.02808608114719391,
+            "elevation_p95_m": 0.005746436119079588,
+            "recorded_hard_roi_cells": 0,
+            "n": 503,
+            "speed_mean_mps": 0.0017341444607068396,
+            "az_rms_mps2": 0.0018533805554751957,
+            "az_abs_p95_mps2": 0.003716547228471965,
+            "pitch_rate_rms_radps": 0.0006384083099787754,
+            "roll_rate_rms_radps": 0.0009433828071913661,
+            "abs_roll_p95_deg": 0.8200244121078707,
+            "abs_pitch_p95_deg": 1.207144289602132
+          },
+          {
+            "window_s": [
+              75,
+              80
+            ],
+            "step_p95_m": 0.02828487306833267,
+            "height_p95_m": 0.02828487306833267,
+            "elevation_p95_m": 0.0057246133685112,
+            "recorded_hard_roi_cells": 0,
+            "n": 501,
+            "speed_mean_mps": 0.0013568218298778514,
+            "az_rms_mps2": 0.0022009064292068488,
+            "az_abs_p95_mps2": 0.004290470153746284,
+            "pitch_rate_rms_radps": 0.0006608281739986736,
+            "roll_rate_rms_radps": 0.000981781988812552,
+            "abs_roll_p95_deg": 0.8124228219066048,
+            "abs_pitch_p95_deg": 1.2106121730116854
+          },
+          {
+            "window_s": [
+              80,
+              82.756631081
+            ],
+            "step_p95_m": 0.02843770310282707,
+            "height_p95_m": 0.02843770310282707,
+            "elevation_p95_m": 0.005557459592819213,
+            "recorded_hard_roi_cells": 0,
+            "n": 277,
+            "speed_mean_mps": 0.0012993317999721306,
+            "az_rms_mps2": 0.002295611017474609,
+            "az_abs_p95_mps2": 0.0045448860278654015,
+            "pitch_rate_rms_radps": 0.0006209798748018411,
+            "roll_rate_rms_radps": 0.0010155742607766323,
+            "abs_roll_p95_deg": 0.821177800006184,
+            "abs_pitch_p95_deg": 1.2098507670017893
+          }
+        ],
+        "max_position_speed_mps": 0.33649543683788596
+      }
+    },
+    "bumpy_core": {
+      "bag": "/home/shelter/ros2_ws/bags/stage4_w2_bumpy_20261209_1049",
+      "duration_s": 61.342570376,
+      "start_local": "2026-12-09T10:49:59+08:00",
+      "message_count": 45696,
+      "topic_counts": {
+        "/grid_cost_map/local_grid_map": 604,
+        "/grid_cost_map/local_occupancy_grid_map": 604,
+        "/odom_by_imu_gnss": 6090,
+        "/imu/raw_data": 6092
+      },
+      "capture_topic_counts": {
+        "/global_laser_cloud_map": 1,
+        "/robot_description": 1,
+        "/ndt_out/ins_pose_guess_marker": 0,
+        "/auxiliary_info": 0,
+        "/local_planning/speed_limited_path": 607,
+        "/rosout": 317,
+        "/global_planning/replan_speed_limit": 0,
+        "/local_planning/pdt_path_in_map": 608,
+        "/offset_path_clusters": 609,
+        "/tracking/metrics": 1215,
+        "/local_planning/input_timing": 607,
+        "/ins/raw": 2407,
+        "/local_path_in_veh": 609,
+        "/ins/odometry": 0,
+        "/ins/imu": 0,
+        "/clicked_point": 0,
+        "/ins/heading_invalid": 0,
+        "/global_planning/path": 0,
+        "/local_planning/navigation_fallback": 608,
+        "/all_lidars_preprocessed_ground_ros": 608,
+        "/processed_map": 1,
+        "/ins/bytes": 2211,
+        "/events/write_split": 0,
+        "/rslidar_points_fairy": 609,
+        "/odom_by_imu_gnss": 6090,
+        "/odom_by_imu_gnss_init": 6090,
+        "/move_base_simple/goal": 0,
+        "/imu/raw_data": 6092,
+        "/offset_path_in_veh": 610,
+        "/all_lidars_preprocessed_ros": 608,
+        "/parameter_events": 0,
+        "/local_planning/obstacle_speed_limit": 581,
+        "/pdt_path_in_veh": 610,
+        "/tf": 0,
+        "/grid_cost_map/global_grid_map": 1,
+        "/tracking/input_timing": 1216,
+        "/initialpose": 0,
+        "/tracking/state": 1216,
+        "/gnss_origin": 1,
+        "/gnss": 6090,
+        "/local_planning/speed_profiled_path": 607,
+        "/ins/pose": 0,
+        "/brake": 1218,
+        "/ndt_out/ndt_pose": 0,
+        "/grid_cost_map/local_grid_map": 604,
+        "/cmd_vel": 1218,
+        "/all_lidars_preprocessed_without_ground_ros": 608,
+        "/all_lidars_preprocessed_ndt_ros": 608,
+        "/tf_static": 5,
+        "/grid_cost_map/global_occupancy_grid_map": 1,
+        "/grid_cost_map/local_occupancy_grid_map": 604
+      },
+      "height": {
+        "roi_veh_m": [
+          0.8,
+          5.5,
+          -0.6,
+          0.6
+        ],
+        "window_s": [
+          18.0,
+          39.0
+        ],
+        "frames": 205,
+        "layers": {
+          "elevation": {
+            "n": 7510,
+            "p50": 0.004286453127861023,
+            "p90": 0.019902083650231366,
+            "p95": 0.027286876365542397,
+            "p99": 0.08242383413016795,
+            "max": 0.18444035947322845,
+            "frame_max_p50": 0.0318172425031662,
+            "frame_max_p95": 0.12117802798748015
+          },
+          "terrain_step": {
+            "n": 7510,
+            "p50": 0.01339218020439148,
+            "p90": 0.041195787489414215,
+            "p95": 0.05772604551166296,
+            "p99": 0.1181471691280603,
+            "max": 0.246280699968338,
+            "frame_max_p50": 0.04124939441680908,
+            "frame_max_p95": 0.13515892922878237
+          },
+          "terrain_roughness": {
+            "n": 7507,
+            "p50": 0.005276945885270834,
+            "p90": 0.017310409247875216,
+            "p95": 0.024645243026316162,
+            "p99": 0.04955322399735446,
+            "max": 0.11371207982301712,
+            "frame_max_p50": 0.020482826977968216,
+            "frame_max_p95": 0.056242666393518444
+          },
+          "slope_deg": {
+            "n": 7507,
+            "p50": 2.5125584602355957,
+            "p90": 5.788191699981691,
+            "p95": 7.60539994239807,
+            "p99": 12.68395345687865,
+            "max": 23.852819442749023,
+            "frame_max_p50": 5.4975056648254395,
+            "frame_max_p95": 12.976549530029294
+          },
+          "h_eff": {
+            "n": 7510,
+            "p50": 0.015607010573148727,
+            "p90": 0.04461111873388292,
+            "p95": 0.06374704949557779,
+            "p99": 0.1285604481399058,
+            "max": 0.246280699968338,
+            "frame_max_p50": 0.04399697482585907,
+            "frame_max_p95": 0.13649709224700912
+          }
+        },
+        "sweep": [
+          {
+            "dead_m": 0.025,
+            "lethal_m": 0.15,
+            "soft_fraction": 0.2688415446071904,
+            "hard_fraction": 0.004527296937416778,
+            "hard_frames": 9,
+            "hard_frame_fraction": 0.04390243902439024,
+            "mean_cost": 5.248735019973369,
+            "top20_nonhard_roi_cost": 23.030748663101605,
+            "implied_cruise_0p8_mps": 0.6401948051948052,
+            "implied_cruise_1p5_mps": 1.2003652597402596
+          },
+          {
+            "dead_m": 0.03,
+            "lethal_m": 0.15,
+            "soft_fraction": 0.2033288948069241,
+            "hard_fraction": 0.004527296937416778,
+            "hard_frames": 9,
+            "hard_frame_fraction": 0.04390243902439024,
+            "mean_cost": 4.4235685752330225,
+            "top20_nonhard_roi_cost": 19.913101604278076,
+            "implied_cruise_0p8_mps": 0.6618274582560297,
+            "implied_cruise_1p5_mps": 1.2409264842300556
+          },
+          {
+            "dead_m": 0.035,
+            "lethal_m": 0.15,
+            "soft_fraction": 0.1536617842876165,
+            "hard_fraction": 0.004527296937416778,
+            "hard_frames": 9,
+            "hard_frame_fraction": 0.04390243902439024,
+            "mean_cost": 3.7894806924101196,
+            "top20_nonhard_roi_cost": 16.75066844919786,
+            "implied_cruise_0p8_mps": 0.6837708719851577,
+            "implied_cruise_1p5_mps": 1.2820703849721706
+          },
+          {
+            "dead_m": 0.04,
+            "lethal_m": 0.15,
+            "soft_fraction": 0.12063914780292943,
+            "hard_fraction": 0.004527296937416778,
+            "hard_frames": 9,
+            "hard_frame_fraction": 0.04390243902439024,
+            "mean_cost": 3.299201065246338,
+            "top20_nonhard_roi_cost": 14.289438502673796,
+            "implied_cruise_0p8_mps": 0.7008487940630799,
+            "implied_cruise_1p5_mps": 1.3140914888682746
+          },
+          {
+            "dead_m": 0.06,
+            "lethal_m": 0.15,
+            "soft_fraction": 0.05193075898801598,
+            "hard_fraction": 0.004527296937416778,
+            "hard_frames": 9,
+            "hard_frame_fraction": 0.04390243902439024,
+            "mean_cost": 2.141411451398136,
+            "top20_nonhard_roi_cost": 8.477272727272727,
+            "implied_cruise_0p8_mps": 0.7411781076066791,
+            "implied_cruise_1p5_mps": 1.3897089517625232
+          },
+          {
+            "dead_m": 0.025,
+            "lethal_m": 0.18,
+            "soft_fraction": 0.27163781624500666,
+            "hard_fraction": 0.0017310252996005327,
+            "hard_frames": 4,
+            "hard_frame_fraction": 0.01951219512195122,
+            "mean_cost": 4.336351531291611,
+            "top20_nonhard_roi_cost": 19.884666666666668,
+            "implied_cruise_0p8_mps": 0.662024761904762,
+            "implied_cruise_1p5_mps": 1.2412964285714287
+          },
+          {
+            "dead_m": 0.03,
+            "lethal_m": 0.18,
+            "soft_fraction": 0.20612516644474035,
+            "hard_fraction": 0.0017310252996005327,
+            "hard_frames": 4,
+            "hard_frame_fraction": 0.01951219512195122,
+            "mean_cost": 3.6315579227696406,
+            "top20_nonhard_roi_cost": 17.283333333333335,
+            "implied_cruise_0p8_mps": 0.6800748299319728,
+            "implied_cruise_1p5_mps": 1.2751403061224489
+          },
+          {
+            "dead_m": 0.035,
+            "lethal_m": 0.18,
+            "soft_fraction": 0.15645805592543274,
+            "hard_fraction": 0.0017310252996005327,
+            "hard_frames": 4,
+            "hard_frame_fraction": 0.01951219512195122,
+            "mean_cost": 3.093608521970706,
+            "top20_nonhard_roi_cost": 14.622,
+            "implied_cruise_0p8_mps": 0.6985412244897959,
+            "implied_cruise_1p5_mps": 1.3097647959183674
+          },
+          {
+            "dead_m": 0.04,
+            "lethal_m": 0.18,
+            "soft_fraction": 0.12343541944074567,
+            "hard_fraction": 0.0017310252996005327,
+            "hard_frames": 4,
+            "hard_frame_fraction": 0.01951219512195122,
+            "mean_cost": 2.677363515312916,
+            "top20_nonhard_roi_cost": 12.538,
+            "implied_cruise_0p8_mps": 0.7130016326530613,
+            "implied_cruise_1p5_mps": 1.33687806122449
+          },
+          {
+            "dead_m": 0.06,
+            "lethal_m": 0.18,
+            "soft_fraction": 0.05472703062583222,
+            "hard_fraction": 0.0017310252996005327,
+            "hard_frames": 4,
+            "hard_frame_fraction": 0.01951219512195122,
+            "mean_cost": 1.6886817576564581,
+            "top20_nonhard_roi_cost": 7.588,
+            "implied_cruise_0p8_mps": 0.7473485714285715,
+            "implied_cruise_1p5_mps": 1.4012785714285714
+          },
+          {
+            "dead_m": 0.025,
+            "lethal_m": 0.2,
+            "soft_fraction": 0.27243675099866843,
+            "hard_fraction": 0.0009320905459387483,
+            "hard_frames": 3,
+            "hard_frame_fraction": 0.014634146341463415,
+            "mean_cost": 3.8833555259653796,
+            "top20_nonhard_roi_cost": 18.061292471685544,
+            "implied_cruise_0p8_mps": 0.6746767461148351,
+            "implied_cruise_1p5_mps": 1.2650188989653155
+          },
+          {
+            "dead_m": 0.03,
+            "lethal_m": 0.2,
+            "soft_fraction": 0.20692410119840213,
+            "hard_fraction": 0.0009320905459387483,
+            "hard_frames": 3,
+            "hard_frame_fraction": 0.014634146341463415,
+            "mean_cost": 3.2430093209054593,
+            "top20_nonhard_roi_cost": 15.724183877415056,
+            "implied_cruise_0p8_mps": 0.6908934179934466,
+            "implied_cruise_1p5_mps": 1.2954251587377124
+          },
+          {
+            "dead_m": 0.035,
+            "lethal_m": 0.2,
+            "soft_fraction": 0.15725699067909454,
+            "hard_fraction": 0.0009320905459387483,
+            "hard_frames": 3,
+            "hard_frame_fraction": 0.014634146341463415,
+            "mean_cost": 2.7471371504660453,
+            "top20_nonhard_roi_cost": 13.278481012658228,
+            "implied_cruise_0p8_mps": 0.7078636011366573,
+            "implied_cruise_1p5_mps": 1.3272442521312322
+          },
+          {
+            "dead_m": 0.04,
+            "lethal_m": 0.2,
+            "soft_fraction": 0.12423435419440745,
+            "hard_fraction": 0.0009320905459387483,
+            "hard_frames": 3,
+            "hard_frame_fraction": 0.014634146341463415,
+            "mean_cost": 2.3693741677762983,
+            "top20_nonhard_roi_cost": 11.388407728181212,
+            "implied_cruise_0p8_mps": 0.7209783953554774,
+            "implied_cruise_1p5_mps": 1.35183449129152
+          },
+          {
+            "dead_m": 0.06,
+            "lethal_m": 0.2,
+            "soft_fraction": 0.05552596537949401,
+            "hard_fraction": 0.0009320905459387483,
+            "hard_frames": 3,
+            "hard_frame_fraction": 0.014634146341463415,
+            "mean_cost": 1.4687083888149135,
+            "top20_nonhard_roi_cost": 6.8820786142571615,
+            "implied_cruise_0p8_mps": 0.7522468014520932,
+            "implied_cruise_1p5_mps": 1.4104627527226747
+          },
+          {
+            "dead_m": 0.025,
+            "lethal_m": 0.22,
+            "soft_fraction": 0.2729693741677763,
+            "hard_fraction": 0.00039946737683089215,
+            "hard_frames": 1,
+            "hard_frame_fraction": 0.004878048780487805,
+            "mean_cost": 3.522503328894807,
+            "top20_nonhard_roi_cost": 16.554593874833554,
+            "implied_cruise_0p8_mps": 0.6851313894399305,
+            "implied_cruise_1p5_mps": 1.2846213551998695
+          },
+          {
+            "dead_m": 0.03,
+            "lethal_m": 0.22,
+            "soft_fraction": 0.20745672436750998,
+            "hard_fraction": 0.00039946737683089215,
+            "hard_frames": 1,
+            "hard_frame_fraction": 0.004878048780487805,
+            "mean_cost": 2.9278295605858853,
+            "top20_nonhard_roi_cost": 14.40213049267643,
+            "implied_cruise_0p8_mps": 0.7000668496426533,
+            "implied_cruise_1p5_mps": 1.3126253430799748
+          },
+          {
+            "dead_m": 0.035,
+            "lethal_m": 0.22,
+            "soft_fraction": 0.1577896138482024,
+            "hard_fraction": 0.00039946737683089215,
+            "hard_frames": 1,
+            "hard_frame_fraction": 0.004878048780487805,
+            "mean_cost": 2.472436750998668,
+            "top20_nonhard_roi_cost": 12.162450066577897,
+            "implied_cruise_0p8_mps": 0.7156074893339494,
+            "implied_cruise_1p5_mps": 1.341764042501155
+          },
+          {
+            "dead_m": 0.04,
+            "lethal_m": 0.22,
+            "soft_fraction": 0.12476697736351532,
+            "hard_fraction": 0.00039946737683089215,
+            "hard_frames": 1,
+            "hard_frame_fraction": 0.004878048780487805,
+            "mean_cost": 2.126631158455393,
+            "top20_nonhard_roi_cost": 10.433422103861519,
+            "implied_cruise_0p8_mps": 0.7276048262181037,
+            "implied_cruise_1p5_mps": 1.3642590491589446
+          },
+          {
+            "dead_m": 0.06,
+            "lethal_m": 0.22,
+            "soft_fraction": 0.056058588548601865,
+            "hard_fraction": 0.00039946737683089215,
+            "hard_frames": 1,
+            "hard_frame_fraction": 0.004878048780487805,
+            "mean_cost": 1.2989347536617843,
+            "top20_nonhard_roi_cost": 6.294940079893475,
+            "implied_cruise_0p8_mps": 0.7563208239354331,
+            "implied_cruise_1p5_mps": 1.418101544878937
+          }
+        ],
+        "recorded_occupancy_frames": 205,
+        "recorded_occupancy_counts": {
+          "unknown": 4780,
+          "zero": 6948,
+          "soft": 466,
+          "hard": 106
+        },
+        "recorded_occupancy_hard_frames": 9
+      },
+      "imu": {
+        "speed_bins": [
+          {
+            "bin_mps": [
+              0.08,
+              0.35
+            ],
+            "n": 113,
+            "speed_mean_mps": 0.19995012187780273,
+            "az_rms_mps2": 0.49687262514730557,
+            "az_abs_p95_mps2": 0.9662158630168505,
+            "pitch_rate_rms_radps": 0.10665766024117541,
+            "roll_rate_rms_radps": 0.041950354369809345,
+            "abs_roll_p95_deg": 2.163067038309722,
+            "abs_pitch_p95_deg": 1.037228899589487
+          },
+          {
+            "bin_mps": [
+              0.35,
+              0.6
+            ],
+            "n": 262,
+            "speed_mean_mps": 0.527232784139091,
+            "az_rms_mps2": 0.28438512742876587,
+            "az_abs_p95_mps2": 0.5403563016061559,
+            "pitch_rate_rms_radps": 0.06554701132149436,
+            "roll_rate_rms_radps": 0.046630371744988686,
+            "abs_roll_p95_deg": 1.2116779997733462,
+            "abs_pitch_p95_deg": 1.1003164643759786
+          },
+          {
+            "bin_mps": [
+              0.6,
+              0.9
+            ],
+            "n": 735,
+            "speed_mean_mps": 0.719269857351498,
+            "az_rms_mps2": 0.4406268196831315,
+            "az_abs_p95_mps2": 0.9768747459982533,
+            "pitch_rate_rms_radps": 0.08117195658422521,
+            "roll_rate_rms_radps": 0.049893648614217696,
+            "abs_roll_p95_deg": 1.0659461323690056,
+            "abs_pitch_p95_deg": 1.2789537402874338
+          },
+          {
+            "bin_mps": [
+              0.9,
+              2.5
+            ],
+            "n": 1771,
+            "speed_mean_mps": 1.117421314174437,
+            "az_rms_mps2": 0.7208527832544837,
+            "az_abs_p95_mps2": 1.5812876939773561,
+            "pitch_rate_rms_radps": 0.1164717916798599,
+            "roll_rate_rms_radps": 0.08145965458733032,
+            "abs_roll_p95_deg": 3.912599199362667,
+            "abs_pitch_p95_deg": 2.689138215460054
+          }
+        ],
+        "18_39_s_speed_bins": [
+          {
+            "bin_mps": [
+              0.08,
+              0.35
+            ],
+            "n": 12,
+            "speed_mean_mps": 0.310367587762131,
+            "az_rms_mps2": 0.9429698780145038,
+            "az_abs_p95_mps2": 1.4408098860581713,
+            "pitch_rate_rms_radps": 0.3214067237830652,
+            "roll_rate_rms_radps": 0.12627282651498442,
+            "abs_roll_p95_deg": 2.2703715082408795,
+            "abs_pitch_p95_deg": 1.585371990692224
+          },
+          {
+            "bin_mps": [
+              0.35,
+              0.6
+            ],
+            "n": 62,
+            "speed_mean_mps": 0.5504605559114124,
+            "az_rms_mps2": 0.4903697544656397,
+            "az_abs_p95_mps2": 1.3389324993471936,
+            "pitch_rate_rms_radps": 0.09532508714599931,
+            "roll_rate_rms_radps": 0.060689285855439125,
+            "abs_roll_p95_deg": 2.149956274162012,
+            "abs_pitch_p95_deg": 1.347954657863366
+          },
+          {
+            "bin_mps": [
+              0.6,
+              0.9
+            ],
+            "n": 415,
+            "speed_mean_mps": 0.7655644815811963,
+            "az_rms_mps2": 0.45798274022788155,
+            "az_abs_p95_mps2": 1.0300332667109462,
+            "pitch_rate_rms_radps": 0.09083036445164333,
+            "roll_rate_rms_radps": 0.053491988062433,
+            "abs_roll_p95_deg": 0.8454733603725114,
+            "abs_pitch_p95_deg": 1.2027642868073025
+          },
+          {
+            "bin_mps": [
+              0.9,
+              2.5
+            ],
+            "n": 1568,
+            "speed_mean_mps": 1.112882343334379,
+            "az_rms_mps2": 0.7456137742072374,
+            "az_abs_p95_mps2": 1.6467289582259792,
+            "pitch_rate_rms_radps": 0.1206959159789844,
+            "roll_rate_rms_radps": 0.0834004351254097,
+            "abs_roll_p95_deg": 3.9646941180723205,
+            "abs_pitch_p95_deg": 2.7260882273088227
+          }
+        ],
+        "timeline_5s": [
+          {
+            "window_s": [
+              0,
+              5
+            ],
+            "step_p95_m": 0.016060516238212585,
+            "height_p95_m": 0.016937844455242157,
+            "elevation_p95_m": 0.013619460910558701,
+            "recorded_hard_roi_cells": 0,
+            "n": 501,
+            "speed_mean_mps": 0.0023938914461453706,
+            "az_rms_mps2": 0.002323900642976263,
+            "az_abs_p95_mps2": 0.004314308014221169,
+            "pitch_rate_rms_radps": 0.0006188599025294669,
+            "roll_rate_rms_radps": 0.0010134355140316263,
+            "abs_roll_p95_deg": 1.2744530227049535,
+            "abs_pitch_p95_deg": 0.7555781456523394
+          },
+          {
+            "window_s": [
+              5,
+              10
+            ],
+            "step_p95_m": 0.015928607061505316,
+            "height_p95_m": 0.016604157909750936,
+            "elevation_p95_m": 0.013680662214756011,
+            "recorded_hard_roi_cells": 0,
+            "n": 500,
+            "speed_mean_mps": 0.002104425709342755,
+            "az_rms_mps2": 0.0023315197385007924,
+            "az_abs_p95_mps2": 0.004536976432799637,
+            "pitch_rate_rms_radps": 0.0006796299583211835,
+            "roll_rate_rms_radps": 0.0009540248872521993,
+            "abs_roll_p95_deg": 1.2671149998988058,
+            "abs_pitch_p95_deg": 0.759822191482058
+          },
+          {
+            "window_s": [
+              10,
+              15
+            ],
+            "step_p95_m": 0.019130787625908845,
+            "height_p95_m": 0.019651498273014996,
+            "elevation_p95_m": 0.013935203850269317,
+            "recorded_hard_roi_cells": 0,
+            "n": 500,
+            "speed_mean_mps": 0.21996373350637563,
+            "az_rms_mps2": 0.1213231772901597,
+            "az_abs_p95_mps2": 0.26063629989624215,
+            "pitch_rate_rms_radps": 0.03392270357627994,
+            "roll_rate_rms_radps": 0.02833680872335247,
+            "abs_roll_p95_deg": 1.2857638367812247,
+            "abs_pitch_p95_deg": 1.1796156146998782
+          },
+          {
+            "window_s": [
+              15,
+              20
+            ],
+            "step_p95_m": 0.03761410713195801,
+            "height_p95_m": 0.04031036235392094,
+            "elevation_p95_m": 0.01706264726817608,
+            "recorded_hard_roi_cells": 0,
+            "n": 500,
+            "speed_mean_mps": 0.6522218286695451,
+            "az_rms_mps2": 0.4013269117169921,
+            "az_abs_p95_mps2": 0.9119191031455985,
+            "pitch_rate_rms_radps": 0.06522198946779996,
+            "roll_rate_rms_radps": 0.039724532706781564,
+            "abs_roll_p95_deg": 1.119197564393123,
+            "abs_pitch_p95_deg": 1.2000634703007185
+          },
+          {
+            "window_s": [
+              20,
+              25
+            ],
+            "step_p95_m": 0.054768677800893784,
+            "height_p95_m": 0.05923448614776134,
+            "elevation_p95_m": 0.02144169742241502,
+            "recorded_hard_roi_cells": 15,
+            "n": 500,
+            "speed_mean_mps": 0.8951563821932755,
+            "az_rms_mps2": 0.5861947190020367,
+            "az_abs_p95_mps2": 1.181588411808013,
+            "pitch_rate_rms_radps": 0.10019557099204812,
+            "roll_rate_rms_radps": 0.0650368117766648,
+            "abs_roll_p95_deg": 1.1181383219746328,
+            "abs_pitch_p95_deg": 2.101800847930715
+          },
+          {
+            "window_s": [
+              25,
+              30
+            ],
+            "step_p95_m": 0.054326971992850304,
+            "height_p95_m": 0.057641783729195595,
+            "elevation_p95_m": 0.025551446713507175,
+            "recorded_hard_roi_cells": 14,
+            "n": 500,
+            "speed_mean_mps": 1.026596739684348,
+            "az_rms_mps2": 0.4097117606932408,
+            "az_abs_p95_mps2": 0.8038393453979475,
+            "pitch_rate_rms_radps": 0.10828466223407433,
+            "roll_rate_rms_radps": 0.07466440383026046,
+            "abs_roll_p95_deg": 1.8278972699251388,
+            "abs_pitch_p95_deg": 3.0201040984527974
+          },
+          {
+            "window_s": [
+              30,
+              35
+            ],
+            "step_p95_m": 0.06063161790370941,
+            "height_p95_m": 0.0711507722735405,
+            "elevation_p95_m": 0.03309378772974014,
+            "recorded_hard_roi_cells": 47,
+            "n": 500,
+            "speed_mean_mps": 1.2308244594574873,
+            "az_rms_mps2": 1.0524100675857864,
+            "az_abs_p95_mps2": 2.3040559012699116,
+            "pitch_rate_rms_radps": 0.13896564944968084,
+            "roll_rate_rms_radps": 0.08665815244729551,
+            "abs_roll_p95_deg": 4.422338361652162,
+            "abs_pitch_p95_deg": 2.7779101500858707
+          },
+          {
+            "window_s": [
+              35,
+              40
+            ],
+            "step_p95_m": 0.06920480541884895,
+            "height_p95_m": 0.07254527583718295,
+            "elevation_p95_m": 0.03053701873868692,
+            "recorded_hard_roi_cells": 30,
+            "n": 457,
+            "speed_mean_mps": 1.1116898633237509,
+            "az_rms_mps2": 0.6532719274763454,
+            "az_abs_p95_mps2": 1.473817287253081,
+            "pitch_rate_rms_radps": 0.1267476240529516,
+            "roll_rate_rms_radps": 0.09228929856443961,
+            "abs_roll_p95_deg": 2.0495421973695183,
+            "abs_pitch_p95_deg": 2.6394380186727595
+          },
+          {
+            "window_s": [
+              40,
+              45
+            ],
+            "step_p95_m": 0.0230209082365036,
+            "height_p95_m": 1.936815619468689,
+            "elevation_p95_m": 1.936815619468689,
+            "recorded_hard_roi_cells": 551,
+            "n": 499,
+            "speed_mean_mps": 0.30759330599505436,
+            "az_rms_mps2": 0.20614316777921432,
+            "az_abs_p95_mps2": 0.4595371614620532,
+            "pitch_rate_rms_radps": 0.03738557176029592,
+            "roll_rate_rms_radps": 0.03497858760782974,
+            "abs_roll_p95_deg": 1.6890424701154831,
+            "abs_pitch_p95_deg": 0.7192594914596343
+          },
+          {
+            "window_s": [
+              45,
+              50
+            ],
+            "step_p95_m": 0.012457616627216339,
+            "height_p95_m": 1.9366178512573242,
+            "elevation_p95_m": 1.9366178512573242,
+            "recorded_hard_roi_cells": 590,
+            "n": 500,
+            "speed_mean_mps": 0.005804293314746017,
+            "az_rms_mps2": 0.0022105607105336947,
+            "az_abs_p95_mps2": 0.0039743105506901515,
+            "pitch_rate_rms_radps": 0.0006215112866571127,
+            "roll_rate_rms_radps": 0.0009686921404256511,
+            "abs_roll_p95_deg": 0.3658585182041501,
+            "abs_pitch_p95_deg": 0.7605979713049024
+          },
+          {
+            "window_s": [
+              50,
+              55
+            ],
+            "step_p95_m": 0.012246378883719444,
+            "height_p95_m": 1.936752986907959,
+            "elevation_p95_m": 1.936752986907959,
+            "recorded_hard_roi_cells": 590,
+            "n": 500,
+            "speed_mean_mps": 0.0031380631203057553,
+            "az_rms_mps2": 0.0023125283512281073,
+            "az_abs_p95_mps2": 0.00462458719253291,
+            "pitch_rate_rms_radps": 0.0006533455996473895,
+            "roll_rate_rms_radps": 0.0010138780805293351,
+            "abs_roll_p95_deg": 0.14524660252321658,
+            "abs_pitch_p95_deg": 0.7722465822583385
+          },
+          {
+            "window_s": [
+              55,
+              60
+            ],
+            "step_p95_m": 0.012493841350078583,
+            "height_p95_m": 1.9366178512573242,
+            "elevation_p95_m": 1.9366178512573242,
+            "recorded_hard_roi_cells": 590,
+            "n": 500,
+            "speed_mean_mps": 0.004761070668808493,
+            "az_rms_mps2": 0.002361450525592105,
+            "az_abs_p95_mps2": 0.00481197036743195,
+            "pitch_rate_rms_radps": 0.0007257630101746546,
+            "roll_rate_rms_radps": 0.0009848151307652194,
+            "abs_roll_p95_deg": 0.16102663695750521,
+            "abs_pitch_p95_deg": 0.7751267382951811
+          },
+          {
+            "window_s": [
+              60,
+              61.342570376
+            ],
+            "step_p95_m": 0.012244956567883492,
+            "height_p95_m": 1.9366013705730438,
+            "elevation_p95_m": 1.9366013705730438,
+            "recorded_hard_roi_cells": 166,
+            "n": 135,
+            "speed_mean_mps": 0.0022500983046905153,
+            "az_rms_mps2": 0.002306137907610766,
+            "az_abs_p95_mps2": 0.004172057752256286,
+            "pitch_rate_rms_radps": 0.0007583532936494709,
+            "roll_rate_rms_radps": 0.0009705790782569679,
+            "abs_roll_p95_deg": 0.15632268200756236,
+            "abs_pitch_p95_deg": 0.7623595448601346
+          }
+        ],
+        "max_position_speed_mps": 1.3867515782267723
+      }
+    }
+  }
+}

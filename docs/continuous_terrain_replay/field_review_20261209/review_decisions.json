@@ -1,0 +1,35 @@
+{
+  "status": "offline review and parameter experiments; vehicle acceptance pending",
+  "candidate_parameter_changes": [
+    {
+      "parameter": "terrain_height_dead_m",
+      "from": 0.06,
+      "candidate": 0.03,
+      "keep_terrain_height_lethal_m": 0.15,
+      "evidence": "Recorded geometry sweep across flat, bumpy, bollard and curb data. Full recomputation still required."
+    },
+    {
+      "parameter": "terrain_offset_weight",
+      "from": 0.18,
+      "candidate": 0.9,
+      "evidence": "Mean absolute selected reference offset 0.479 to 0.227 m in recorded flat replay. Obstacle-avoidance acceptance remains open."
+    }
+  ],
+  "implementation_issues": [
+    "Near-field ground visibility starts around 2.5 m. Eight seconds of recorded travel covers only 1.92\u20132.22 m in the selected window.",
+    "Temporal evidence freshness is hard-coded at 0.20 s, while recorded output-map age P95 is 0.252 s. Output age is not identical to age at the freshness check.",
+    "Twelve-second history exceeds the implemented parameter range. Larger history requires evidence-expiry and pose-uncertainty design.",
+    "Rear circle 0.12 m needs measured footprint and swept-volume acceptance.",
+    "Curb core height 7\u20139 cm is soft under 15\u201320 cm hard thresholds. Actual climbability has not been established.",
+    "Global replanning empty-path interval and residual local empty trajectories remain unresolved."
+  ],
+  "diagnostic_only": [
+    "terrain_unknown_speed_mps=0.8 is an attribution experiment, not an accepted vehicle setting."
+  ],
+  "data_limits": [
+    "stage4_w2_bumpy_20261209_1043 has no usable sensor stream.",
+    "Other static and bumpy calibration bags lack global routes. The bumpy bag lacks wheel-speed feedback and dynamic TF.",
+    "No new full planner/controller/chassis closed-loop validation or independent obstacle ground truth was obtained.",
+    "Planner comparisons and map comparisons used separate domains and some runs overlapped in wall time. Exact frame counts are scheduling-sensitive."
+  ]
+}

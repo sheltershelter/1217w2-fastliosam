@@ -1,0 +1,494 @@
+{
+  "static_flat": {
+    "roi": [
+      0.8,
+      5.5,
+      -0.6,
+      0.6
+    ],
+    "window": null,
+    "height_p50_p95_p99_m": [
+      0.003341941861435771,
+      0.0074372850358486176,
+      0.008190330713987351
+    ],
+    "sweep": [
+      {
+        "dead_m": 0.06,
+        "hard_m": 0.15,
+        "soft_pct": 0.0,
+        "hard_frames": 0,
+        "frames": 137
+      },
+      {
+        "dead_m": 0.03,
+        "hard_m": 0.15,
+        "soft_pct": 0.0,
+        "hard_frames": 0,
+        "frames": 137
+      },
+      {
+        "dead_m": 0.03,
+        "hard_m": 0.18,
+        "soft_pct": 0.0,
+        "hard_frames": 0,
+        "frames": 137
+      },
+      {
+        "dead_m": 0.03,
+        "hard_m": 0.2,
+        "soft_pct": 0.0,
+        "hard_frames": 0,
+        "frames": 137
+      }
+    ]
+  },
+  "curb": {
+    "roi": [
+      3.5,
+      4.6,
+      -0.6,
+      0.6
+    ],
+    "window": null,
+    "height_p50_p95_p99_m": [
+      0.43066754937171936,
+      1.766650915145874,
+      1.7683219909667969
+    ],
+    "sweep": [
+      {
+        "dead_m": 0.06,
+        "hard_m": 0.15,
+        "soft_pct": 40.89219330855018,
+        "hard_frames": 127,
+        "frames": 127
+      },
+      {
+        "dead_m": 0.03,
+        "hard_m": 0.15,
+        "soft_pct": 40.89219330855018,
+        "hard_frames": 127,
+        "frames": 127
+      },
+      {
+        "dead_m": 0.03,
+        "hard_m": 0.18,
+        "soft_pct": 40.89219330855018,
+        "hard_frames": 127,
+        "frames": 127
+      },
+      {
+        "dead_m": 0.03,
+        "hard_m": 0.2,
+        "soft_pct": 40.89219330855018,
+        "hard_frames": 127,
+        "frames": 127
+      }
+    ]
+  },
+  "bollard": {
+    "roi": [
+      1.0,
+      2.6,
+      -0.5,
+      0.5
+    ],
+    "window": null,
+    "height_p50_p95_p99_m": [
+      0.1997888684272766,
+      0.2885836958885193,
+      0.29007869958877563
+    ],
+    "sweep": [
+      {
+        "dead_m": 0.06,
+        "hard_m": 0.15,
+        "soft_pct": 2.5114155251141552,
+        "hard_frames": 146,
+        "frames": 146
+      },
+      {
+        "dead_m": 0.03,
+        "hard_m": 0.15,
+        "soft_pct": 2.6255707762557075,
+        "hard_frames": 146,
+        "frames": 146
+      },
+      {
+        "dead_m": 0.03,
+        "hard_m": 0.18,
+        "soft_pct": 10.273972602739725,
+        "hard_frames": 146,
+        "frames": 146
+      },
+      {
+        "dead_m": 0.03,
+        "hard_m": 0.2,
+        "soft_pct": 15.296803652968036,
+        "hard_frames": 146,
+        "frames": 146
+      }
+    ]
+  },
+  "driving_flat": {
+    "roi": [
+      0.8,
+      5.5,
+      -0.6,
+      0.6
+    ],
+    "window": [
+      0.0,
+      55.0
+    ],
+    "height_p50_p95_p99_m": [
+      0.005123898386955261,
+      0.012318645417690283,
+      0.018691014423966465
+    ],
+    "sweep": [
+      {
+        "dead_m": 0.06,
+        "hard_m": 0.15,
+        "soft_pct": 0.0,
+        "hard_frames": 0,
+        "frames": 536
+      },
+      {
+        "dead_m": 0.03,
+        "hard_m": 0.15,
+        "soft_pct": 0.15767067850948652,
+        "hard_frames": 0,
+        "frames": 536
+      },
+      {
+        "dead_m": 0.03,
+        "hard_m": 0.18,
+        "soft_pct": 0.15767067850948652,
+        "hard_frames": 0,
+        "frames": 536
+      },
+      {
+        "dead_m": 0.03,
+        "hard_m": 0.2,
+        "soft_pct": 0.15767067850948652,
+        "hard_frames": 0,
+        "frames": 536
+      }
+    ]
+  },
+  "bumpy_core": {
+    "roi": [
+      0.8,
+      5.5,
+      -0.6,
+      0.6
+    ],
+    "window": [
+      18.0,
+      39.0
+    ],
+    "height_p50_p95_p99_m": [
+      0.015607010573148727,
+      0.06374704949557779,
+      0.1285604481399058
+    ],
+    "sweep": [
+      {
+        "dead_m": 0.06,
+        "hard_m": 0.15,
+        "soft_pct": 5.193075898801598,
+        "hard_frames": 9,
+        "frames": 205
+      },
+      {
+        "dead_m": 0.03,
+        "hard_m": 0.15,
+        "soft_pct": 20.33288948069241,
+        "hard_frames": 9,
+        "frames": 205
+      },
+      {
+        "dead_m": 0.03,
+        "hard_m": 0.18,
+        "soft_pct": 20.612516644474034,
+        "hard_frames": 4,
+        "frames": 205
+      },
+      {
+        "dead_m": 0.03,
+        "hard_m": 0.2,
+        "soft_pct": 20.69241011984021,
+        "hard_frames": 3,
+        "frames": 205
+      }
+    ]
+  },
+  "flat_timing": {
+    "map_frames": 566,
+    "map_age_p50_p95_max_s": [
+      0.153879308,
+      0.252191487,
+      0.258760538
+    ],
+    "map_age_over_0p2": 201,
+    "exact_ndt_stamp": 365,
+    "ground_stamp_match": 566,
+    "tf_logs": [
+      {
+        "t": 10.007116248,
+        "text": "Terrain prior TF: has_pose=1 wait_ms=15.9"
+      },
+      {
+        "t": 10.007157959,
+        "text": "Terrain prior TF: has_pose=1 wait_ms=0.8"
+      },
+      {
+        "t": 10.007197064,
+        "text": "Terrain prior TF: has_pose=1 wait_ms=8.0"
+      },
+      {
+        "t": 10.007236805,
+        "text": "Terrain prior TF: has_pose=1 wait_ms=12.3"
+      },
+      {
+        "t": 10.007275405,
+        "text": "Terrain prior TF: has_pose=1 wait_ms=6.7"
+      },
+      {
+        "t": 10.007313517,
+        "text": "Terrain prior TF: has_pose=1 wait_ms=16.3"
+      },
+      {
+        "t": 10.007352792,
+        "text": "Terrain prior TF: has_pose=1 wait_ms=0.1"
+      },
+      {
+        "t": 10.007390895,
+        "text": "Terrain prior TF: has_pose=1 wait_ms=0.7"
+      },
+      {
+        "t": 10.017339036,
+        "text": "Terrain prior TF: has_pose=1 wait_ms=10.3"
+      },
+      {
+        "t": 10.071552946,
+        "text": "Terrain prior TF: has_pose=0 wait_ms=103.0"
+      },
+      {
+        "t": 11.072681915,
+        "text": "Terrain prior TF: has_pose=1 wait_ms=102.1"
+      },
+      {
+        "t": 12.173854733,
+        "text": "Terrain prior TF: has_pose=1 wait_ms=98.2"
+      },
+      {
+        "t": 13.179976269,
+        "text": "Terrain prior TF: has_pose=1 wait_ms=2.8"
+      },
+      {
+        "t": 14.181005079,
+        "text": "Terrain prior TF: has_pose=1 wait_ms=99.4"
+      },
+      {
+        "t": 15.186874968,
+        "text": "Terrain prior TF: has_pose=1 wait_ms=22.6"
+      },
+      {
+        "t": 16.277804257,
+        "text": "Terrain prior TF: has_pose=0 wait_ms=104.5"
+      },
+      {
+        "t": 17.368766068,
+        "text": "Terrain prior TF: has_pose=0 wait_ms=104.4"
+      },
+      {
+        "t": 18.379431335,
+        "text": "Terrain prior TF: has_pose=0 wait_ms=102.6"
+      },
+      {
+        "t": 19.380315868,
+        "text": "Terrain prior TF: has_pose=1 wait_ms=0.9"
+      },
+      {
+        "t": 20.385979893,
+        "text": "Terrain prior TF: has_pose=1 wait_ms=7.3"
+      },
+      {
+        "t": 21.481832623,
+        "text": "Terrain prior TF: has_pose=0 wait_ms=102.2"
+      },
+      {
+        "t": 22.577381904,
+        "text": "Terrain prior TF: has_pose=1 wait_ms=84.5"
+      },
+      {
+        "t": 23.695254951,
+        "text": "Terrain prior TF: has_pose=0 wait_ms=103.7"
+      },
+      {
+        "t": 24.735360581,
+        "text": "Terrain prior TF: has_pose=1 wait_ms=1.4"
+      },
+      {
+        "t": 25.75685699,
+        "text": "Terrain prior TF: has_pose=1 wait_ms=16.6"
+      },
+      {
+        "t": 26.760435561,
+        "text": "Terrain prior TF: has_pose=0 wait_ms=102.7"
+      },
+      {
+        "t": 27.777136025,
+        "text": "Terrain prior TF: has_pose=0 wait_ms=103.5"
+      },
+      {
+        "t": 28.786526203,
+        "text": "Terrain prior TF: has_pose=0 wait_ms=101.0"
+      },
+      {
+        "t": 29.819513366,
+        "text": "Terrain prior TF: has_pose=1 wait_ms=13.8"
+      },
+      {
+        "t": 30.830700928,
+        "text": "Terrain prior TF: has_pose=1 wait_ms=13.0"
+      },
+      {
+        "t": 31.931480833,
+        "text": "Terrain prior TF: has_pose=1 wait_ms=5.0"
+      },
+      {
+        "t": 32.950170606,
+        "text": "Terrain prior TF: has_pose=1 wait_ms=13.8"
+      },
+      {
+        "t": 33.952723099,
+        "text": "Terrain prior TF: has_pose=0 wait_ms=101.6"
+      },
+      {
+        "t": 35.039784212,
+        "text": "Terrain prior TF: has_pose=0 wait_ms=100.4"
+      },
+      {
+        "t": 36.060742282,
+        "text": "Terrain prior TF: has_pose=1 wait_ms=1.6"
+      },
+      {
+        "t": 37.075881028,
+        "text": "Terrain prior TF: has_pose=0 wait_ms=103.8"
+      },
+      {
+        "t": 38.170731924,
+        "text": "Terrain prior TF: has_pose=1 wait_ms=5.4"
+      },
+      {
+        "t": 39.174796258,
+        "text": "Terrain prior TF: has_pose=1 wait_ms=3.8"
+      },
+      {
+        "t": 40.188519818,
+        "text": "Terrain prior TF: has_pose=0 wait_ms=105.1"
+      },
+      {
+        "t": 41.191570891,
+        "text": "Terrain prior TF: has_pose=0 wait_ms=103.2"
+      },
+      {
+        "t": 42.289595706,
+        "text": "Terrain prior TF: has_pose=1 wait_ms=5.3"
+      },
+      {
+        "t": 43.377376777,
+        "text": "Terrain prior TF: has_pose=0 wait_ms=103.8"
+      },
+      {
+        "t": 44.394681168,
+        "text": "Terrain prior TF: has_pose=0 wait_ms=100.3"
+      },
+      {
+        "t": 45.39668436,
+        "text": "Terrain prior TF: has_pose=0 wait_ms=101.4"
+      },
+      {
+        "t": 46.498792051,
+        "text": "Terrain prior TF: has_pose=1 wait_ms=8.6"
+      },
+      {
+        "t": 47.5904025,
+        "text": "Terrain prior TF: has_pose=1 wait_ms=97.6"
+      },
+      {
+        "t": 48.61703416,
+        "text": "Terrain prior TF: has_pose=1 wait_ms=34.4"
+      },
+      {
+        "t": 49.793688691,
+        "text": "Terrain prior TF: has_pose=1 wait_ms=97.8"
+      },
+      {
+        "t": 50.884955041,
+        "text": "Terrain prior TF: has_pose=0 wait_ms=100.9"
+      },
+      {
+        "t": 51.996195841,
+        "text": "Terrain prior TF: has_pose=1 wait_ms=101.0"
+      },
+      {
+        "t": 53.007189609,
+        "text": "Terrain prior TF: has_pose=1 wait_ms=7.4"
+      },
+      {
+        "t": 54.09835584,
+        "text": "Terrain prior TF: has_pose=0 wait_ms=101.4"
+      },
+      {
+        "t": 55.09928418,
+        "text": "Terrain prior TF: has_pose=1 wait_ms=8.4"
+      },
+      {
+        "t": 56.100031697,
+        "text": "Terrain prior TF: has_pose=1 wait_ms=8.1"
+      },
+      {
+        "t": 57.112177359,
+        "text": "Terrain prior TF: has_pose=1 wait_ms=13.5"
+      }
+    ],
+    "travel_in_prior_window": {
+      "8": {
+        "min_m": 1.9163127308902685,
+        "median_m": 2.089048077477175,
+        "max_m": 2.21879564270253
+      },
+      "10": {
+        "min_m": 2.5252980768843676,
+        "median_m": 2.706232333885589,
+        "max_m": 2.836410685882904
+      },
+      "12": {
+        "min_m": 3.147233825385141,
+        "median_m": 3.313878102444723,
+        "max_m": 3.424187497186999
+      }
+    }
+  },
+  "curb_core": {
+    "roi": [
+      4.0,
+      4.1,
+      0.1,
+      0.8
+    ],
+    "frames": 127,
+    "height_p50_p95_p99_m": [
+      0.0837121456861496,
+      0.08931530267000198,
+      0.08988414108753204
+    ],
+    "hard_cells_at_015": 0,
+    "note": "The wider curb ROI includes nearby tall objects. Use this core ROI for the 7.5 cm curb itself."
+  }
+}

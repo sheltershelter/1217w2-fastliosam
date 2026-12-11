@@ -1,0 +1,72 @@
+{
+  "stage": 1,
+  "environment": "isolated ROS 2 domains, loopback only; RViz tested on a virtual X display",
+  "vehicle_started": false,
+  "acceptance": {
+    "T1-1": {
+      "20261126_135544": {
+        "input_pairs": 152,
+        "adds": 23,
+        "max_xy_error_m": 9.155133597044475e-16,
+        "max_yaw_error_deg": 1.3517357396219947e-14
+      },
+      "20261202_142035": {
+        "input_pairs": 156,
+        "adds": 23,
+        "max_xy_error_m": 1.831026719408895e-15,
+        "max_yaw_error_deg": 1.4312496066585827e-14
+      },
+      "20261202_141110": {
+        "input_pairs": 158,
+        "adds": 24,
+        "max_xy_error_m": 1.9860273225978185e-15,
+        "max_yaw_error_deg": 1.3517357396219947e-14
+      }
+    },
+    "T1-2": {
+      "abnormal_pairs": 4,
+      "abnormal_adds": 0,
+      "no_fix_adds": 0,
+      "no_fix_case": "recorded topic contained no samples"
+    },
+    "T1-3": {
+      "fix": {
+        "seconds": 0.19957867499988424,
+        "rviz_cyan_pixel_counts": [
+          2493,
+          2501,
+          2493
+        ]
+      },
+      "odom": {
+        "seconds": 0.20051000700004806
+      }
+    },
+    "T1-4": {
+      "delete_seconds": 0.00391280799976812,
+      "abnormal_adds": 0
+    },
+    "T1-5": {
+      "display_calibration_deg": -100.8523658057991,
+      "reference_displacement_m": 8.039733022298234,
+      "motion_recalibration_log": "[INFO] [1796308705.519510317] [ndt_localizer_core]: GPS-to-map calibrated from NDT motion; yaw=-87.03 deg",
+      "ndt_frames": 111,
+      "bag": "navigation_20261126_135544_342810",
+      "note": "Recorded preprocessed scans, GNSS and INS odometry; no recorded NDT pose injected after the manual initial pose."
+    },
+    "T1-6": {
+      "bad": {
+        "scans_until_pose_and_tf": 1,
+        "adds": 0
+      },
+      "pcd_only": {
+        "scans_until_pose_and_tf": 1,
+        "adds": 0
+      }
+    },
+    "compatibility": {
+      "gnss_off_has_no_arrow_publisher": true,
+      "legacy_txt_loads": true
+    }
+  }
+}

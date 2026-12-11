@@ -1,0 +1,5 @@
+<library path="terrain_mppi_plugins">
+  <class type="mppi::critics::SpeedTraversabilityCritic" base_class_type="mppi::critics::CriticFunction">
+    <description>Scores footprint terrain costs jointly with linear speed and yaw rate.</description>
+  </class>
+</library>

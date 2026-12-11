@@ -1,0 +1,10 @@
+{
+  "domain": 94,
+  "localhost_only": true,
+  "raw_subscribers": 0,
+  "map_subscribers": 1,
+  "raw_only_save_rejected": true,
+  "saved_map_points": 5,
+  "saved_coordinates_match": true,
+  "exit_code": 0
+}

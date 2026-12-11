@@ -1,0 +1,216 @@
+{
+  "bag": "/home/shelter/data/bags/stage4_w2_flat_20261209_1030",
+  "ros_domain_id": 198,
+  "config": "/home/shelter/.cache/scout-continuous-w2/install/common/share/common/config/scout_mini_continuous_trial.yaml",
+  "old_yaml_startup": {
+    "grid_cost_map": {
+      "startup_ok": true,
+      "shutdown_returncode": 0,
+      "log": "/home/shelter/.cache/scout-continuous-w2/smoke_v4_20261211/old_yaml/grid_cost_map.log"
+    },
+    "local_planning": {
+      "startup_ok": true,
+      "shutdown_returncode": 0,
+      "log": "/home/shelter/.cache/scout-continuous-w2/smoke_v4_20261211/old_yaml/local_planning.log"
+    },
+    "tracking": {
+      "startup_ok": true,
+      "shutdown_returncode": 0,
+      "log": "/home/shelter/.cache/scout-continuous-w2/smoke_v4_20261211/old_yaml/tracking.log"
+    }
+  },
+  "open_loop": true,
+  "window_sec": [
+    2,
+    57
+  ],
+  "replan_window_sec": [
+    24.9,
+    25.5
+  ],
+  "controller": {
+    "metric_frames": 1100,
+    "tracking_frames": 1090,
+    "blocked_frames": 10,
+    "waiting_frames": 0,
+    "reached_frames": 0,
+    "cmd_vel_frames": 1100,
+    "brake_true_frames": 10,
+    "stop_reasons": {
+      "planner navigation permission unavailable": 10
+    },
+    "limits": {
+      "terrain_preview": 1077,
+      "linear_acceleration": 565,
+      "linear_deceleration": 48,
+      "angular_acceleration": 148,
+      "obstacle_approach": 471,
+      "protection_stop": 10,
+      "steering_attenuation": 18,
+      "angular_max": 12,
+      "steering_hard_cap": 2
+    },
+    "cmd_v_p10_p50_p90_max": [
+      0.300000012,
+      0.32935062049999997,
+      0.3957453401,
+      0.450321487
+    ],
+    "cmd_v_le_012_pct": 1.6363636363636365,
+    "cmd_v_ge_040_pct": 7.545454545454546,
+    "abs_cmd_w_p50_p90_max": [
+      0.0,
+      0.07584960852,
+      0.3
+    ],
+    "w_zero_pct": 54.72727272727273,
+    "w_micro_pct": 17.727272727272727,
+    "w_effective_pct": 15.0,
+    "tracking_only_w_zero_pct": 54.31192660550459,
+    "tracking_only_w_micro_pct": 17.889908256880734,
+    "tracking_only_w_effective_pct": 15.137614678899084,
+    "max_abs_dw_dt": 3.6059082084814325,
+    "max_tracking_abs_dw_dt": 0.30163062036631266,
+    "tracking_only_w_frames": 1090
+  },
+  "planner": {
+    "profile_frames": 552,
+    "empty": 7,
+    "replan_window_empty": 5,
+    "empty_excl_replan": 2,
+    "empty_times": [
+      25.029599435,
+      25.029599435,
+      25.12957992,
+      25.229360943,
+      25.329350515,
+      44.428471825,
+      56.931872459
+    ],
+    "speed_030_pct": 38.899082568807344,
+    "target_v_p10_p50_p90_max": [
+      0.3,
+      0.3339821061053042,
+      0.37560773662329566,
+      0.436931029915678
+    ],
+    "offset_frames_26_57s": 308,
+    "abs_offset_mean": 0.18571431979472078,
+    "zero_offset_pct": 53.57142857142857,
+    "offset_switches": 24
+  },
+  "map": {
+    "all_frames": 818,
+    "paired_driving": {
+      "frames": 548,
+      "front_unknown_mean": 5.094890510948905,
+      "near_unknown_mean": 3.312043795620438
+    },
+    "paired_26_29s": {
+      "frames": 30,
+      "front_unknown_mean": 0.0,
+      "near_unknown_mean": 0.0
+    }
+  },
+  "node_commands": {
+    "grid_cost_map": [
+      "/home/shelter/.cache/scout-continuous-w2/install/grid_cost_map/lib/grid_cost_map/build_cost_map",
+      "--ros-args",
+      "--params-file",
+      "/home/shelter/.cache/scout-continuous-w2/install/grid_cost_map/share/grid_cost_map/config/legacy_terrain_filters.yaml",
+      "--params-file",
+      "/home/shelter/.cache/scout-continuous-w2/install/common/share/common/config/scout_mini_continuous_trial.yaml",
+      "-p",
+      "use_sim_time:=true"
+    ],
+    "local_planning": [
+      "/home/shelter/.cache/scout-continuous-w2/install/local_planning/lib/local_planning/local_planning",
+      "--ros-args",
+      "--params-file",
+      "/home/shelter/.cache/scout-continuous-w2/install/common/share/common/config/scout_mini_continuous_trial.yaml",
+      "-p",
+      "use_sim_time:=true"
+    ],
+    "tracking": [
+      "/home/shelter/.cache/scout-continuous-w2/install/tracking/lib/tracking/main_path_follow",
+      "--ros-args",
+      "--params-file",
+      "/home/shelter/.cache/scout-continuous-w2/install/common/share/common/config/scout_mini_continuous_trial.yaml",
+      "-p",
+      "use_sim_time:=true"
+    ]
+  },
+  "bag_command": [
+    "ros2",
+    "bag",
+    "play",
+    "/home/shelter/data/bags/stage4_w2_flat_20261209_1030",
+    "--clock",
+    "100",
+    "--rate",
+    "1.0",
+    "--topics",
+    "/ndt_out/ins_pose_guess_marker",
+    "/ndt_out/ndt_pose",
+    "/global_planning/replan_speed_limit",
+    "/global_planning/path",
+    "/gnss_origin",
+    "/gnss",
+    "/auxiliary_info",
+    "/chassis/measured_twist",
+    "/all_lidars_preprocessed_ground_ros",
+    "/processed_map",
+    "/ins/bytes",
+    "/chassis/state",
+    "/all_lidars_preprocessed_without_ground_ros",
+    "/all_lidars_preprocessed_ros",
+    "/ins/raw",
+    "/odom_by_imu_gnss",
+    "/all_lidars_preprocessed_ndt_ros",
+    "/tf_static",
+    "/rslidar_points_fairy",
+    "/odom_by_imu_gnss_init",
+    "/imu/raw_data",
+    "/robot_description",
+    "/tf"
+  ],
+  "bag_returncode": 0,
+  "node_returncodes": {
+    "grid_cost_map": -11,
+    "local_planning": 0,
+    "tracking": 0
+  },
+  "early_node_exit": false,
+  "goals": [
+    [
+      1796783441942983268,
+      1796783340111003394,
+      17.51893234252929,
+      1.602928638458252
+    ]
+  ],
+  "path_outputs": 796,
+  "target_checks": {
+    "no_early_exit": true,
+    "tracking_gt_1080": true,
+    "empty_excluding_replan_le_2": true,
+    "front_unknown_mean_lt_10": true,
+    "near_unknown_mean_lt_5": true,
+    "obstacle_approach_around_600_to_700": false,
+    "steering_attenuation_lt_50": true,
+    "cmd_v_le_012_pct_lt_3": true
+  },
+  "unexpected_stop_reasons": [],
+  "blocked_times_s": [
+    25.049616473,
+    25.099512319,
+    25.149516557,
+    25.199510922,
+    25.24951839,
+    25.299354215,
+    44.448421818,
+    44.498353326,
+    56.941968175,
+    56.991863394
+  ]
+}

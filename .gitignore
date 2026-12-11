@@ -1,0 +1,22 @@
+# ROS 2 colcon build and runtime logs
+/build/
+/install/
+/log/
+
+# Python / pytest caches
+.pytest_cache/
+__pycache__/
+*.py[cod]
+
+# ROS bags and large archives
+/bags/
+/src/bag/
+*.db3
+*.mcap
+/src.zip
+
+# Editor / OS temporary files
+.DS_Store
+*.swp
+*.swo
+*~

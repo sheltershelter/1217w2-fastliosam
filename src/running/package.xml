@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>running</name>
+  <version>0.1.0</version>
+  <description>Composite launch entry points for the vehicle stack.</description>
+
+  <maintainer email="jiefan@todo.todo">jiefan</maintainer>
+  <license>TODO</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>common</exec_depend>
+  <exec_depend>lidar_preprocess</exec_depend>
+  <exec_depend>map_saver</exec_depend>
+  <exec_depend>global_planning</exec_depend>
+  <exec_depend>local_planning</exec_depend>
+  <exec_depend>grid_cost_map</exec_depend>
+  <exec_depend>ndt_localizer</exec_depend>
+  <exec_depend>tracking</exec_depend>
+  <exec_depend>scout_mini_base</exec_depend>
+  <exec_depend>lego_loam</exec_depend>
+  <exec_depend>rslidar_sdk</exec_depend>
+  <exec_depend>deta100_ins</exec_depend>
+  <exec_depend>deta100_process</exec_depend>
+  <exec_depend>ros2bag</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

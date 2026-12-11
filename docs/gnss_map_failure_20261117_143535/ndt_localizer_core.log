@@ -1,0 +1,23 @@
+[INFO] [1794898171.193814312] [ndt_localizer_core]: ----> NDT Localizer Core Started.
+[INFO] [1794898171.195943193] [ndt_localizer_core]: trans_epsilon: 0.005000, step_size: 0.100000, resolution: 2.000000, max_iterations: 30
+[INFO] [1794898171.243769358] [ndt_localizer_core]: [2] pointsMapCallback Now.
+[INFO] [1794898171.246923229] [ndt_localizer_core]: NDT map downsampled from 27119 to 6248 points
+[INFO] [1794898171.364277027] [ndt_localizer_core]: [3] pointsCurrentCallback Now.
+MapPoints:6248NowPoints:6045
+[WARN] [1794898171.367284470] [ndt_localizer_core]: Waiting for RViz initial pose or GNSS target-file initialization.
+[INFO] [1794898171.565633169] [ndt_localizer_core]: [3] pointsCurrentCallback Now.
+MapPoints:6248NowPoints:6045
+[INFO] [1794898171.767120267] [ndt_localizer_core]: [3] pointsCurrentCallback Now.
+MapPoints:6248NowPoints:6045
+[INFO] [1794898171.968511170] [ndt_localizer_core]: [0] initPoseCallback Now.
+Nearest map point by XY: (0.128539,-0.212496,0.772597) (horizontal distance 0.248348 m)
+[INFO] [1794898172.270578525] [ndt_localizer_core]: [3] pointsCurrentCallback Now.
+MapPoints:6248NowPoints:6045
+[32m    NDT配准收敛, 点云重定位 成功! [0m
+------------------------------------------------
+    align_time(配准耗时): 25.193ms
+    exe_time(总计耗时): 27.109ms
+    trans_prob(定位结果置信系数): 5.27997    良好定位最低系数: 3
+    iter_num(配准迭代次数): 1
+    skipping_publish_num(持续配准失败总帧数): 0
+[INFO] [1794898172.499843427] [rclcpp]: signal_handler(SIGINT/SIGTERM)

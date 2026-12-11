@@ -1,0 +1,246 @@
+/grid_cost_map:
+  ros__parameters:
+    global_laser_cloud_topic: /preflight_20261116/cloud/global
+    local_laser_cloud_topic: /preflight_20261116/cloud/local
+    global_map_res_: 0.4
+    local_map_res_: 0.3
+    local_map_length_: 30.0
+    global_inflation_radius: 0.4
+    local_inflation_radius: 0.3
+    local_ground_z: -0.1225
+    global_map_filters:
+      filter1:
+        name: inpaint_mask
+        type: gridMapCv/InpaintFilter
+        params:
+          input_layer: elevation
+          output_layer: elevation_inpainted
+          radius: 0.8
+      filter2:
+        name: inpaint
+        type: legacy_grid_map/MedianFillFilter
+        params:
+          input_layer: elevation
+          output_layer: elevation_fill
+          fill_hole_radius: 0.8
+          fill_mask_layer: elevation_inpainted
+          filter_existing_values: false
+      filter3:
+        name: surface_normals_area
+        type: gridMapFilters/NormalVectorsFilter
+        params:
+          input_layer: elevation_fill
+          algorithm: area
+          output_layers_prefix: normal_vectors_
+          radius: 0.6
+          normal_vector_positive_axis: z
+      filter4:
+        name: slope
+        type: gridMapFilters/MathExpressionFilter
+        params:
+          output_layer: slope
+          expression: acos(normal_vectors_z)
+      filter5:
+        name: mean_in_radius
+        type: gridMapFilters/MeanInRadiusFilter
+        params:
+          input_layer: elevation_fill
+          output_layer: elevation_smooth
+          radius: 0.6
+      filter6:
+        name: roughness
+        type: gridMapFilters/MathExpressionFilter
+        params:
+          output_layer: roughness
+          expression: abs(elevation_fill - elevation_smooth)
+      filter7:
+        name: edge_detection
+        type: gridMapFilters/SlidingWindowMathExpressionFilter
+        params:
+          input_layer: slope
+          output_layer: edges
+          expression: sqrt(sumOfFinites(square(slope - meanOfFinites(slope))) ./ numberOfFinites(slope))
+          compute_empty_cells: false
+          edge_handling: crop
+          window_length: 0.8
+      filter8:
+        name: traversability
+        type: gridMapFilters/MathExpressionFilter
+        params:
+          output_layer: traversability_raw
+          expression: (0.4 * slope) + (0.8 * roughness) + (0.5 * edges)
+      filter9:
+        name: traversability_mean
+        type: gridMapFilters/MeanInRadiusFilter
+        params:
+          input_layer: traversability_raw
+          output_layer: traversability
+          radius: 0.6
+      filter10:
+        name: traversability_upper_threshold
+        type: gridMapFilters/ThresholdFilter
+        params:
+          upper_threshold: 1.0
+          set_to: 1.0
+          layer: traversability
+    local_map_filters:
+      filter1:
+        name: traversability_mean
+        type: gridMapFilters/MeanInRadiusFilter
+        params:
+          input_layer: traversability
+          output_layer: traversability_mean
+          radius: 0.4
+      filter2:
+        name: traversability_upper_threshold
+        type: gridMapFilters/ThresholdFilter
+        params:
+          upper_threshold: 1.0
+          set_to: 1.0
+          layer: traversability_mean
+/global_planning:
+  ros__parameters:
+    input_map_topic: /preflight_20261116/global/map
+    input_goal_topic: /preflight_20261116/global/goal
+    output_processed_map_topic: /preflight_20261116/global/processed_map
+    output_path_topic: /preflight_20261116/global/path
+    output_auxiliary_info_topic: /preflight_20261116/global/auxiliary
+    info_flag: false
+    save_flag: false
+    save_dir_path: ''
+    tf_timeout_sec: 0.5
+    planner_name: TSHAstar
+    TSHAstar/map/KERNEL_SIZE: 15
+    TSHAstar/map/EXPANDED_K: 1.3
+    TSHAstar/map/EXPANDED_MIN_THRESHOLD: 0
+    TSHAstar/map/EXPANDED_MAX_THRESHOLD: 100
+    TSHAstar/map/COST_THRESHOLD: 10
+    TSHAstar/map/OBSTACLE_THRESHOLD: 100
+    TSHAstar/search/path_search/NEIGHBOR_TYPE: 1
+    TSHAstar/search/path_search/HEURISTICS_TYPE: 2
+    TSHAstar/search/path_search/TRAV_COST_K: 2.0
+    TSHAstar/search/path_search/TURN_COST_STRAIGHT: 1.0
+    TSHAstar/search/path_search/TURN_COST_SLANT: 1.4
+    TSHAstar/search/path_search/TURN_COST_VERTICAL: 2.0
+    TSHAstar/search/path_search/TURN_COST_REVERSE_SLANT: 3.0
+    TSHAstar/search/path_simplification/PATH_SIMPLIFICATION_TYPE: 3
+    TSHAstar/search/path_simplification/DISTANCE_THRESHOLD: 1.5
+    TSHAstar/search/path_simplification/ANGLE_THRESHOLD: 0.17
+    TSHAstar/search/path_simplification/OBSTACLE_THRESHOLD: 70
+    TSHAstar/search/path_simplification/LINE_WIDTH: 1.0
+    TSHAstar/search/path_simplification/MAX_INTAVAL: 8.0
+    TSHAstar/search/path_smooth/PATH_SMOOTH_TYPE: 1
+    TSHAstar/search/path_smooth/T_STEP: 0.0005
+    TSHAstar/search/path_optimization/S_INTERVAL: 4.0
+    TSHAstar/search/path_optimization/REF_WEIGTH_SMOOTH: 100.0
+    TSHAstar/search/path_optimization/REF_WEIGTH_LENGTH: 1.0
+    TSHAstar/search/path_optimization/REF_WEIGTH_DEVIATION: 50.0
+    TSHAstar/search/path_optimization/REF_BUFFER_DISTANCE: 1.0
+    TSHAstar/sample/path_sample/LONGITUDIAL_SAMPLE_SPACING: 0.5
+    TSHAstar/sample/path_sample/LATERAL_SAMPLE_SPACING: 0.5
+    TSHAstar/sample/path_sample/LATERAL_SAMPLE_RANGE: 10.0
+    TSHAstar/sample/path_dp/COLLISION_DISTANCE: 1.2
+    TSHAstar/sample/path_dp/WARNING_DISTANCE: 5.0
+    TSHAstar/sample/path_dp/BOUND_CHECK_INTERVAL: 0.3
+    TSHAstar/sample/path_dp/WEIGHT_OFFSET: 50.0
+    TSHAstar/sample/path_dp/WEIGHT_OBSTACLE: 100.0
+    TSHAstar/sample/path_dp/WEIGHT_ANGLE_CHANGE: 1000.0
+    TSHAstar/sample/path_dp/WEIGHT_ANGLE_DIFF: 1.0
+    TSHAstar/sample/path_qp/WEIGHT_L: 1.0
+    TSHAstar/sample/path_qp/WEIGHT_DL: 100.0
+    TSHAstar/sample/path_qp/WEIGHT_DDL: 1000.0
+    TSHAstar/sample/path_qp/WEIGHT_CENTER: 0.6
+    TSHAstar/sample/path_qp/WEIGHT_DDDL: 7000.0
+    TSHAstar/sample/path_qp/WEIGHT_END_STATE_L: 10.0
+    TSHAstar/sample/path_qp/WEIGHT_END_STATE_DL: 50.0
+    TSHAstar/sample/path_qp/WEIGHT_END_STATE_DDL: 500.0
+    TSHAstar/sample/path_qp/DL_LIMIT: 2.0
+    TSHAstar/sample/path_qp/VEHICLE_KAPPA_MAX: 0.5
+    TSHAstar/sample/path_qp/CENTER_DEVIATION_THRESHOLD: 2.2
+    TSHAstar/sample/path_qp/CENTER_BOUNDS_THRESHOLD: 3.2
+    TSHAstar/sample/path_qp/CENTER_OBS_COEFFICIENT: 10.0
+/local_planning:
+  ros__parameters:
+    global_planning_path_topic: /preflight_20261116/local/global_path
+    odom_topic: /preflight_20261116/local/odom
+    local_map_topic: /preflight_20261116/local/map
+    collision_circle_spacing: 0.325
+    OBS_DIS: 0.65
+    obs_path_len_min: 8.0
+    obs_path_len_max: 12.0
+    OFFSET_NUM: 21
+    OFFSET_DIS: 0.4
+    PRE_DIS: 2.0
+    u_weight: 0.35
+    Pdt_len_max: 200
+    Pdt_len_min: 80
+    Pdt_len_step: 10
+    ANGLE_MIN: 0.0001
+    U_MIN: 0.2
+    W_MAX: 0.3
+    odom_timeout_sec: 0.5
+    map_timeout_sec: 1.0
+    tf_timeout_sec: 0.5
+/path_follow:
+  ros__parameters:
+    Angular_max: 0.3
+    Linear_max: 0.2
+    Linear_min: 0.0
+    turn_linear_limit: 0.1
+    d_stop: 1.0
+    w_threshold_sharp_turn: 0.25
+    w_threshold_gentle_turn: 0.15
+    odom_timeout_sec: 0.5
+    path_timeout_sec: 1.0
+    tf_timeout_sec: 0.5
+    localization_timeout_sec: 1.0
+    OdomSubTopic: /preflight_20261116/tracking/odom
+    PathSubTopic: /preflight_20261116/tracking/path
+    DesPointSubTopic: /preflight_20261116/tracking/goal
+    CmdPubTopic: /preflight_20261116/tracking/cmd
+    BrakePubTopic: /preflight_20261116/tracking/brake
+    LocalizationSubTopic: /preflight_20261116/tracking/pose
+    isMapPath_flag: true
+    RATE: 20.0
+    require_localization_pose: true
+    Q_Set:
+    - 2.0
+    - 2.0
+    - 3.0
+    R_Set:
+    - 7.0
+    - 4.0
+    desired_speed: 0.2
+    max_acceleration: 0.1
+    max_deceleration: 0.4
+    max_angular_acceleration: 0.3
+    riccati_tolerance: 0.005
+    riccati_max_iterations: 2000.0
+    alignment_threshold: 0.6
+    alignment_gain: 1.5
+    curvature_alpha: 0.8
+/scout_mini_base:
+  ros__parameters:
+    transport: gcan_tcp
+    tcp_host: 192.168.1.10
+    tcp_port: 4002
+    can_interface: can0
+    command_topic: /cmd_vel
+    brake_topic: /brake
+    command_timeout_sec: 0.25
+    status_timeout_sec: 0.2
+    linear_limit: 0.2
+    angular_limit: 0.3
+    enable_can_mode: true
+/ndt_localizer_core:
+  ros__parameters:
+    use_gnss: false
+    rviz_pose_topic: /preflight_20261116/ndt/init
+    map_points_topic: /preflight_20261116/ndt/map
+    current_points_topic: /preflight_20261116/ndt/scan
+    ndt_pose_topic: /preflight_20261116/ndt/pose
+    resolution: 1.0
+    max_iterations: 3
+    voxel_leaf_size: 0.2
+    map_voxel_leaf_size: 0.0
+    converged_param_transform_probability: 1000000.0

@@ -1,0 +1,66 @@
+<launch>
+
+    <!-- ********************↓调试说明↓******************** -->
+    <!-- 情况1：如果很多动态物体被识别为静态物体 -->
+    <!-- 这说明静态点多，存在动态物体少判 -->
+    <!-- 尝试以下办法 -->
+    <!-- 1. 提高 occupancy_threshold ，合法范围0.0~1.0 -->
+    <!-- 2. 降低 log_odds_increase ，推荐范围0.0~1.0 -->
+    <!-- 3. 提高 log_odds_decrease ，推荐范围0.0~1.0 -->
+
+    <!-- 情况2：如果很多静态物体没有被正常识别到 -->
+    <!-- 这说明动态点多，存在静态物体少判 -->
+    <!-- 尝试情况1的办法的反方向 -->
+
+    <!-- 情况3：占有率栅格地图与实际车辆位姿存在延迟 -->
+    <!-- 这说明计算机算力不足以处理当前栅格数量 -->
+    <!-- 尝试以下办法 -->
+    <!-- 1. 增大 resolution 或者降低 width ，推荐值：width/res ~= 200  -->
+    <!-- 2. 将整体程序编译为Release模式，命令行：catkin_make -DCMAKE_BUILD_TYPE=Release  -->
+    <!-- 3. 更换更高CPU与运存性能的计算单元 -->
+
+
+
+
+    
+    <!-- ********************↑调试说明↑******************** -->
+
+    <arg name="resolution" default="0.4"/>
+    <arg name="width" default="80.0"/>              <!-- 动态点滤除、SLAM建图的范围（正方形边长） width/res ~= 200 此时10hz左右 -->
+    <arg name="occupancy_threshold" default="0.750"/> <!-- 动态点判断阈值，0.0~1.0，越大则动态点越多  -->
+    <arg name="beam_num" default="720"/>
+    <arg name="leaf_size" default="0.8"/>
+    <arg name="log_odds_increase" default="0.08"/>
+    <arg name="log_odds_decrease" default="0.25"/>
+
+    <arg name="input_pointcloud_topic" default="/all_lidars_preprocessed_without_ground_ros"/> <!-- 来自lidar_preprocess输出  -->
+    <arg name="input_pointcloud_ground_topic" default="/all_lidars_preprocessed_ground_ros"/> <!-- 来自lidar_preprocess输出（仅在doMurgeTheGroundPoints=1有用）  -->
+    <arg name="input_odom_topic" default="/odom_by_imu_gnss"/> <!-- 来自组合惯导输出，/map -> /odom，/odom是惯导位姿（车体）  -->
+
+    <!-- Tips: false时，/static_point_ros频率可达9.2Hz， true时仅为8.1Hz -->
+    <arg name="doMurgeTheGroundPoints" default="true" /> <!-- true：使用无地面的输入点云进行动态点剔除，最后add地面点作为总输出；false：使用无地面的输入点云进行动态点剔除后直接输出  -->
+
+    <!-- 如果点云事先没有去除过高点，请开启'过高点滤除'，设置为True，否则过高点(树木etc.)会导致动态点滤除不干净 -->
+    <!-- Ps：无论True / False，均会对最原始的输入点云进行 静态/动态 分类，该设置只会决定进行[占有率更新]计算的点云是否额外去除过高点 -->
+    <arg name="doExtraHighPointFilter" default="false" />
+    <arg name="extraHighPointThreshold" default="1.00" />  <!-- 对于陆地车辆：'激光雷达离地距离+该值=2.00m' 较为合适，据情而定即可。  -->
+
+    <node pkg="lidar_preprocess" type="dynamic_filter" name="dynamic_filter" output="screen">
+        <param name="resolution" value="$(arg resolution)"/>
+        <param name="width" value="$(arg width)"/>
+        <param name="occupancy_threshold" value="$(arg occupancy_threshold)"/>
+        <param name="beam_num" value="$(arg beam_num)"/>
+        <param name="leaf_size" value="$(arg leaf_size)"/>
+        <param name="log_odds_increase" value="$(arg log_odds_increase)"/>
+        <param name="log_odds_decrease" value="$(arg log_odds_decrease)"/>
+        <param name="input_pointcloud_topic" value="$(arg input_pointcloud_topic)"/>
+        <param name="input_pointcloud_ground_topic" value="$(arg input_pointcloud_ground_topic)"/>
+        <param name="input_odom_topic" value="$(arg input_odom_topic)"/>
+
+        <param name="doMurgeTheGroundPoints" value="$(arg doMurgeTheGroundPoints)" />
+        <param name="doExtraHighPointFilter" value="$(arg doExtraHighPointFilter)" />
+        <param name="extraHighPointThreshold" value="$(arg extraHighPointThreshold)" />
+
+    </node>
+
+</launch>

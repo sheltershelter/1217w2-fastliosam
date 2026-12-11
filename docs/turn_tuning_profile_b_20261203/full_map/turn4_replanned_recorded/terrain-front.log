@@ -1,0 +1,2 @@
+[INFO] [1796395236.963580430] [grid_cost_map]: Scout legacy terrain filters active (elevation/slope/roughness/edges)
+[INFO] [1796395282.268662850] [rclcpp]: signal_handler(SIGINT/SIGTERM)

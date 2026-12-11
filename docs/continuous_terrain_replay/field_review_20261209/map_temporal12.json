@@ -1,0 +1,5 @@
+{
+  "window": 12.0,
+  "status": "unsupported_by_current_code",
+  "reason": "temporal_ground_window_sec is validated as <=8.0 in build_cost_map_core.cpp"
+}

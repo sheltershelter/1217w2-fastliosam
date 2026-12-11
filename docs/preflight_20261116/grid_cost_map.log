@@ -1,0 +1,3 @@
+[WARN] [1794805880.067002515] [grid_cost_map]: Could not find the parameter: `parallelization_enabled`. Setting to default value: 'false'.
+[INFO] [1794805880.070857347] [grid_cost_map]: Scout legacy terrain filters active (elevation/slope/roughness/edges)
+[INFO] [1794805886.476064362] [rclcpp]: signal_handler(SIGINT/SIGTERM)

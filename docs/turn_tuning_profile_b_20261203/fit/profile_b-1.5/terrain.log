@@ -1,0 +1,122 @@
+[INFO] [1796267522.163562736] [grid_cost_map]: Scout legacy terrain filters active (elevation/slope/roughness/edges)
+Warning: TF_OLD_DATA ignoring data from the past for frame veh at time 1795672755.000000 according to authority Authority undetectable
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+         at line 294 in ./src/buffer_core.cpp
+Warning: TF_OLD_DATA ignoring data from the past for frame veh at time 1795672755.050000 according to authority Authority undetectable
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+         at line 294 in ./src/buffer_core.cpp
+Warning: TF_OLD_DATA ignoring data from the past for frame veh at time 1795672755.100000 according to authority Authority undetectable
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+         at line 294 in ./src/buffer_core.cpp
+Warning: TF_OLD_DATA ignoring data from the past for frame veh at time 1795672755.150000 according to authority Authority undetectable
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+         at line 294 in ./src/buffer_core.cpp
+Warning: TF_OLD_DATA ignoring data from the past for frame veh at time 1795672755.200000 according to authority Authority undetectable
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+         at line 294 in ./src/buffer_core.cpp
+Warning: TF_OLD_DATA ignoring data from the past for frame veh at time 1795672755.250000 according to authority Authority undetectable
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+         at line 294 in ./src/buffer_core.cpp
+Warning: TF_OLD_DATA ignoring data from the past for frame veh at time 1795672755.300000 according to authority Authority undetectable
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+         at line 294 in ./src/buffer_core.cpp
+Warning: TF_OLD_DATA ignoring data from the past for frame veh at time 1795672755.350000 according to authority Authority undetectable
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+         at line 294 in ./src/buffer_core.cpp
+Warning: TF_OLD_DATA ignoring data from the past for frame veh at time 1795672755.400000 according to authority Authority undetectable
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+         at line 294 in ./src/buffer_core.cpp
+Warning: TF_OLD_DATA ignoring data from the past for frame veh at time 1795672755.450000 according to authority Authority undetectable
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+         at line 294 in ./src/buffer_core.cpp
+Warning: TF_OLD_DATA ignoring data from the past for frame veh at time 1795672755.500000 according to authority Authority undetectable
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+         at line 294 in ./src/buffer_core.cpp
+Warning: TF_OLD_DATA ignoring data from the past for frame veh at time 1795672755.550000 according to authority Authority undetectable
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+         at line 294 in ./src/buffer_core.cpp
+Warning: TF_OLD_DATA ignoring data from the past for frame veh at time 1795672755.600000 according to authority Authority undetectable
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+         at line 294 in ./src/buffer_core.cpp
+Warning: TF_OLD_DATA ignoring data from the past for frame veh at time 1795672755.650000 according to authority Authority undetectable
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+         at line 294 in ./src/buffer_core.cpp
+Warning: TF_OLD_DATA ignoring data from the past for frame veh at time 1795672755.700000 according to authority Authority undetectable
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+         at line 294 in ./src/buffer_core.cpp
+Warning: TF_OLD_DATA ignoring data from the past for frame veh at time 1795672755.750000 according to authority Authority undetectable
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+         at line 294 in ./src/buffer_core.cpp
+Warning: TF_OLD_DATA ignoring data from the past for frame veh at time 1795672755.800000 according to authority Authority undetectable
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+         at line 294 in ./src/buffer_core.cpp
+Warning: TF_OLD_DATA ignoring data from the past for frame veh at time 1795672755.850000 according to authority Authority undetectable
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+         at line 294 in ./src/buffer_core.cpp
+Warning: TF_OLD_DATA ignoring data from the past for frame veh at time 1795672755.900000 according to authority Authority undetectable
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+         at line 294 in ./src/buffer_core.cpp
+Warning: TF_OLD_DATA ignoring data from the past for frame veh at time 1795672755.950000 according to authority Authority undetectable
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+         at line 294 in ./src/buffer_core.cpp
+Warning: TF_OLD_DATA ignoring data from the past for frame veh at time 1795672756.000000 according to authority Authority undetectable
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+         at line 294 in ./src/buffer_core.cpp
+Warning: TF_OLD_DATA ignoring data from the past for frame veh at time 1795672756.050000 according to authority Authority undetectable
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+         at line 294 in ./src/buffer_core.cpp
+Warning: TF_OLD_DATA ignoring data from the past for frame veh at time 1795672756.100000 according to authority Authority undetectable
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+         at line 294 in ./src/buffer_core.cpp
+Warning: TF_OLD_DATA ignoring data from the past for frame veh at time 1795672756.150000 according to authority Authority undetectable
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+         at line 294 in ./src/buffer_core.cpp
+Warning: TF_OLD_DATA ignoring data from the past for frame veh at time 1795672756.200000 according to authority Authority undetectable
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+         at line 294 in ./src/buffer_core.cpp
+Warning: TF_OLD_DATA ignoring data from the past for frame veh at time 1795672756.250000 according to authority Authority undetectable
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+         at line 294 in ./src/buffer_core.cpp
+Warning: TF_OLD_DATA ignoring data from the past for frame veh at time 1795672756.300000 according to authority Authority undetectable
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+         at line 294 in ./src/buffer_core.cpp
+Warning: TF_OLD_DATA ignoring data from the past for frame veh at time 1795672756.350000 according to authority Authority undetectable
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+         at line 294 in ./src/buffer_core.cpp
+Warning: TF_OLD_DATA ignoring data from the past for frame veh at time 1795672756.400000 according to authority Authority undetectable
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+         at line 294 in ./src/buffer_core.cpp
+Warning: TF_OLD_DATA ignoring data from the past for frame veh at time 1795672756.450000 according to authority Authority undetectable
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+         at line 294 in ./src/buffer_core.cpp
+Warning: TF_OLD_DATA ignoring data from the past for frame veh at time 1795672756.500000 according to authority Authority undetectable
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+         at line 294 in ./src/buffer_core.cpp
+Warning: TF_OLD_DATA ignoring data from the past for frame veh at time 1795672756.550000 according to authority Authority undetectable
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+         at line 294 in ./src/buffer_core.cpp
+Warning: TF_OLD_DATA ignoring data from the past for frame veh at time 1795672756.600000 according to authority Authority undetectable
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+         at line 294 in ./src/buffer_core.cpp
+Warning: TF_OLD_DATA ignoring data from the past for frame veh at time 1795672756.650000 according to authority Authority undetectable
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+         at line 294 in ./src/buffer_core.cpp
+Warning: TF_OLD_DATA ignoring data from the past for frame veh at time 1795672756.700000 according to authority Authority undetectable
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+         at line 294 in ./src/buffer_core.cpp
+Warning: TF_OLD_DATA ignoring data from the past for frame veh at time 1795672756.750000 according to authority Authority undetectable
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+         at line 294 in ./src/buffer_core.cpp
+Warning: TF_OLD_DATA ignoring data from the past for frame veh at time 1795672756.800000 according to authority Authority undetectable
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+         at line 294 in ./src/buffer_core.cpp
+Warning: TF_OLD_DATA ignoring data from the past for frame veh at time 1795672756.850000 according to authority Authority undetectable
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+         at line 294 in ./src/buffer_core.cpp
+Warning: TF_OLD_DATA ignoring data from the past for frame veh at time 1795672756.900000 according to authority Authority undetectable
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+         at line 294 in ./src/buffer_core.cpp
+Warning: TF_OLD_DATA ignoring data from the past for frame veh at time 1795672756.950000 according to authority Authority undetectable
+Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+         at line 294 in ./src/buffer_core.cpp
+[INFO] [1796267534.814798715] [rclcpp]: signal_handler(SIGINT/SIGTERM)

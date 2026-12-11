@@ -1,0 +1,27 @@
+[
+  {
+    "launch": "slam.launch.py",
+    "passed": true,
+    "errors": ""
+  },
+  {
+    "launch": "bag_slam.launch.py",
+    "passed": true,
+    "errors": ""
+  },
+  {
+    "launch": "localization.launch.py",
+    "passed": true,
+    "errors": ""
+  },
+  {
+    "launch": "planning_control.launch.py",
+    "passed": true,
+    "errors": ""
+  },
+  {
+    "launch": "auto_drive.launch.py",
+    "passed": true,
+    "errors": ""
+  }
+]

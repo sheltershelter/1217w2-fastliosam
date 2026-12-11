@@ -1,0 +1,48 @@
+/**:
+  ros__parameters:
+    common:
+      imu_topic: /imu/raw_data
+      lid_topic: /velodyne_points_fairy
+      time_offset_lidar_to_imu: 0.0
+      time_sync_en: false
+    cube_side_length: 1000.0
+    feature_extract_enable: false
+    filter_size_map: 0.4
+    filter_size_surf: 0.4
+    mapping:
+      acc_cov: 0.1
+      b_acc_cov: 0.0001
+      b_gyr_cov: 0.0001
+      det_range: 100.0
+      extrinsic_R:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 1.0
+      extrinsic_T:
+      - 0.1243
+      - 0.0
+      - 0.3013333
+      extrinsic_est_en: false
+      fov_degree: 360.0
+      gyr_cov: 0.1
+    max_iteration: 3
+    pcd_save:
+      pcd_save_en: false
+    point_filter_num: 4
+    preprocess:
+      blind: 0.8
+      lidar_type: 2
+      scan_line: 48
+      scan_rate: 10
+      timestamp_unit: 0
+    publish:
+      dense_publish_en: true
+      path_en: false
+      scan_bodyframe_pub_en: false
+      scan_publish_en: false

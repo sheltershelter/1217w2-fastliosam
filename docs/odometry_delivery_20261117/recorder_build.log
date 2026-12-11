@@ -1,0 +1,5 @@
+[0.213s] WARNING:colcon.colcon_ros.prefix_path.ament:The path '/home/shelter/ros2_ws/src/planning/grid_cost_map/../../../deps/grid_map_runtime/opt/ros/humble' in the environment variable AMENT_PREFIX_PATH doesn't contain any 'local_setup.*' files.
+Starting >>> running
+Finished <<< running [0.08s]
+
+Summary: 1 package finished [0.26s]

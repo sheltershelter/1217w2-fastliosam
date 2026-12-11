@@ -1,0 +1,3 @@
+[INFO] [1794816064.653387460] [isolated_imu_contract]: Reading DETA100 status/data from /imu_fix_20261116/raw; requiring GNSS fix type 6 and a recent MSG_STATUS heading-initialized flag
+[WARN] [1794816064.653597154] [isolated_imu_contract]: 惯导正在准备中，后处理尚未输出，SLAM静态点云地图暂不可用：等待 /ins/raw 原始报文
+[INFO] [1794816064.654564387] [isolated_imu_contract]: 惯导后处理已开始输出 /odom_by_imu_gnss、/imu/raw_data 和 /gnss；惯导数据已就绪，可用于SLAM建图

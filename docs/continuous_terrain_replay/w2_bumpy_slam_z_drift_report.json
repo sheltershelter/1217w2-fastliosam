@@ -1,0 +1,245 @@
+{
+  "bag": "/home/shelter/ros2_ws/bags/stage4_w2_bumpy_20261209_1049",
+  "map_topic": {
+    "count": 14,
+    "latest_points": 29933,
+    "latest_stamp_ns": 1796784660391550064,
+    "latest_frame": "vlidar_init",
+    "map_saver_path": "/home/shelter/.cache/scout-continuous-w2/bumpy-slam-test/map/2026-12-09_13-03-12.pcd",
+    "map_saver_points": 12062,
+    "reliable_finite_points": 29933,
+    "reliable_nonfinite_xyz_points": 0,
+    "pcd_writer": "reliable_observer_with_static_tf",
+    "pcd_selection": "latest_nonempty_reliable_observation",
+    "map_saver_count_matches_reliable_finite": false
+  },
+  "observed_odometry_frames": {
+    "vmap": 152,
+    "odom": 5996
+  },
+  "slam_pose_count": 152,
+  "ins_pose_count": 5996,
+  "trajectory": {
+    "matched_slam_poses": 150,
+    "first_last_sensor_rel_s": [
+      0.33155489000000005,
+      60.472789049000006
+    ],
+    "time_origin_first_ins_stamp_ns": 1796784599918761015,
+    "slam_xy_length_m": 27.115766867408404,
+    "ins_xy_length_m": 27.000030642468257,
+    "xy_length_relative_difference": 0.004286521984834545,
+    "slam_relative_z_m": {
+      "n": 150,
+      "min": -0.0054794769384898245,
+      "max": 0.3744320455007255,
+      "end": 0.37151263980194926,
+      "range": 0.37991152243921533,
+      "p50": 0.17050643591210246,
+      "p90": 0.37116346983239057,
+      "p95": 0.3727947550825775,
+      "p99": 0.3735489019565284
+    },
+    "ins_relative_z_m": {
+      "n": 150,
+      "min": -0.03663459456545576,
+      "max": 0.13345011889956554,
+      "end": 0.13345011889956554,
+      "range": 0.1700847134650213,
+      "p50": 0.002422784604856537,
+      "p90": 0.12742692436688907,
+      "p95": 0.12850146582562474,
+      "p99": 0.13222911489985886
+    },
+    "slam_minus_ins_z_m": {
+      "n": 150,
+      "min": -0.007621030291558223,
+      "max": 0.31039506977502973,
+      "end": 0.23806252090238372,
+      "range": 0.318016100066588,
+      "p50": 0.19456788469516179,
+      "p90": 0.26575511921417555,
+      "p95": 0.28809315667320246,
+      "p99": 0.3060319670404933
+    },
+    "end_diff_m": 0.23806252090238372,
+    "max_abs_diff_m": 0.31039506977502973,
+    "rms_diff_m": 0.1909236692604285,
+    "end_diff_cm_per_10m": 8.779486933431384,
+    "max_excursion_cm_per_10m": 11.447032691083756
+  },
+  "fusion": {
+    "attitude_skip_count": 0,
+    "attitude_merge_count": 150,
+    "skip_pitch_abs_diff_deg": {
+      "n": 0
+    },
+    "skip_pitch_shake_abs_rad": {
+      "n": 0
+    },
+    "skip_over_2p5_deg_count": 0,
+    "skip_over_0p10_rad_count": 0,
+    "keyframe_post_blend_z_minus_gps_m": {
+      "n": 59,
+      "min": 0.0378918,
+      "max": 0.31788,
+      "end": 0.272704,
+      "range": 0.2799882,
+      "p50": 0.184898,
+      "p90": 0.302245,
+      "p95": 0.3115628,
+      "p99": 0.31705234
+    }
+  },
+  "pcd": {
+    "path": "/home/shelter/.cache/scout-continuous-w2/bumpy-slam-test/map/full_reliable_bumpy_map.pcd",
+    "points": 29933,
+    "xyz_bounding_box_m": [
+      [
+        -7.57934781,
+        -16.6046649,
+        0.41523294
+      ],
+      [
+        34.7125538,
+        22.9335391,
+        8.61496321
+      ]
+    ],
+    "grid_resolution_m": 0.2,
+    "grid_origin_xy_m": [
+      -8.533397005000001,
+      -17.6355629
+    ],
+    "corridor_selection": {
+      "drive_time_approx_s": [
+        10,
+        38
+      ],
+      "radius_m": 0.8,
+      "max_cell_top_above_nearest_pose_m": 0.5
+    },
+    "raw_corridor": {
+      "cell_count": 842,
+      "multi_return_cells": 369,
+      "dz_m_all": {
+        "n": 842,
+        "min": 0.0,
+        "max": 1.078307729,
+        "end": 0.07045673899999993,
+        "range": 1.078307729,
+        "p50": 0.0,
+        "p90": 0.07095513000000002,
+        "p95": 0.10075052544999981,
+        "p99": 0.7251496491300006
+      },
+      "dz_m_multi_return_only": {
+        "n": 369,
+        "min": 0.00010017100000003776,
+        "max": 1.078307729,
+        "end": 0.07045673899999993,
+        "range": 1.078207558,
+        "p50": 0.037495106999999916,
+        "p90": 0.10467474579999993,
+        "p95": 0.21147478659999938,
+        "p99": 0.9133015084
+      }
+    },
+    "height_filtered_corridor": {
+      "cell_count": 790,
+      "multi_return_cells": 320,
+      "dz_m_all": {
+        "n": 790,
+        "min": 0.0,
+        "max": 0.16993043899999993,
+        "end": 0.0,
+        "range": 0.16993043899999993,
+        "p50": 0.0,
+        "p90": 0.0547302355,
+        "p95": 0.07188979224999993,
+        "p99": 0.10146439848999997
+      },
+      "dz_m_multi_return_only": {
+        "n": 320,
+        "min": 0.00010017100000003776,
+        "max": 0.16993043899999993,
+        "end": 0.00011071000000006936,
+        "range": 0.1698302679999999,
+        "p50": 0.031564234000000024,
+        "p90": 0.07532043430000003,
+        "p95": 0.09181167634999997,
+        "p99": 0.11182406803999993
+      }
+    },
+    "thresholds": {
+      "0.06": {
+        "full_map": {
+          "raw_cells": 3121,
+          "confirmed_cells": 2885,
+          "raw_components_touching_roi": 248,
+          "confirmed_components_touching_roi": 85
+        },
+        "raw_corridor": {
+          "raw_cells": 108,
+          "confirmed_cells": 85,
+          "raw_components_touching_roi": 26,
+          "confirmed_components_touching_roi": 7
+        },
+        "height_filtered_corridor": {
+          "raw_cells": 62,
+          "confirmed_cells": 43,
+          "raw_components_touching_roi": 21,
+          "confirmed_components_touching_roi": 6
+        }
+      },
+      "0.15": {
+        "full_map": {
+          "raw_cells": 2210,
+          "confirmed_cells": 2134,
+          "raw_components_touching_roi": 95,
+          "confirmed_components_touching_roi": 43
+        },
+        "raw_corridor": {
+          "raw_cells": 24,
+          "confirmed_cells": 17,
+          "raw_components_touching_roi": 7,
+          "confirmed_components_touching_roi": 2
+        },
+        "height_filtered_corridor": {
+          "raw_cells": 1,
+          "confirmed_cells": 0,
+          "raw_components_touching_roi": 1,
+          "confirmed_components_touching_roi": 0
+        }
+      },
+      "0.20": {
+        "full_map": {
+          "raw_cells": 2054,
+          "confirmed_cells": 1999,
+          "raw_components_touching_roi": 71,
+          "confirmed_components_touching_roi": 35
+        },
+        "raw_corridor": {
+          "raw_cells": 20,
+          "confirmed_cells": 17,
+          "raw_components_touching_roi": 4,
+          "confirmed_components_touching_roi": 2
+        },
+        "height_filtered_corridor": {
+          "raw_cells": 0,
+          "confirmed_cells": 0,
+          "raw_components_touching_roi": 0,
+          "confirmed_components_touching_roi": 0
+        }
+      }
+    }
+  },
+  "first_ins_stamp_minus_bag_start_s": 0.621387589,
+  "method_limits": [
+    "No independent absolute altitude ground truth. SLAM also uses INS/GNSS information.",
+    "IMU gate counts are tilt-correction logs, not counts of all IMU use or of Z corrections.",
+    "Exported PCD already voxelized at 0.20 m; a single return per cell means unresolved, not proven flat.",
+    "Corridor criterion does not label true ground or false obstacles; includes genuine terrain relief.",
+    "Hard-component model is a geometric post-process, not delivered occupancy/inflation."
+  ]
+}

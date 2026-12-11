@@ -1,0 +1,16 @@
+/delivery_probe/cloud_0:
+  reliability: best_effort
+  history: keep_last
+  depth: 5
+/delivery_probe/cloud_1:
+  reliability: best_effort
+  history: keep_last
+  depth: 5
+/delivery_probe/cloud_2:
+  reliability: best_effort
+  history: keep_last
+  depth: 5
+/delivery_probe/cloud_3:
+  reliability: best_effort
+  history: keep_last
+  depth: 5

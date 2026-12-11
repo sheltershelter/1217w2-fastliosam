@@ -1,0 +1,86 @@
+[
+  {
+    "bag": "stage4_w2_bumpy_20261209_1043",
+    "duration_s": 5.8059e-05,
+    "topics": {
+      "/rslidar_points_fairy": 0,
+      "/grid_cost_map/local_grid_map": 0,
+      "/global_planning/path": 0,
+      "/local_planning/speed_profiled_path": 0,
+      "/chassis/measured_twist": 0,
+      "/imu/raw_data": 0,
+      "/tf": 0,
+      "/brake": 0
+    }
+  },
+  {
+    "bag": "stage4_w2_bumpy_20261209_1049",
+    "duration_s": 61.342570376,
+    "topics": {
+      "/rslidar_points_fairy": 609,
+      "/grid_cost_map/local_grid_map": 604,
+      "/global_planning/path": 0,
+      "/local_planning/speed_profiled_path": 607,
+      "/chassis/measured_twist": 0,
+      "/imu/raw_data": 6092,
+      "/tf": 0,
+      "/brake": 1218
+    }
+  },
+  {
+    "bag": "stage4_w2_c1_bollard_20261208_144041",
+    "duration_s": 14.720881738,
+    "topics": {
+      "/rslidar_points_fairy": 138,
+      "/grid_cost_map/local_grid_map": 146,
+      "/global_planning/path": 0,
+      "/local_planning/speed_profiled_path": 137,
+      "/chassis/measured_twist": 341,
+      "/imu/raw_data": 1473,
+      "/tf": 43,
+      "/brake": 274
+    }
+  },
+  {
+    "bag": "stage4_w2_c1_curb_7p5cm_20261208_144439",
+    "duration_s": 14.726900305,
+    "topics": {
+      "/rslidar_points_fairy": 148,
+      "/grid_cost_map/local_grid_map": 127,
+      "/global_planning/path": 0,
+      "/local_planning/speed_profiled_path": 128,
+      "/chassis/measured_twist": 0,
+      "/imu/raw_data": 0,
+      "/tf": 34,
+      "/brake": 255
+    }
+  },
+  {
+    "bag": "stage4_w2_c1_flat_20261208_143629",
+    "duration_s": 14.691614727,
+    "topics": {
+      "/rslidar_points_fairy": 148,
+      "/grid_cost_map/local_grid_map": 137,
+      "/global_planning/path": 0,
+      "/local_planning/speed_profiled_path": 147,
+      "/chassis/measured_twist": 368,
+      "/imu/raw_data": 1478,
+      "/tf": 90,
+      "/brake": 294
+    }
+  },
+  {
+    "bag": "stage4_w2_flat_20261209_1030",
+    "duration_s": 82.756631081,
+    "topics": {
+      "/rslidar_points_fairy": 808,
+      "/grid_cost_map/local_grid_map": 817,
+      "/global_planning/path": 4,
+      "/local_planning/speed_profiled_path": 820,
+      "/chassis/measured_twist": 2069,
+      "/imu/raw_data": 8182,
+      "/tf": 511,
+      "/brake": 1636
+    }
+  }
+]

@@ -1,0 +1,5 @@
+#!/usr/bin/python3
+from scout_mini_base.node import main
+
+if __name__ == '__main__':
+    main()

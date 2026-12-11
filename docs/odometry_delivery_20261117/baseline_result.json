@@ -1,0 +1,49 @@
+{
+  "domain": 89,
+  "localhost_only": true,
+  "publisher_rate_hz": 100,
+  "published": 800,
+  "duration_sec": 8,
+  "subscribers": {
+    "reliable_recreate_10": {
+      "count": 81,
+      "age_sec": {
+        "median": 0.0047724246978759766,
+        "p95": 0.0048923492431640625,
+        "max": 0.07485556602478027
+      },
+      "max_callback_gap_sec": 0.10013508796691895,
+      "callback_ages_above_0_5_sec": 0
+    },
+    "reliable_reuse_20": {
+      "count": 161,
+      "age_sec": {
+        "median": 0.0043337345123291016,
+        "p95": 0.004445552825927734,
+        "max": 0.024394989013671875
+      },
+      "max_callback_gap_sec": 0.05022883415222168,
+      "callback_ages_above_0_5_sec": 0
+    },
+    "best_effort_recreate_10": {
+      "count": 81,
+      "age_sec": {
+        "median": 0.008507013320922852,
+        "p95": 0.008620500564575195,
+        "max": 0.07858514785766602
+      },
+      "max_callback_gap_sec": 0.1001286506652832,
+      "callback_ages_above_0_5_sec": 0
+    },
+    "recorder_continuous": {
+      "count": 800,
+      "age_sec": {
+        "median": 0.00027680397033691406,
+        "p95": 0.00045180320739746094,
+        "max": 0.0006792545318603516
+      },
+      "max_callback_gap_sec": 0.01055765151977539,
+      "callback_ages_above_0_5_sec": 0
+    }
+  }
+}

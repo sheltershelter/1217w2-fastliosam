@@ -1,0 +1,16 @@
+<launch>
+    <arg name="tcp_port"   default="5001"/> 
+
+    <arg name="map_topic"   default="/grid_cost_map/global_occupancy_grid_map"/> 
+    <arg name="path_topic"  default="/global_planning/path"/> 
+    <arg name="gnss_topic"  default="/gnss"/> 
+    <arg name="goal_topic"  default="/move_base_simple/goal"/> 
+
+    <node pkg="remote" type="remote" name="remote" output="screen" >
+        <param name="tcp_port"      type="int"  value="$(arg tcp_port)"/>
+        <param name="map_topic"     type="str"  value="$(arg map_topic)"/>
+        <param name="path_topic"    type="str"  value="$(arg path_topic)"/>
+        <param name="goal_topic"    type="str"  value="$(arg goal_topic)"/>
+    </node>
+
+</launch> 

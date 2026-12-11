@@ -1,0 +1,5 @@
+[INFO] [1794825338.119637214] [scout_mini_base]: SCOUT MINI via gcan_tcp 127.0.0.1:32835: expected CAN 500 kbit/s; command/brake timeout 0.25 s, status timeout 0.3 s, 50 Hz zero on stop
+[INFO] [1794825338.212202972] [scout_mini_base]: chassis: ACTIVE; status_age=0.07189267700005075; status_interval=None; last_input_reset=WAITING_STATUS; 
+[INFO] [1794825341.012429198] [scout_mini_base]: chassis: STATUS_TIMEOUT; status_age=0.3519531760002792; status_interval=0.1999633439995705; last_input_reset=STATUS_TIMEOUT; 
+[INFO] [1794825342.112590677] [scout_mini_base]: chassis: WAITING_INPUTS; status_age=0.051910779000081675; status_interval=1.4000981320000392; last_input_reset=STATUS_TIMEOUT; 
+[INFO] [1794825342.812412840] [scout_mini_base]: chassis: ACTIVE; status_age=0.11187441800029774; status_interval=0.1999689069998567; last_input_reset=STATUS_TIMEOUT; 

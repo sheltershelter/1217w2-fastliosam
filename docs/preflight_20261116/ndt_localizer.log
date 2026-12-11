@@ -1,0 +1,191 @@
+[INFO] [1794805884.078940950] [ndt_localizer_core]: ----> NDT Localizer Core Started.
+[INFO] [1794805884.080491242] [ndt_localizer_core]: trans_epsilon: 0.100000, step_size: 0.100000, resolution: 1.000000, max_iterations: 3
+[INFO] [1794805884.092072162] [ndt_localizer_core]: [2] pointsMapCallback Now.
+[INFO] [1794805885.151617700] [ndt_localizer_core]: [0] initPoseCallback Now.
+Nearest map point by XY: (0,0,-1) (horizontal distance 0 m)
+[INFO] [1794805885.151726984] [ndt_localizer_core]: [0] initPoseCallback Now.
+Nearest map point by XY: (0,0,-1) (horizontal distance 0 m)
+[INFO] [1794805885.176845827] [ndt_localizer_core]: [0] initPoseCallback Now.
+Nearest map point by XY: (0,0,-1) (horizontal distance 0 m)
+[INFO] [1794805885.237094031] [ndt_localizer_core]: [0] initPoseCallback Now.
+Nearest map point by XY: (0,0,-1) (horizontal distance 0 m)
+[INFO] [1794805885.287261829] [ndt_localizer_core]: [0] initPoseCallback Now.
+Nearest map point by XY: (0,0,-1) (horizontal distance 0 m)
+[INFO] [1794805885.347330460] [ndt_localizer_core]: [0] initPoseCallback Now.
+Nearest map point by XY: (0,0,-1) (horizontal distance 0 m)
+[INFO] [1794805885.397318997] [ndt_localizer_core]: [0] initPoseCallback Now.
+Nearest map point by XY: (0,0,-1) (horizontal distance 0 m)
+[INFO] [1794805885.447647863] [ndt_localizer_core]: [0] initPoseCallback Now.
+Nearest map point by XY: (0,0,-1) (horizontal distance 0 m)
+[INFO] [1794805885.479703416] [ndt_localizer_core]: [3] pointsCurrentCallback Now.
+MapPoints:10571NowPoints:10571
+[33m    NDT配准发散, 点云重定位 失败! 尝试重新下发Rviz初始位姿 或 调节NDT参数。[0m
+------------------------------------------------
+    align_time(配准耗时): 24.679ms
+    exe_time(总计耗时): 25.437ms
+    trans_prob(定位结果置信系数): 1.34497    良好定位最低系数: 1e+06
+    iter_num(配准迭代次数): 1
+    skipping_publish_num(持续配准失败总帧数): 1
+[INFO] [1794805885.529584881] [ndt_localizer_core]: [3] pointsCurrentCallback Now.
+MapPoints:10571NowPoints:10571
+[33m    NDT配准发散, 点云重定位 失败! 尝试重新下发Rviz初始位姿 或 调节NDT参数。[0m
+------------------------------------------------
+    align_time(配准耗时): 25.363ms
+    exe_time(总计耗时): 25.781ms
+    trans_prob(定位结果置信系数): 1.55495    良好定位最低系数: 1e+06
+    iter_num(配准迭代次数): 1
+    skipping_publish_num(持续配准失败总帧数): 2
+[INFO] [1794805885.579471783] [ndt_localizer_core]: [3] pointsCurrentCallback Now.
+MapPoints:10571NowPoints:10571
+[33m    NDT配准发散, 点云重定位 失败! 尝试重新下发Rviz初始位姿 或 调节NDT参数。[0m
+------------------------------------------------
+    align_time(配准耗时): 29.649ms
+    exe_time(总计耗时): 30.074ms
+    trans_prob(定位结果置信系数): 1.84248    良好定位最低系数: 1e+06
+    iter_num(配准迭代次数): 1
+    skipping_publish_num(持续配准失败总帧数): 3
+[INFO] [1794805885.641192143] [ndt_localizer_core]: [3] pointsCurrentCallback Now.
+MapPoints:10571NowPoints:10571
+[33m    NDT配准发散, 点云重定位 失败! 尝试重新下发Rviz初始位姿 或 调节NDT参数。[0m
+------------------------------------------------
+    align_time(配准耗时): 32.3ms
+    exe_time(总计耗时): 32.707ms
+    trans_prob(定位结果置信系数): 2.0722    良好定位最低系数: 1e+06
+    iter_num(配准迭代次数): 1
+    skipping_publish_num(持续配准失败总帧数): 4
+[INFO] [1794805885.699803766] [ndt_localizer_core]: [3] pointsCurrentCallback Now.
+MapPoints:10571NowPoints:10571
+[33m    NDT配准发散, 点云重定位 失败! 尝试重新下发Rviz初始位姿 或 调节NDT参数。[0m
+------------------------------------------------
+    align_time(配准耗时): 33.686ms
+    exe_time(总计耗时): 34.137ms
+    trans_prob(定位结果置信系数): 1.90142    良好定位最低系数: 1e+06
+    iter_num(配准迭代次数): 1
+    skipping_publish_num(持续配准失败总帧数): 5
+[INFO] [1794805885.758681809] [ndt_localizer_core]: [3] pointsCurrentCallback Now.
+MapPoints:10571NowPoints:10571
+[33m    NDT配准发散, 点云重定位 失败! 尝试重新下发Rviz初始位姿 或 调节NDT参数。[0m
+------------------------------------------------
+    align_time(配准耗时): 60.647ms
+    exe_time(总计耗时): 61.085ms
+    trans_prob(定位结果置信系数): 1.62241    良好定位最低系数: 1e+06
+    iter_num(配准迭代次数): 1
+    skipping_publish_num(持续配准失败总帧数): 6
+[INFO] [1794805885.819980597] [ndt_localizer_core]: [3] pointsCurrentCallback Now.
+MapPoints:10571NowPoints:10571
+[33m    NDT配准发散, 点云重定位 失败! 尝试重新下发Rviz初始位姿 或 调节NDT参数。[0m
+------------------------------------------------
+    align_time(配准耗时): 30.47ms
+    exe_time(总计耗时): 30.881ms
+    trans_prob(定位结果置信系数): 1.3035    良好定位最低系数: 1e+06
+    iter_num(配准迭代次数): 1
+    skipping_publish_num(持续配准失败总帧数): 7
+[INFO] [1794805885.864819814] [ndt_localizer_core]: [3] pointsCurrentCallback Now.
+MapPoints:10571NowPoints:10571
+[33m    NDT配准发散, 点云重定位 失败! 尝试重新下发Rviz初始位姿 或 调节NDT参数。[0m
+------------------------------------------------
+    align_time(配准耗时): 27.853ms
+    exe_time(总计耗时): 28.286ms
+    trans_prob(定位结果置信系数): 1.08488    良好定位最低系数: 1e+06
+    iter_num(配准迭代次数): 1
+    skipping_publish_num(持续配准失败总帧数): 8
+[INFO] [1794805885.918189663] [ndt_localizer_core]: [3] pointsCurrentCallback Now.
+MapPoints:10571NowPoints:10571
+[33m    NDT配准发散, 点云重定位 失败! 尝试重新下发Rviz初始位姿 或 调节NDT参数。[0m
+------------------------------------------------
+    align_time(配准耗时): 26.107ms
+    exe_time(总计耗时): 26.694ms
+    trans_prob(定位结果置信系数): 0.924736    良好定位最低系数: 1e+06
+    iter_num(配准迭代次数): 1
+    skipping_publish_num(持续配准失败总帧数): 9
+[INFO] [1794805885.969344059] [ndt_localizer_core]: [3] pointsCurrentCallback Now.
+MapPoints:10571NowPoints:10571
+[33m    NDT配准发散, 点云重定位 失败! 尝试重新下发Rviz初始位姿 或 调节NDT参数。[0m
+------------------------------------------------
+    align_time(配准耗时): 25.016ms
+    exe_time(总计耗时): 25.443ms
+    trans_prob(定位结果置信系数): 0.877223    良好定位最低系数: 1e+06
+    iter_num(配准迭代次数): 1
+    skipping_publish_num(持续配准失败总帧数): 10
+[INFO] [1794805886.029501930] [ndt_localizer_core]: [3] pointsCurrentCallback Now.
+MapPoints:10571NowPoints:10571
+[33m    NDT配准发散, 点云重定位 失败! 尝试重新下发Rviz初始位姿 或 调节NDT参数。[0m
+------------------------------------------------
+    align_time(配准耗时): 25.317ms
+    exe_time(总计耗时): 25.726ms
+    trans_prob(定位结果置信系数): 0.912293    良好定位最低系数: 1e+06
+    iter_num(配准迭代次数): 1
+    skipping_publish_num(持续配准失败总帧数): 11
+[INFO] [1794805886.080101459] [ndt_localizer_core]: [3] pointsCurrentCallback Now.
+MapPoints:10571NowPoints:10571
+[33m    NDT配准发散, 点云重定位 失败! 尝试重新下发Rviz初始位姿 或 调节NDT参数。[0m
+------------------------------------------------
+    align_time(配准耗时): 27.578ms
+    exe_time(总计耗时): 28.094ms
+    trans_prob(定位结果置信系数): 1.01796    良好定位最低系数: 1e+06
+    iter_num(配准迭代次数): 1
+    skipping_publish_num(持续配准失败总帧数): 12
+[INFO] [1794805886.139795192] [ndt_localizer_core]: [3] pointsCurrentCallback Now.
+MapPoints:10571NowPoints:10571
+[33m    NDT配准发散, 点云重定位 失败! 尝试重新下发Rviz初始位姿 或 调节NDT参数。[0m
+------------------------------------------------
+    align_time(配准耗时): 28.67ms
+    exe_time(总计耗时): 29.135ms
+    trans_prob(定位结果置信系数): 1.21585    良好定位最低系数: 1e+06
+    iter_num(配准迭代次数): 1
+    skipping_publish_num(持续配准失败总帧数): 13
+[INFO] [1794805886.189937422] [ndt_localizer_core]: [3] pointsCurrentCallback Now.
+MapPoints:10571NowPoints:10571
+[33m    NDT配准发散, 点云重定位 失败! 尝试重新下发Rviz初始位姿 或 调节NDT参数。[0m
+------------------------------------------------
+    align_time(配准耗时): 31.848ms
+    exe_time(总计耗时): 32.299ms
+    trans_prob(定位结果置信系数): 1.50799    良好定位最低系数: 1e+06
+    iter_num(配准迭代次数): 1
+    skipping_publish_num(持续配准失败总帧数): 14
+[INFO] [1794805886.249840931] [ndt_localizer_core]: [3] pointsCurrentCallback Now.
+MapPoints:10571NowPoints:10571
+[33m    NDT配准发散, 点云重定位 失败! 尝试重新下发Rviz初始位姿 或 调节NDT参数。[0m
+------------------------------------------------
+    align_time(配准耗时): 34.427ms
+    exe_time(总计耗时): 34.882ms
+    trans_prob(定位结果置信系数): 1.86634    良好定位最低系数: 1e+06
+    iter_num(配准迭代次数): 1
+    skipping_publish_num(持续配准失败总帧数): 15
+[INFO] [1794805886.309181502] [ndt_localizer_core]: [3] pointsCurrentCallback Now.
+MapPoints:10571NowPoints:10571
+[33m    NDT配准发散, 点云重定位 失败! 尝试重新下发Rviz初始位姿 或 调节NDT参数。[0m
+------------------------------------------------
+    align_time(配准耗时): 33.055ms
+    exe_time(总计耗时): 33.539ms
+    trans_prob(定位结果置信系数): 1.90879    良好定位最低系数: 1e+06
+    iter_num(配准迭代次数): 1
+    skipping_publish_num(持续配准失败总帧数): 16
+[INFO] [1794805886.367746996] [ndt_localizer_core]: [3] pointsCurrentCallback Now.
+MapPoints:10571NowPoints:10571
+[33m    NDT配准发散, 点云重定位 失败! 尝试重新下发Rviz初始位姿 或 调节NDT参数。[0m
+------------------------------------------------
+    align_time(配准耗时): 29.312ms
+    exe_time(总计耗时): 29.836ms
+    trans_prob(定位结果置信系数): 1.78315    良好定位最低系数: 1e+06
+    iter_num(配准迭代次数): 1
+    skipping_publish_num(持续配准失败总帧数): 17
+[INFO] [1794805886.421801425] [ndt_localizer_core]: [3] pointsCurrentCallback Now.
+MapPoints:10571NowPoints:10571
+[33m    NDT配准发散, 点云重定位 失败! 尝试重新下发Rviz初始位姿 或 调节NDT参数。[0m
+------------------------------------------------
+    align_time(配准耗时): 27.636ms
+    exe_time(总计耗时): 28.089ms
+    trans_prob(定位结果置信系数): 1.65151    良好定位最低系数: 1e+06
+    iter_num(配准迭代次数): 1
+    skipping_publish_num(持续配准失败总帧数): 18
+[INFO] [1794805886.475033295] [ndt_localizer_core]: [3] pointsCurrentCallback Now.
+MapPoints:10571NowPoints:10571
+[INFO] [1794805886.475923479] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[33m    NDT配准发散, 点云重定位 失败! 尝试重新下发Rviz初始位姿 或 调节NDT参数。[0m
+------------------------------------------------
+    align_time(配准耗时): 32.007ms
+    exe_time(总计耗时): 32.536ms
+    trans_prob(定位结果置信系数): 1.6008    良好定位最低系数: 1e+06
+    iter_num(配准迭代次数): 1
+    skipping_publish_num(持续配准失败总帧数): 19

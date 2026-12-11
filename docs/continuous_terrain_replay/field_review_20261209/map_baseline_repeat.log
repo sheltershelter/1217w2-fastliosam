@@ -1,0 +1,89 @@
+[INFO] [1796824808.011552667] [grid_cost_map]: Scout legacy terrain filters active (elevation/slope/roughness/edges)
+[INFO] [1796824820.395582927] [grid_cost_map]: Global lethal component filter: demoted 507 cells in 397 sparse components (min_cells=3, min_elevated_pts=4)
+stdin is not a terminal device. Keyboard handling disabled.[INFO] [1796824822.869674004] [rosbag2_storage]: Opened database '/home/shelter/data/bags/stage4_w2_flat_20261209_1030/stage4_w2_flat_20261209_1030_0.db3' for READ_ONLY.
+[INFO] [1796824822.869977377] [rosbag2_player]: Set rate to 1
+[INFO] [1796824822.893834939] [rosbag2_player]: Adding keyboard callbacks.
+[INFO] [1796824822.893958848] [rosbag2_player]: Press SPACE for Pause/Resume
+[INFO] [1796824822.894028760] [rosbag2_player]: Press CURSOR_RIGHT for Play Next Message
+[INFO] [1796824822.894067867] [rosbag2_player]: Press CURSOR_UP for Increase Rate 10%
+[INFO] [1796824822.894103943] [rosbag2_player]: Press CURSOR_DOWN for Decrease Rate 10%
+[INFO] [1796824822.895302972] [rosbag2_storage]: Opened database '/home/shelter/data/bags/stage4_w2_flat_20261209_1030/stage4_w2_flat_20261209_1030_0.db3' for READ_ONLY.
+[WARN] [1796824822.902954833] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
+[INFO] [1796824825.332561726] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=1.7
+[WARN] [1796824825.391203713] [grid_cost_map]: Local terrain scan queue full; discarding oldest stamp 1796783442.089821000
+[INFO] [1796824826.364666587] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=3.8
+[INFO] [1796824827.377427608] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=5.0
+[INFO] [1796824828.380384606] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=13.8
+[INFO] [1796824829.463142851] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=85.1
+[INFO] [1796824830.471450163] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=100.9
+[INFO] [1796824831.484391552] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=23.8
+[INFO] [1796824832.583436596] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=4.4
+[INFO] [1796824833.667114347] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=96.4
+[INFO] [1796824834.671092377] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=5.2
+[INFO] [1796824835.685185251] [grid_cost_map]: Terrain prior TF: has_pose=0 wait_ms=103.6
+[INFO] [1796824836.783948652] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=2.1
+[INFO] [1796824837.872842030] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=1.8
+[INFO] [1796824839.077081992] [grid_cost_map]: Terrain prior TF: has_pose=0 wait_ms=100.8
+[INFO] [1796824840.265887942] [grid_cost_map]: Terrain prior TF: has_pose=0 wait_ms=102.4
+[INFO] [1796824841.280438968] [grid_cost_map]: Terrain prior TF: has_pose=0 wait_ms=103.6
+[INFO] [1796824842.384363001] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=13.4
+[INFO] [1796824843.473411094] [grid_cost_map]: Terrain prior TF: has_pose=0 wait_ms=101.0
+[INFO] [1796824844.477961663] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=82.4
+[INFO] [1796824845.488155913] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=14.7
+[INFO] [1796824846.589188750] [grid_cost_map]: Terrain prior TF: has_pose=0 wait_ms=100.7
+[INFO] [1796824847.631577473] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=1.1
+[INFO] [1796824848.650258059] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=0.8
+[INFO] [1796824849.659698854] [grid_cost_map]: Terrain prior TF: has_pose=0 wait_ms=104.4
+[INFO] [1796824850.674552915] [grid_cost_map]: Terrain prior TF: has_pose=0 wait_ms=104.2
+[INFO] [1796824851.695292007] [grid_cost_map]: Terrain prior TF: has_pose=0 wait_ms=102.2
+[INFO] [1796824852.716283824] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=3.0
+[INFO] [1796824853.722858021] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=5.4
+[INFO] [1796824854.755605368] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=39.5
+[INFO] [1796824855.772347433] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=37.6
+[INFO] [1796824856.854437298] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=103.8
+[INFO] [1796824857.952127210] [grid_cost_map]: Terrain prior TF: has_pose=0 wait_ms=103.2
+[INFO] [1796824858.960091644] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=2.2
+[INFO] [1796824859.973456223] [grid_cost_map]: Terrain prior TF: has_pose=0 wait_ms=101.2
+[INFO] [1796824860.997418781] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=16.3
+[INFO] [1796824862.070151971] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=96.1
+[INFO] [1796824863.083819451] [grid_cost_map]: Terrain prior TF: has_pose=0 wait_ms=101.9
+[INFO] [1796824864.092517707] [grid_cost_map]: Terrain prior TF: has_pose=0 wait_ms=104.4
+[INFO] [1796824865.113907455] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=37.2
+[INFO] [1796824866.190377625] [grid_cost_map]: Terrain prior TF: has_pose=0 wait_ms=103.9
+[INFO] [1796824867.293800087] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=100.2
+[INFO] [1796824868.297949392] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=104.1
+[INFO] [1796824869.392051418] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=2.1
+[INFO] [1796824870.491291691] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=99.6
+[INFO] [1796824871.515540258] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=33.8
+[INFO] [1796824872.689567824] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=95.0
+[INFO] [1796824873.783800042] [grid_cost_map]: Terrain prior TF: has_pose=0 wait_ms=102.0
+[INFO] [1796824874.892940241] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=99.1
+[INFO] [1796824875.902386796] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=3.3
+[INFO] [1796824876.996867589] [grid_cost_map]: Terrain prior TF: has_pose=0 wait_ms=101.5
+[INFO] [1796824878.221056846] [grid_cost_map]: Terrain prior TF: has_pose=0 wait_ms=104.3
+[INFO] [1796824879.233642619] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=25.2
+[INFO] [1796824880.304567551] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=8.0
+[INFO] [1796824881.384138091] [grid_cost_map]: Terrain prior TF: has_pose=0 wait_ms=104.7
+[INFO] [1796824882.428506153] [grid_cost_map]: Terrain prior TF: has_pose=0 wait_ms=100.7
+[INFO] [1796824883.502798968] [grid_cost_map]: Terrain prior TF: has_pose=0 wait_ms=103.9
+[INFO] [1796824884.567128933] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=101.3
+[INFO] [1796824885.741361552] [grid_cost_map]: Terrain prior TF: has_pose=0 wait_ms=101.6
+[INFO] [1796824886.745867783] [grid_cost_map]: Terrain prior TF: has_pose=0 wait_ms=101.5
+[INFO] [1796824887.765499007] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=42.0
+[INFO] [1796824888.815049119] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=104.0
+[INFO] [1796824890.009240222] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=93.6
+[INFO] [1796824891.188805034] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=99.0
+[INFO] [1796824892.283631169] [grid_cost_map]: Terrain prior TF: has_pose=0 wait_ms=105.0
+[INFO] [1796824893.382552886] [grid_cost_map]: Terrain prior TF: has_pose=0 wait_ms=101.3
+[INFO] [1796824894.456965845] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=85.8
+[INFO] [1796824895.561639539] [grid_cost_map]: Terrain prior TF: has_pose=0 wait_ms=103.0
+[INFO] [1796824896.580756994] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=3.0
+[INFO] [1796824897.670572431] [grid_cost_map]: Terrain prior TF: has_pose=0 wait_ms=104.9
+[INFO] [1796824898.754770889] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=19.9
+[INFO] [1796824899.849280011] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=93.3
+[INFO] [1796824900.943705305] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=1.8
+[INFO] [1796824901.953654339] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=3.8
+[INFO] [1796824903.022471540] [grid_cost_map]: Terrain prior TF: has_pose=0 wait_ms=100.9
+[INFO] [1796824904.027067778] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=3.4
+[INFO] [1796824905.131823026] [grid_cost_map]: Terrain prior TF: has_pose=0 wait_ms=103.4
+[INFO] [1796824906.065521285] [rclcpp]: signal_handler(SIGINT/SIGTERM)

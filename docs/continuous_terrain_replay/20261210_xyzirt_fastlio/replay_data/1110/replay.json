@@ -1,0 +1,57 @@
+{
+  "run": "1110",
+  "counts": {
+    "read": 2090,
+    "outside_imu_coverage": 4,
+    "published": 2082,
+    "pose_ack_timeout": 3,
+    "imu_gap_in_scan": 1,
+    "incomplete_sweep": 1,
+    "invalid_native_time_span": 2
+  },
+  "poses": 2079,
+  "dropped": [
+    [
+      1796872218516163588,
+      "outside_imu_coverage"
+    ],
+    [
+      1796872218620901585,
+      "outside_imu_coverage"
+    ],
+    [
+      1796872218717880487,
+      "outside_imu_coverage"
+    ],
+    [
+      1796872218818568468,
+      "outside_imu_coverage"
+    ],
+    [
+      1796872274802475929,
+      "imu_gap_in_scan"
+    ],
+    [
+      1796872276553571224,
+      "incomplete_sweep"
+    ],
+    [
+      1796872316122505903,
+      "invalid_native_time_span"
+    ],
+    [
+      1796872427231851101,
+      "invalid_native_time_span"
+    ]
+  ],
+  "imu_gaps_over_50ms": [
+    [
+      1796872274887814760,
+      1796872276569359541
+    ],
+    [
+      1796872427301925182,
+      1796872427753033876
+    ]
+  ]
+}

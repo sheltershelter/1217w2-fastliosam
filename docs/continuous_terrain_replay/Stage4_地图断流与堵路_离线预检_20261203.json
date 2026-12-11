@@ -1,0 +1,471 @@
+{
+  "date": "2026-12-03",
+  "scope": "隔离软件回放，仅测规划与控制输出，未运行底盘。",
+  "profile": "src/common/config/scout_mini_continuous_trial.yaml",
+  "profile_sha256": "fcb67bf36c9f5a06289a26d3bf30c43eaaf9fb8720469e13e739f5c96f28381e",
+  "method": {
+    "planner_period_ms": 100,
+    "control_period_ms": 50,
+    "t0": "最后一帧正常地图的时间，后续定位、TF 和轮速持续刷新。",
+    "map_dropout": "t=0 后停止发地图，规划依然每 100 ms 调用一次。",
+    "blocked": "t=100 ms 注入首张横向封堵地图，随后各地图维持封堵。",
+    "clear": "各周期正常刷新空旷地图。",
+    "clock": "仿真 ROS 时钟，零速与 brake=true 均取自控制输出，同一控制周期不解析其内部延时。",
+    "fixture": "基于 docs/front_obstacle_replay/step.cpp 临时增加规划周期继续执行而不发布新地图的输入模式。"
+  },
+  "results": {
+    "map_dropout_last_good_to_stop_ms": 550,
+    "terrain_map_timeout_ms": 500,
+    "blocked_to_stop": "首个封堵地图对应控制周期内",
+    "clear_brake_count_in_one_sec": 0
+  },
+  "samples": {
+    "map_dropout": [
+      {
+        "t_ms": 0,
+        "state": "TRACKING",
+        "v_mps": 0.7653061224,
+        "w_radps": 0,
+        "brake": false
+      },
+      {
+        "t_ms": 50,
+        "state": "TRACKING",
+        "v_mps": 0.7653061224,
+        "w_radps": 0,
+        "brake": false
+      },
+      {
+        "t_ms": 100,
+        "state": "TRACKING",
+        "v_mps": 0.7653061224,
+        "w_radps": 0,
+        "brake": false
+      },
+      {
+        "t_ms": 150,
+        "state": "TRACKING",
+        "v_mps": 0.7653061224,
+        "w_radps": 0,
+        "brake": false
+      },
+      {
+        "t_ms": 200,
+        "state": "TRACKING",
+        "v_mps": 0.7653061224,
+        "w_radps": 0,
+        "brake": false
+      },
+      {
+        "t_ms": 250,
+        "state": "TRACKING",
+        "v_mps": 0.7653061224,
+        "w_radps": 0,
+        "brake": false
+      },
+      {
+        "t_ms": 300,
+        "state": "TRACKING",
+        "v_mps": 0.7653061224,
+        "w_radps": 0,
+        "brake": false
+      },
+      {
+        "t_ms": 350,
+        "state": "TRACKING",
+        "v_mps": 0.7653061224,
+        "w_radps": 0,
+        "brake": false
+      },
+      {
+        "t_ms": 400,
+        "state": "TRACKING",
+        "v_mps": 0.7653061224,
+        "w_radps": 0,
+        "brake": false
+      },
+      {
+        "t_ms": 450,
+        "state": "TRACKING",
+        "v_mps": 0.7653061224,
+        "w_radps": 0,
+        "brake": false
+      },
+      {
+        "t_ms": 500,
+        "state": "TRACKING",
+        "v_mps": 0.7653061224,
+        "w_radps": 0,
+        "brake": false
+      },
+      {
+        "t_ms": 550,
+        "state": "BLOCKED",
+        "v_mps": 0,
+        "w_radps": 0,
+        "brake": true
+      },
+      {
+        "t_ms": 600,
+        "state": "BLOCKED",
+        "v_mps": 0,
+        "w_radps": 0,
+        "brake": true
+      },
+      {
+        "t_ms": 650,
+        "state": "BLOCKED",
+        "v_mps": 0,
+        "w_radps": 0,
+        "brake": true
+      },
+      {
+        "t_ms": 700,
+        "state": "BLOCKED",
+        "v_mps": 0,
+        "w_radps": 0,
+        "brake": true
+      },
+      {
+        "t_ms": 750,
+        "state": "BLOCKED",
+        "v_mps": 0,
+        "w_radps": 0,
+        "brake": true
+      },
+      {
+        "t_ms": 800,
+        "state": "BLOCKED",
+        "v_mps": 0,
+        "w_radps": 0,
+        "brake": true
+      },
+      {
+        "t_ms": 850,
+        "state": "BLOCKED",
+        "v_mps": 0,
+        "w_radps": 0,
+        "brake": true
+      },
+      {
+        "t_ms": 900,
+        "state": "BLOCKED",
+        "v_mps": 0,
+        "w_radps": 0,
+        "brake": true
+      },
+      {
+        "t_ms": 950,
+        "state": "BLOCKED",
+        "v_mps": 0,
+        "w_radps": 0,
+        "brake": true
+      },
+      {
+        "t_ms": 1000,
+        "state": "BLOCKED",
+        "v_mps": 0,
+        "w_radps": 0,
+        "brake": true
+      }
+    ],
+    "blocked": [
+      {
+        "t_ms": 0,
+        "state": "TRACKING",
+        "v_mps": 0.7653061224,
+        "w_radps": 0,
+        "brake": false
+      },
+      {
+        "t_ms": 50,
+        "state": "TRACKING",
+        "v_mps": 0.7653061224,
+        "w_radps": 0,
+        "brake": false
+      },
+      {
+        "t_ms": 100,
+        "state": "BLOCKED",
+        "v_mps": 0,
+        "w_radps": 0,
+        "brake": true
+      },
+      {
+        "t_ms": 150,
+        "state": "BLOCKED",
+        "v_mps": 0,
+        "w_radps": 0,
+        "brake": true
+      },
+      {
+        "t_ms": 200,
+        "state": "BLOCKED",
+        "v_mps": 0,
+        "w_radps": 0,
+        "brake": true
+      },
+      {
+        "t_ms": 250,
+        "state": "BLOCKED",
+        "v_mps": 0,
+        "w_radps": 0,
+        "brake": true
+      },
+      {
+        "t_ms": 300,
+        "state": "BLOCKED",
+        "v_mps": 0,
+        "w_radps": 0,
+        "brake": true
+      },
+      {
+        "t_ms": 350,
+        "state": "BLOCKED",
+        "v_mps": 0,
+        "w_radps": 0,
+        "brake": true
+      },
+      {
+        "t_ms": 400,
+        "state": "BLOCKED",
+        "v_mps": 0,
+        "w_radps": 0,
+        "brake": true
+      },
+      {
+        "t_ms": 450,
+        "state": "BLOCKED",
+        "v_mps": 0,
+        "w_radps": 0,
+        "brake": true
+      },
+      {
+        "t_ms": 500,
+        "state": "BLOCKED",
+        "v_mps": 0,
+        "w_radps": 0,
+        "brake": true
+      },
+      {
+        "t_ms": 550,
+        "state": "BLOCKED",
+        "v_mps": 0,
+        "w_radps": 0,
+        "brake": true
+      },
+      {
+        "t_ms": 600,
+        "state": "BLOCKED",
+        "v_mps": 0,
+        "w_radps": 0,
+        "brake": true
+      },
+      {
+        "t_ms": 650,
+        "state": "BLOCKED",
+        "v_mps": 0,
+        "w_radps": 0,
+        "brake": true
+      },
+      {
+        "t_ms": 700,
+        "state": "BLOCKED",
+        "v_mps": 0,
+        "w_radps": 0,
+        "brake": true
+      },
+      {
+        "t_ms": 750,
+        "state": "BLOCKED",
+        "v_mps": 0,
+        "w_radps": 0,
+        "brake": true
+      },
+      {
+        "t_ms": 800,
+        "state": "BLOCKED",
+        "v_mps": 0,
+        "w_radps": 0,
+        "brake": true
+      },
+      {
+        "t_ms": 850,
+        "state": "BLOCKED",
+        "v_mps": 0,
+        "w_radps": 0,
+        "brake": true
+      },
+      {
+        "t_ms": 900,
+        "state": "BLOCKED",
+        "v_mps": 0,
+        "w_radps": 0,
+        "brake": true
+      },
+      {
+        "t_ms": 950,
+        "state": "BLOCKED",
+        "v_mps": 0,
+        "w_radps": 0,
+        "brake": true
+      },
+      {
+        "t_ms": 1000,
+        "state": "BLOCKED",
+        "v_mps": 0,
+        "w_radps": 0,
+        "brake": true
+      }
+    ],
+    "clear": [
+      {
+        "t_ms": 0,
+        "state": "TRACKING",
+        "v_mps": 0.7653061224,
+        "w_radps": 0,
+        "brake": false
+      },
+      {
+        "t_ms": 50,
+        "state": "TRACKING",
+        "v_mps": 0.7653061224,
+        "w_radps": 0,
+        "brake": false
+      },
+      {
+        "t_ms": 100,
+        "state": "TRACKING",
+        "v_mps": 0.7653061224,
+        "w_radps": 0,
+        "brake": false
+      },
+      {
+        "t_ms": 150,
+        "state": "TRACKING",
+        "v_mps": 0.7653061224,
+        "w_radps": 0,
+        "brake": false
+      },
+      {
+        "t_ms": 200,
+        "state": "TRACKING",
+        "v_mps": 0.7653061224,
+        "w_radps": 0,
+        "brake": false
+      },
+      {
+        "t_ms": 250,
+        "state": "TRACKING",
+        "v_mps": 0.7653061224,
+        "w_radps": 0,
+        "brake": false
+      },
+      {
+        "t_ms": 300,
+        "state": "TRACKING",
+        "v_mps": 0.7653061224,
+        "w_radps": 0,
+        "brake": false
+      },
+      {
+        "t_ms": 350,
+        "state": "TRACKING",
+        "v_mps": 0.7653061224,
+        "w_radps": 0,
+        "brake": false
+      },
+      {
+        "t_ms": 400,
+        "state": "TRACKING",
+        "v_mps": 0.7653061224,
+        "w_radps": 0,
+        "brake": false
+      },
+      {
+        "t_ms": 450,
+        "state": "TRACKING",
+        "v_mps": 0.7653061224,
+        "w_radps": 0,
+        "brake": false
+      },
+      {
+        "t_ms": 500,
+        "state": "TRACKING",
+        "v_mps": 0.7653061224,
+        "w_radps": 0,
+        "brake": false
+      },
+      {
+        "t_ms": 550,
+        "state": "TRACKING",
+        "v_mps": 0.7653061224,
+        "w_radps": 0,
+        "brake": false
+      },
+      {
+        "t_ms": 600,
+        "state": "TRACKING",
+        "v_mps": 0.7653061224,
+        "w_radps": 0,
+        "brake": false
+      },
+      {
+        "t_ms": 650,
+        "state": "TRACKING",
+        "v_mps": 0.7653061224,
+        "w_radps": 0,
+        "brake": false
+      },
+      {
+        "t_ms": 700,
+        "state": "TRACKING",
+        "v_mps": 0.7653061224,
+        "w_radps": 0,
+        "brake": false
+      },
+      {
+        "t_ms": 750,
+        "state": "TRACKING",
+        "v_mps": 0.7653061224,
+        "w_radps": 0,
+        "brake": false
+      },
+      {
+        "t_ms": 800,
+        "state": "TRACKING",
+        "v_mps": 0.7653061224,
+        "w_radps": 0,
+        "brake": false
+      },
+      {
+        "t_ms": 850,
+        "state": "TRACKING",
+        "v_mps": 0.7653061224,
+        "w_radps": 0,
+        "brake": false
+      },
+      {
+        "t_ms": 900,
+        "state": "TRACKING",
+        "v_mps": 0.7653061224,
+        "w_radps": 0,
+        "brake": false
+      },
+      {
+        "t_ms": 950,
+        "state": "TRACKING",
+        "v_mps": 0.7653061224,
+        "w_radps": 0,
+        "brake": false
+      },
+      {
+        "t_ms": 1000,
+        "state": "TRACKING",
+        "v_mps": 0.7653061224,
+        "w_radps": 0,
+        "brake": false
+      }
+    ]
+  }
+}

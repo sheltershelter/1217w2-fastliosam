@@ -1,0 +1,83 @@
+{
+  "sql_message_count_matches_metadata": true,
+  "extracted_topic_counts_match_metadata": true,
+  "episode_durations_match_tracking_state_durations": true,
+  "databases": [
+    {
+      "file": "/home/shelter/ros2_ws/bags/navigation_20261117_142552/navigation_20261117_142552_0.db3",
+      "messages": 93413,
+      "min_time_ns": 1794896753218383666,
+      "max_time_ns": 1794896848452083724
+    },
+    {
+      "file": "/home/shelter/ros2_ws/bags/navigation_20261117_142552/navigation_20261117_142552_1.db3",
+      "messages": 77128,
+      "min_time_ns": 1794896848456901861,
+      "max_time_ns": 1794896933025628963
+    },
+    {
+      "file": "/home/shelter/ros2_ws/bags/navigation_20261117_142552/navigation_20261117_142552_2.db3",
+      "messages": 97268,
+      "min_time_ns": 1794896933026461850,
+      "max_time_ns": 1794897041547297302
+    },
+    {
+      "file": "/home/shelter/ros2_ws/bags/navigation_20261117_142552/navigation_20261117_142552_3.db3",
+      "messages": 5881,
+      "min_time_ns": 1794897041547515205,
+      "max_time_ns": 1794897047073488197
+    }
+  ],
+  "sources": [
+    {
+      "source": "/home/shelter/.ros/log/ndt_localizer_core_12865_1794896609172.log",
+      "copy": "/home/shelter/ros2_ws/docs/field_analysis_20261117_142552/raw_logs/ndt_localizer_core_12865_1794896609172.log",
+      "sha256": "5a483d859307659ed738e5b4cd9206dbc89fe105c8d6956f84673489cb666956"
+    },
+    {
+      "source": "/home/shelter/.ros/log/local_planning_12871_1794896609164.log",
+      "copy": "/home/shelter/ros2_ws/docs/field_analysis_20261117_142552/raw_logs/local_planning_12871_1794896609164.log",
+      "sha256": "bd582d205fe6c39b0de3ac4374dabc2dd522b0ba39fc523e6f9b945e361040c4"
+    },
+    {
+      "source": "/home/shelter/.ros/log/main_path_follow_12873_1794896609163.log",
+      "copy": "/home/shelter/ros2_ws/docs/field_analysis_20261117_142552/raw_logs/main_path_follow_12873_1794896609163.log",
+      "sha256": "2cc2af18a745c493d1508ca763db33751012c797b1ff5b47e471ee0dfd9f73c0"
+    },
+    {
+      "source": "/home/shelter/.ros/log/lidar_preprocess_12861_1794896609163.log",
+      "copy": "/home/shelter/ros2_ws/docs/field_analysis_20261117_142552/raw_logs/lidar_preprocess_12861_1794896609163.log",
+      "sha256": "908529a509c021bb87aeed69e2283428be72548de0183b34cf4b1a88bd37b91f"
+    },
+    {
+      "source": "/home/shelter/.ros/log/python3_12859_1794896609411.log",
+      "copy": "/home/shelter/ros2_ws/docs/field_analysis_20261117_142552/raw_logs/python3_12859_1794896609411.log",
+      "sha256": "cfa28a6ddeb26dee91a8eb6faa85158c8a78fd9e7b360c95b6bb4c5243767983"
+    },
+    {
+      "source": "/home/shelter/.ros/log/python3_12875_1794896609409.log",
+      "copy": "/home/shelter/ros2_ws/docs/field_analysis_20261117_142552/raw_logs/python3_12875_1794896609409.log",
+      "sha256": "7d9bb57c9db0b30d6720b9f1082fe1c7f356a6102d08209aca190afe110162f9"
+    },
+    {
+      "source": "/home/shelter/.ros/log/rslidar_sdk_node_12855_1794896609158.log",
+      "copy": "/home/shelter/ros2_ws/docs/field_analysis_20261117_142552/raw_logs/rslidar_sdk_node_12855_1794896609158.log",
+      "sha256": "f8a23aef1020f6d2574d28e63a83b5f850eb3e7a701680b2fdb0e132f40172ba"
+    },
+    {
+      "source": "/home/shelter/ros2_ws/bags/navigation_20261117_142552/metadata.yaml",
+      "copy": "/home/shelter/ros2_ws/docs/field_analysis_20261117_142552/metadata.yaml",
+      "sha256": "96fec6d32b0197647ffff1330af46b3c1773d0acbf7c615a58c38e64f3a0a5fc"
+    },
+    {
+      "source": "/home/shelter/ros2_ws/bags/navigation_20261117_142552_context/manifest.json",
+      "copy": "/home/shelter/ros2_ws/docs/field_analysis_20261117_142552/manifest.json",
+      "sha256": "6b51794877eba9ee7b86d2de59c1ec780d3675c3124ea562fb3e8d020406d575"
+    },
+    {
+      "source": "/home/shelter/ros2_ws/bags/navigation_20261117_142552_context/navigation_params.yaml",
+      "copy": "/home/shelter/ros2_ws/docs/field_analysis_20261117_142552/navigation_params.yaml",
+      "sha256": "65182000bcc800c00defa833a2bb61f397074a53b33eaaa2fbc888dac77d73de"
+    }
+  ]
+}

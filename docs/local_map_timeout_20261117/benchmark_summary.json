@@ -1,0 +1,68 @@
+{
+  "frames": 12,
+  "repeats": 3,
+  "isolated_domain": 97,
+  "notes": "Offline benchmark; not concurrent live navigation performance.",
+  "serial": {
+    "profiled_calls": 36,
+    "milliseconds": {
+      "grid_split_ms": {
+        "median": 3.3730605000000002,
+        "p95": 3.44574875,
+        "max": 3.805079
+      },
+      "obstacle_ror_ms": {
+        "median": 39.380532,
+        "p95": 40.968572,
+        "max": 41.251136
+      },
+      "ground_ror_ms": {
+        "median": 29.913879,
+        "p95": 32.28880025,
+        "max": 33.31007
+      },
+      "voxel_ms": {
+        "median": 0.699587,
+        "p95": 0.75309825,
+        "max": 0.754566
+      },
+      "total_ms": {
+        "median": 73.656462,
+        "p95": 75.62695000000001,
+        "max": 76.998506
+      }
+    }
+  },
+  "parallel": {
+    "profiled_calls": 36,
+    "milliseconds": {
+      "grid_split_ms": {
+        "median": 3.7839905,
+        "p95": 4.95873825,
+        "max": 5.092435
+      },
+      "obstacle_ror_ms": {
+        "median": 44.5077685,
+        "p95": 46.570649249999995,
+        "max": 50.937129
+      },
+      "ground_ror_ms": {
+        "median": 36.824807500000006,
+        "p95": 41.90299775,
+        "max": 47.416489
+      },
+      "voxel_ms": {
+        "median": 0.817878,
+        "p95": 0.88471525,
+        "max": 0.998791
+      },
+      "total_ms": {
+        "median": 48.758156,
+        "p95": 51.751015,
+        "max": 54.751012
+      }
+    }
+  },
+  "all_36_output_clouds_byte_identical": true,
+  "total_time_reduction_fraction": 0.33803288026514233
+}

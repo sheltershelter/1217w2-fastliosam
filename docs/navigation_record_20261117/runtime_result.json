@@ -1,0 +1,16 @@
+{
+  "domain": 95,
+  "localhost_only": true,
+  "exit_code": 0,
+  "messages": {
+    "/cmd_vel": 20,
+    "/parameter_events": 0,
+    "/rosout": 10,
+    "/tf_static": 1,
+    "/tracking/state": 1
+  },
+  "late_retained_state_and_tf_received": true,
+  "map_and_config_hashes_match": true,
+  "snapshot_file_count": 5,
+  "record_sensors_false_omits_raw_clouds": true
+}

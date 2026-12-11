@@ -1,0 +1,85 @@
+{
+  "bag": "/home/shelter/data/bags/mapping_2026-12-09_1609",
+  "mode": "dynamic_filter_OFF (forSlamPointCloudTopic=/all_lidars_preprocessed_ros)",
+  "pcd_path": "/home/shelter/.cache/scout-continuous-w2/nodyn-1609-test/full_reliable_1609_no_dyn.pcd",
+  "map_topic": {
+    "count": 34,
+    "latest_points": 64239,
+    "latest_stamp_ns": 1796803974154024124
+  },
+  "matched_slam_poses": 403,
+  "slam_xy_length_m": 45.1486775624332,
+  "ins_xy_length_m": 44.64176470089791,
+  "xy_length_rel_diff_pct": 1.1355125966270214,
+  "slam_z_end_cm": -45.7644742071468,
+  "slam_z_min_cm": -48.154920608832775,
+  "ins_z_end_cm": -0.34942681451423097,
+  "laser_z_end_cm": 391.9035972994327,
+  "slam_minus_ins_end_cm": -45.415047392632566,
+  "slam_minus_ins_max_abs_cm": 47.62497658575353,
+  "slam_minus_ins_rms_cm": 25.478031188993967,
+  "slam_minus_ins_end_cm_per_10m": 10.0589983681872,
+  "fusion": {
+    "attitude_merge_count": 403,
+    "attitude_skip_count": 0
+  },
+  "pcd_no_dyn": {
+    "points": 64239,
+    "corridor_cells": 1604,
+    "road_cells": 908,
+    "road_multi_cells": 341,
+    "road_multi_dz_cm": {
+      "n": 341,
+      "min": 0.002820127603408995,
+      "max": 32.21241981098273,
+      "p50": 3.0269086374824754,
+      "p90": 12.275150177604942,
+      "p95": 15.85160591267088,
+      "p99": 25.596958848849116
+    },
+    "thresholds": {
+      "0.15": {
+        "raw_corridor_raw": 620,
+        "raw_corridor_confirmed": 613,
+        "road_raw": 19,
+        "road_confirmed": 18
+      },
+      "0.20": {
+        "raw_corridor_raw": 595,
+        "raw_corridor_confirmed": 589,
+        "road_raw": 13,
+        "road_confirmed": 13
+      }
+    }
+  },
+  "baseline_1609_with_dyn": {
+    "points": 50913,
+    "slam_z_end_cm": -44.41488244617156,
+    "slam_minus_ins_end_cm": -44.06499786799147,
+    "road_cells": 1344,
+    "road_multi_cells": 527,
+    "road_multi_dz_cm": {
+      "n": 527,
+      "min": 0.005518514624081039,
+      "max": 35.20000689811996,
+      "p50": 3.1286597894651544,
+      "p90": 21.75860906636875,
+      "p95": 28.425576084834205,
+      "p99": 32.477689611105816
+    },
+    "thresholds": {
+      "0.15": {
+        "raw_corridor_raw": 137,
+        "raw_corridor_confirmed": 93,
+        "road_raw": 63,
+        "road_confirmed": 45
+      },
+      "0.20": {
+        "raw_corridor_raw": 117,
+        "raw_corridor_confirmed": 79,
+        "road_raw": 55,
+        "road_confirmed": 40
+      }
+    }
+  }
+}

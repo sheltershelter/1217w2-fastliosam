@@ -1,0 +1,246 @@
+[0.279s] WARNING:colcon.colcon_ros.prefix_path.ament:The path '/home/shelter/ros2_ws/src/planning/grid_cost_map/../../../deps/grid_map_runtime/opt/ros/humble' in the environment variable AMENT_PREFIX_PATH doesn't contain any 'local_setup.*' files.
+[0.306s] WARNING:colcon.colcon_core.package_selection:Some selected packages are already built in one or more underlay workspaces:
+	'lidar_preprocess' is in: /home/shelter/ros2_ws/install/lidar_preprocess
+If a package in a merged underlay workspace is overridden and it installs headers, then all packages in the overlay must sort their include directories by workspace order. Failure to do so may result in build failures or undefined behavior at run time.
+If the overridden package is used by another package in any underlay, then the overriding package in the overlay must be API and ABI compatible or undefined behavior at run time may occur.
+
+If you understand the risks and want to override a package anyways, add the following to the command line:
+	--allow-overriding lidar_preprocess
+
+This may be promoted to an error in a future release of colcon-override-check.
+Starting >>> lidar_preprocess
+--- output: lidar_preprocess
+-- Found ament_cmake: 1.3.14 (/opt/ros/humble/share/ament_cmake/cmake)
+-- Found rclcpp: 16.0.21 (/opt/ros/humble/share/rclcpp/cmake)
+-- Found rosidl_generator_c: 3.1.9 (/opt/ros/humble/share/rosidl_generator_c/cmake)
+-- Found rosidl_adapter: 3.1.9 (/opt/ros/humble/share/rosidl_adapter/cmake)
+-- Found rosidl_generator_cpp: 3.1.9 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)
+-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+-- Found rmw_implementation_cmake: 6.1.4 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)
+-- Found rmw_fastrtps_cpp: 6.2.10 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)
+-- Using RMW implementation 'rmw_fastrtps_cpp' as default
+-- Found message_filters: 4.3.20 (/opt/ros/humble/share/message_filters/cmake)
+-- Found sensor_msgs: 4.9.2 (/opt/ros/humble/share/sensor_msgs/cmake)
+-- Found nav_msgs: 4.9.2 (/opt/ros/humble/share/nav_msgs/cmake)
+-- Found tf2: 0.25.24 (/opt/ros/humble/share/tf2/cmake)
+-- Found tf2_ros: 0.25.24 (/opt/ros/humble/share/tf2_ros/cmake)
+-- Found tf2_geometry_msgs: 0.25.24 (/opt/ros/humble/share/tf2_geometry_msgs/cmake)
+-- Found eigen3_cmake_module: 0.1.1 (/opt/ros/humble/share/eigen3_cmake_module/cmake)
+-- Ensuring Eigen3 include directory is part of orocos-kdl CMake target
+-- Found tf2_eigen: 0.25.24 (/opt/ros/humble/share/tf2_eigen/cmake)
+-- Found pcl_conversions: 2.4.5 (/opt/ros/humble/share/pcl_conversions/cmake)
+-- Eigen found (include: /usr/include/eigen3, version: 3.4.0)
+-- FLANN found (include: /usr/include, lib: /usr/lib/x86_64-linux-gnu/libflann_cpp.so)
+-- OpenNI found (version: 1.5.4.0, include: /usr/include/ni, lib: /usr/lib/libOpenNI.so;libusb::libusb)
+-- OpenNI2 found (version: 2.2.0.33, include: /usr/include/openni2, lib: /usr/lib/x86_64-linux-gnu/libOpenNI2.so;libusb::libusb)
+-- Eigen found (include: /usr/include/eigen3, version: 3.4.0)
+-- OpenNI found (version: 1.5.4.0, include: /usr/include/ni, lib: /usr/lib/libOpenNI.so;libusb::libusb)
+-- OpenNI2 found (version: 2.2.0.33, include: /usr/include/openni2, lib: /usr/lib/x86_64-linux-gnu/libOpenNI2.so;libusb::libusb)
+-- Found Qhull version 8.0.2
+-- OpenNI found (version: 1.5.4.0, include: /usr/include/ni, lib: /usr/lib/libOpenNI.so;libusb::libusb)
+CMake Warning (dev) at CMakeLists.txt:19 (find_package):
+  Policy CMP0074 is not set: find_package uses <PackageName>_ROOT variables.
+  Run "cmake --help-policy CMP0074" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+
+  CMake variable PCL_ROOT is set to:
+
+    /usr
+
+  For compatibility, CMake is ignoring the variable.
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/shelter/ros2_ws/build/lidar_preprocess
+Consolidate compiler generated dependencies of target dynamic_filter
+Consolidate compiler generated dependencies of target lidar_preprocess
+[ 14%] Building CXX object CMakeFiles/lidar_preprocess.dir/node/preprocess_node.cpp.o
+[ 57%] Built target dynamic_filter
+[ 71%] Building CXX object CMakeFiles/lidar_preprocess.dir/src/preprocess_core.cpp.o
+In file included from /home/shelter/ros2_ws/src/slam/lidar_preprocess/src/preprocess_core.cpp:1:
+/home/shelter/ros2_ws/src/slam/lidar_preprocess/include/lidar_preprocess/preprocess.h: In constructor ‘Preprocessor::Preprocessor()’:
+/home/shelter/ros2_ws/src/slam/lidar_preprocess/include/lidar_preprocess/preprocess.h:106:35: warning: ‘Preprocessor::private_node_handle_’ will be initialized after [-Wreorder]
+  106 |     ros::NodeHandle node_handle_, private_node_handle_;
+      |                                   ^~~~~~~~~~~~~~~~~~~~
+In file included from /home/shelter/ros2_ws/src/slam/lidar_preprocess/src/preprocess_core.cpp:1:
+/home/shelter/ros2_ws/src/slam/lidar_preprocess/include/lidar_preprocess/preprocess.h:60:22: warning:   ‘pcl::PointCloud<pcl::PointXYZI>::Ptr Preprocessor::front_cloud_ptr_’ [-Wreorder]
+   60 |     PointCloudT::Ptr front_cloud_ptr_;
+      |                      ^~~~~~~~~~~~~~~~
+/home/shelter/ros2_ws/src/slam/lidar_preprocess/src/preprocess_core.cpp:14:1: warning:   when initialized here [-Wreorder]
+   14 | Preprocessor::Preprocessor() :  node_handle_(), private_node_handle_("~"), front_cloud_ptr_(new PointCloudT),
+      | ^~~~~~~~~~~~
+In file included from /home/shelter/ros2_ws/src/slam/lidar_preprocess/src/preprocess_core.cpp:1:
+/home/shelter/ros2_ws/src/slam/lidar_preprocess/include/lidar_preprocess/preprocess.h:62:22: warning: ‘Preprocessor::right_cloud_ptr_’ will be initialized after [-Wreorder]
+   62 |     PointCloudT::Ptr right_cloud_ptr_;
+      |                      ^~~~~~~~~~~~~~~~
+/home/shelter/ros2_ws/src/slam/lidar_preprocess/include/lidar_preprocess/preprocess.h:59:22: warning:   ‘pcl::PointCloud<pcl::PointXYZI>::Ptr Preprocessor::middle_cloud_ptr_’ [-Wreorder]
+   59 |     PointCloudT::Ptr middle_cloud_ptr_;
+      |                      ^~~~~~~~~~~~~~~~~
+/home/shelter/ros2_ws/src/slam/lidar_preprocess/src/preprocess_core.cpp:14:1: warning:   when initialized here [-Wreorder]
+   14 | Preprocessor::Preprocessor() :  node_handle_(), private_node_handle_("~"), front_cloud_ptr_(new PointCloudT),
+      | ^~~~~~~~~~~~
+/home/shelter/ros2_ws/src/slam/lidar_preprocess/src/preprocess_core.cpp:35:26: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]
+   35 |     for (size_t i = 0; i < int(2*size_L/size_cell); i++)
+      |                        ~~^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/shelter/ros2_ws/src/slam/lidar_preprocess/src/preprocess_core.cpp:39:26: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]
+   39 |     for (size_t i = 0; i < int(2*size_L/size_cell); i++)
+      |                        ~~^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/shelter/ros2_ws/src/slam/lidar_preprocess/src/preprocess_core.cpp:43:26: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]
+   43 |     for (size_t i = 0; i < int(2*size_L/size_cell); i++)
+      |                        ~~^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/shelter/ros2_ws/src/slam/lidar_preprocess/src/preprocess_core.cpp:47:26: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]
+   47 |     for (size_t i = 0; i < int(2*size_L/size_cell); i++)
+      |                        ~~^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/shelter/ros2_ws/src/slam/lidar_preprocess/src/preprocess_core.cpp: In destructor ‘Preprocessor::~Preprocessor()’:
+/home/shelter/ros2_ws/src/slam/lidar_preprocess/src/preprocess_core.cpp:53:26: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]
+   53 |     for (size_t i = 0; i < int(2*size_L/size_cell); i++)
+      |                        ~~^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/shelter/ros2_ws/src/slam/lidar_preprocess/src/preprocess_core.cpp:57:26: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]
+   57 |     for (size_t i = 0; i < int(2*size_L/size_cell); i++)
+      |                        ~~^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/shelter/ros2_ws/src/slam/lidar_preprocess/src/preprocess_core.cpp:61:26: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]
+   61 |     for (size_t i = 0; i < int(2*size_L/size_cell); i++)
+      |                        ~~^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/shelter/ros2_ws/src/slam/lidar_preprocess/src/preprocess_core.cpp:65:26: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]
+   65 |     for (size_t i = 0; i < int(2*size_L/size_cell); i++)
+      |                        ~~^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/shelter/ros2_ws/src/slam/lidar_preprocess/src/preprocess_core.cpp: In member function ‘void Preprocessor::ClipCloud(pcl::PointCloud<pcl::PointXYZI>::Ptr, pcl::PointCloud<pcl::PointXYZI>::Ptr, pcl::PointCloud<pcl::PointXYZI>::Ptr, pcl::PointCloud<pcl::PointXYZI>::Ptr)’:
+/home/shelter/ros2_ws/src/slam/lidar_preprocess/src/preprocess_core.cpp:271:32: warning: comparison of integer expressions of different signedness: ‘unsigned int’ and ‘int’ [-Wsign-compare]
+  271 |     for (unsigned int i = 0; i < int(2*size_L/size_cell); i++)
+      |                              ~~^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/shelter/ros2_ws/src/slam/lidar_preprocess/src/preprocess_core.cpp:273:36: warning: comparison of integer expressions of different signedness: ‘unsigned int’ and ‘int’ [-Wsign-compare]
+  273 |         for (unsigned int j = 0; j < int(2*size_W/size_cell); j++)
+      |                                  ~~^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/shelter/ros2_ws/src/slam/lidar_preprocess/src/preprocess_core.cpp:307:32: warning: comparison of integer expressions of different signedness: ‘unsigned int’ and ‘int’ [-Wsign-compare]
+  307 |     for (unsigned int i = 0; i < int(2*size_L/size_cell); i++)
+      |                              ~~^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/shelter/ros2_ws/src/slam/lidar_preprocess/src/preprocess_core.cpp:309:36: warning: comparison of integer expressions of different signedness: ‘unsigned int’ and ‘int’ [-Wsign-compare]
+  309 |         for (unsigned int j = 0; j < int(2*size_W/size_cell); j++)
+      |                                  ~~^~~~~~~~~~~~~~~~~~~~~~~~~
+[ 85%] Linking CXX executable lidar_preprocess
+[100%] Built target lidar_preprocess
+-- Install configuration: "Release"
+-- Installing: /home/shelter/ros2_ws/install/lidar_preprocess/lib/lidar_preprocess/lidar_preprocess
+-- Set runtime path of "/home/shelter/ros2_ws/install/lidar_preprocess/lib/lidar_preprocess/lidar_preprocess" to ""
+-- Up-to-date: /home/shelter/ros2_ws/install/lidar_preprocess/lib/lidar_preprocess/dynamic_filter
+-- Up-to-date: /home/shelter/ros2_ws/install/lidar_preprocess/share/lidar_preprocess/include
+-- Up-to-date: /home/shelter/ros2_ws/install/lidar_preprocess/share/lidar_preprocess/include/lidar_preprocess
+-- Installing: /home/shelter/ros2_ws/install/lidar_preprocess/share/lidar_preprocess/include/lidar_preprocess/preprocess.h
+-- Up-to-date: /home/shelter/ros2_ws/install/lidar_preprocess/share/lidar_preprocess/include/lidar_preprocess/read_yaml.h
+-- Up-to-date: /home/shelter/ros2_ws/install/lidar_preprocess/share/lidar_preprocess/include/lidar_preprocess/dynamic_filter.h
+-- Up-to-date: /home/shelter/ros2_ws/install/lidar_preprocess/share/lidar_preprocess/config
+-- Up-to-date: /home/shelter/ros2_ws/install/lidar_preprocess/share/lidar_preprocess/config/XUV25B.txt
+-- Up-to-date: /home/shelter/ros2_ws/install/lidar_preprocess/share/lidar_preprocess/config/Lidar_AC_BIT_room_bag.txt
+-- Up-to-date: /home/shelter/ros2_ws/install/lidar_preprocess/share/lidar_preprocess/config/static_params.yaml
+-- Up-to-date: /home/shelter/ros2_ws/install/lidar_preprocess/share/lidar_preprocess/rviz
+-- Up-to-date: /home/shelter/ros2_ws/install/lidar_preprocess/share/lidar_preprocess/rviz/dynamic_filter.rviz
+-- Up-to-date: /home/shelter/ros2_ws/install/lidar_preprocess/share/lidar_preprocess/launch
+-- Up-to-date: /home/shelter/ros2_ws/install/lidar_preprocess/share/lidar_preprocess/launch/multi_lidar_preprocess.launch
+-- Up-to-date: /home/shelter/ros2_ws/install/lidar_preprocess/share/lidar_preprocess/launch/single_lidar_preprocess.launch
+-- Up-to-date: /home/shelter/ros2_ws/install/lidar_preprocess/share/lidar_preprocess/launch/multi_lidar_preprocess.launch.py
+-- Up-to-date: /home/shelter/ros2_ws/install/lidar_preprocess/share/lidar_preprocess/launch/__pycache__
+-- Up-to-date: /home/shelter/ros2_ws/install/lidar_preprocess/share/lidar_preprocess/launch/__pycache__/static_tf_pub.launch.cpython-310.pyc
+-- Installing: /home/shelter/ros2_ws/install/lidar_preprocess/share/lidar_preprocess/launch/__pycache__/single_lidar_preprocess.launch.cpython-310.pyc
+-- Installing: /home/shelter/ros2_ws/install/lidar_preprocess/share/lidar_preprocess/launch/__pycache__/dynamic_filter.launch.cpython-310.pyc
+-- Up-to-date: /home/shelter/ros2_ws/install/lidar_preprocess/share/lidar_preprocess/launch/__pycache__/multi_lidar_preprocess.launch.cpython-310.pyc
+-- Installing: /home/shelter/ros2_ws/install/lidar_preprocess/share/lidar_preprocess/launch/single_lidar_preprocess.launch.py
+-- Up-to-date: /home/shelter/ros2_ws/install/lidar_preprocess/share/lidar_preprocess/launch/static_tf_pub.launch
+-- Up-to-date: /home/shelter/ros2_ws/install/lidar_preprocess/share/lidar_preprocess/launch/static_tf_pub.launch.py
+-- Up-to-date: /home/shelter/ros2_ws/install/lidar_preprocess/share/lidar_preprocess/launch/dynamic_filter.launch.py
+-- Up-to-date: /home/shelter/ros2_ws/install/lidar_preprocess/share/lidar_preprocess/launch/dynamic_filter.launch
+-- Up-to-date: /home/shelter/ros2_ws/install/lidar_preprocess/share/ament_index/resource_index/package_run_dependencies/lidar_preprocess
+-- Installing: /home/shelter/ros2_ws/install/lidar_preprocess/share/ament_index/resource_index/parent_prefix_path/lidar_preprocess
+-- Up-to-date: /home/shelter/ros2_ws/install/lidar_preprocess/share/lidar_preprocess/environment/ament_prefix_path.sh
+-- Installing: /home/shelter/ros2_ws/install/lidar_preprocess/share/lidar_preprocess/environment/ament_prefix_path.dsv
+-- Up-to-date: /home/shelter/ros2_ws/install/lidar_preprocess/share/lidar_preprocess/environment/path.sh
+-- Installing: /home/shelter/ros2_ws/install/lidar_preprocess/share/lidar_preprocess/environment/path.dsv
+-- Up-to-date: /home/shelter/ros2_ws/install/lidar_preprocess/share/lidar_preprocess/local_setup.bash
+-- Up-to-date: /home/shelter/ros2_ws/install/lidar_preprocess/share/lidar_preprocess/local_setup.sh
+-- Up-to-date: /home/shelter/ros2_ws/install/lidar_preprocess/share/lidar_preprocess/local_setup.zsh
+-- Installing: /home/shelter/ros2_ws/install/lidar_preprocess/share/lidar_preprocess/local_setup.dsv
+-- Installing: /home/shelter/ros2_ws/install/lidar_preprocess/share/lidar_preprocess/package.dsv
+-- Up-to-date: /home/shelter/ros2_ws/install/lidar_preprocess/share/ament_index/resource_index/packages/lidar_preprocess
+-- Up-to-date: /home/shelter/ros2_ws/install/lidar_preprocess/share/lidar_preprocess/cmake/lidar_preprocessConfig.cmake
+-- Up-to-date: /home/shelter/ros2_ws/install/lidar_preprocess/share/lidar_preprocess/cmake/lidar_preprocessConfig-version.cmake
+-- Up-to-date: /home/shelter/ros2_ws/install/lidar_preprocess/share/lidar_preprocess/package.xml
+---
+--- stderr: lidar_preprocess
+CMake Warning (dev) at CMakeLists.txt:19 (find_package):
+  Policy CMP0074 is not set: find_package uses <PackageName>_ROOT variables.
+  Run "cmake --help-policy CMP0074" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+
+  CMake variable PCL_ROOT is set to:
+
+    /usr
+
+  For compatibility, CMake is ignoring the variable.
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+In file included from /home/shelter/ros2_ws/src/slam/lidar_preprocess/src/preprocess_core.cpp:1:
+/home/shelter/ros2_ws/src/slam/lidar_preprocess/include/lidar_preprocess/preprocess.h: In constructor ‘Preprocessor::Preprocessor()’:
+/home/shelter/ros2_ws/src/slam/lidar_preprocess/include/lidar_preprocess/preprocess.h:106:35: warning: ‘Preprocessor::private_node_handle_’ will be initialized after [-Wreorder]
+  106 |     ros::NodeHandle node_handle_, private_node_handle_;
+      |                                   ^~~~~~~~~~~~~~~~~~~~
+In file included from /home/shelter/ros2_ws/src/slam/lidar_preprocess/src/preprocess_core.cpp:1:
+/home/shelter/ros2_ws/src/slam/lidar_preprocess/include/lidar_preprocess/preprocess.h:60:22: warning:   ‘pcl::PointCloud<pcl::PointXYZI>::Ptr Preprocessor::front_cloud_ptr_’ [-Wreorder]
+   60 |     PointCloudT::Ptr front_cloud_ptr_;
+      |                      ^~~~~~~~~~~~~~~~
+/home/shelter/ros2_ws/src/slam/lidar_preprocess/src/preprocess_core.cpp:14:1: warning:   when initialized here [-Wreorder]
+   14 | Preprocessor::Preprocessor() :  node_handle_(), private_node_handle_("~"), front_cloud_ptr_(new PointCloudT),
+      | ^~~~~~~~~~~~
+In file included from /home/shelter/ros2_ws/src/slam/lidar_preprocess/src/preprocess_core.cpp:1:
+/home/shelter/ros2_ws/src/slam/lidar_preprocess/include/lidar_preprocess/preprocess.h:62:22: warning: ‘Preprocessor::right_cloud_ptr_’ will be initialized after [-Wreorder]
+   62 |     PointCloudT::Ptr right_cloud_ptr_;
+      |                      ^~~~~~~~~~~~~~~~
+/home/shelter/ros2_ws/src/slam/lidar_preprocess/include/lidar_preprocess/preprocess.h:59:22: warning:   ‘pcl::PointCloud<pcl::PointXYZI>::Ptr Preprocessor::middle_cloud_ptr_’ [-Wreorder]
+   59 |     PointCloudT::Ptr middle_cloud_ptr_;
+      |                      ^~~~~~~~~~~~~~~~~
+/home/shelter/ros2_ws/src/slam/lidar_preprocess/src/preprocess_core.cpp:14:1: warning:   when initialized here [-Wreorder]
+   14 | Preprocessor::Preprocessor() :  node_handle_(), private_node_handle_("~"), front_cloud_ptr_(new PointCloudT),
+      | ^~~~~~~~~~~~
+/home/shelter/ros2_ws/src/slam/lidar_preprocess/src/preprocess_core.cpp:35:26: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]
+   35 |     for (size_t i = 0; i < int(2*size_L/size_cell); i++)
+      |                        ~~^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/shelter/ros2_ws/src/slam/lidar_preprocess/src/preprocess_core.cpp:39:26: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]
+   39 |     for (size_t i = 0; i < int(2*size_L/size_cell); i++)
+      |                        ~~^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/shelter/ros2_ws/src/slam/lidar_preprocess/src/preprocess_core.cpp:43:26: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]
+   43 |     for (size_t i = 0; i < int(2*size_L/size_cell); i++)
+      |                        ~~^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/shelter/ros2_ws/src/slam/lidar_preprocess/src/preprocess_core.cpp:47:26: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]
+   47 |     for (size_t i = 0; i < int(2*size_L/size_cell); i++)
+      |                        ~~^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/shelter/ros2_ws/src/slam/lidar_preprocess/src/preprocess_core.cpp: In destructor ‘Preprocessor::~Preprocessor()’:
+/home/shelter/ros2_ws/src/slam/lidar_preprocess/src/preprocess_core.cpp:53:26: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]
+   53 |     for (size_t i = 0; i < int(2*size_L/size_cell); i++)
+      |                        ~~^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/shelter/ros2_ws/src/slam/lidar_preprocess/src/preprocess_core.cpp:57:26: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]
+   57 |     for (size_t i = 0; i < int(2*size_L/size_cell); i++)
+      |                        ~~^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/shelter/ros2_ws/src/slam/lidar_preprocess/src/preprocess_core.cpp:61:26: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]
+   61 |     for (size_t i = 0; i < int(2*size_L/size_cell); i++)
+      |                        ~~^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/shelter/ros2_ws/src/slam/lidar_preprocess/src/preprocess_core.cpp:65:26: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]
+   65 |     for (size_t i = 0; i < int(2*size_L/size_cell); i++)
+      |                        ~~^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/shelter/ros2_ws/src/slam/lidar_preprocess/src/preprocess_core.cpp: In member function ‘void Preprocessor::ClipCloud(pcl::PointCloud<pcl::PointXYZI>::Ptr, pcl::PointCloud<pcl::PointXYZI>::Ptr, pcl::PointCloud<pcl::PointXYZI>::Ptr, pcl::PointCloud<pcl::PointXYZI>::Ptr)’:
+/home/shelter/ros2_ws/src/slam/lidar_preprocess/src/preprocess_core.cpp:271:32: warning: comparison of integer expressions of different signedness: ‘unsigned int’ and ‘int’ [-Wsign-compare]
+  271 |     for (unsigned int i = 0; i < int(2*size_L/size_cell); i++)
+      |                              ~~^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/shelter/ros2_ws/src/slam/lidar_preprocess/src/preprocess_core.cpp:273:36: warning: comparison of integer expressions of different signedness: ‘unsigned int’ and ‘int’ [-Wsign-compare]
+  273 |         for (unsigned int j = 0; j < int(2*size_W/size_cell); j++)
+      |                                  ~~^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/shelter/ros2_ws/src/slam/lidar_preprocess/src/preprocess_core.cpp:307:32: warning: comparison of integer expressions of different signedness: ‘unsigned int’ and ‘int’ [-Wsign-compare]
+  307 |     for (unsigned int i = 0; i < int(2*size_L/size_cell); i++)
+      |                              ~~^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/shelter/ros2_ws/src/slam/lidar_preprocess/src/preprocess_core.cpp:309:36: warning: comparison of integer expressions of different signedness: ‘unsigned int’ and ‘int’ [-Wsign-compare]
+  309 |         for (unsigned int j = 0; j < int(2*size_W/size_cell); j++)
+      |                                  ~~^~~~~~~~~~~~~~~~~~~~~~~~~
+---
+Finished <<< lidar_preprocess [17.9s]
+
+Summary: 1 package finished [18.2s]
+  1 package had stderr output: lidar_preprocess

@@ -1,0 +1,42 @@
+{
+  "label": "loaded",
+  "domain": 89,
+  "localhost_only": false,
+  "fault": "none",
+  "hardware_started": false,
+  "control_outputs_remapped": true,
+  "published": {
+    "odom": 1299,
+    "cloud_0": 130,
+    "cloud_1": 130,
+    "cloud_2": 130,
+    "cloud_3": 130
+  },
+  "steady_tracking_states": {
+    "TRACKING: ": 196
+  },
+  "consumer_freshness_warnings": [],
+  "max_command_mps": 0.5,
+  "empty_paths_after_warmup": 0,
+  "recorder_odom_max_age_sec": 0.003578662872314453,
+  "input_diagnostics": {
+    "local_planning": {
+      "count": 98,
+      "max_loop_gap_ms": 100.155112,
+      "max_work_ms": 0.778339,
+      "max_spin_ms": 0.645827,
+      "max_odom_entry_age_sec": 0.001053874,
+      "max_odom_since_callback_sec": 0.000655727,
+      "max_odom_accepted_age_sec": 0.001540211
+    },
+    "tracking": {
+      "count": 196,
+      "max_loop_gap_ms": 50.167713,
+      "max_work_ms": 0.445247,
+      "max_spin_ms": 0.215831,
+      "max_odom_entry_age_sec": 0.001163984,
+      "max_odom_since_callback_sec": 0.000332041,
+      "max_odom_accepted_age_sec": 0.001372712
+    }
+  }
+}

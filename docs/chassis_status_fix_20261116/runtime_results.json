@@ -1,0 +1,62 @@
+{
+  "passed": true,
+  "endpoint": "127.0.0.1:32835",
+  "status_timeout_sec": 0.3,
+  "nominal_test_status_interval_sec": 0.21,
+  "command_timeout_sec": 0.25,
+  "windows": [
+    {
+      "phase": "jittered_feedback",
+      "CAN_motion_frames": 95,
+      "state_counts": {
+        "ACTIVE": 19
+      },
+      "all_motion_matches_expected": true
+    },
+    {
+      "phase": "feedback_lost",
+      "CAN_motion_frames": 13,
+      "state_counts": {
+        "STATUS_TIMEOUT": 2
+      },
+      "all_motion_matches_expected": true
+    },
+    {
+      "phase": "feedback_recovered_no_new_inputs",
+      "CAN_motion_frames": 22,
+      "state_counts": {
+        "WAITING_INPUTS": 5
+      },
+      "all_motion_matches_expected": true
+    },
+    {
+      "phase": "fresh_inputs_resumed",
+      "CAN_motion_frames": 50,
+      "state_counts": {
+        "ACTIVE": 10
+      },
+      "all_motion_matches_expected": true
+    }
+  ],
+  "last_status": {
+    "state": "ACTIVE",
+    "connected": true,
+    "linear_sent": 0.15,
+    "angular_sent": 0.0,
+    "limited": false,
+    "last_error": "",
+    "vehicle_state": 0,
+    "control_mode": 1,
+    "battery_voltage": 27.5,
+    "fault_code": 0,
+    "status_age_sec": 0.13179597699991064,
+    "status_timeout_sec": 0.3,
+    "status_interval_sec": 0.22009653799977968,
+    "max_status_interval_sec": 1.4000981320000392,
+    "command_age_sec": 0.02395350699998744,
+    "brake_age_sec": 0.02389934299981178,
+    "last_input_reset_reason": "STATUS_TIMEOUT",
+    "transport": "gcan_tcp",
+    "endpoint": "127.0.0.1:32835"
+  }
+}

@@ -1,0 +1,11 @@
+# Recorder QoS overrides for retained mapping reference data.
+/tf_static:
+  history: keep_last
+  depth: 100
+  reliability: reliable
+  durability: transient_local
+/gnss_origin:
+  history: keep_last
+  depth: 1
+  reliability: reliable
+  durability: transient_local

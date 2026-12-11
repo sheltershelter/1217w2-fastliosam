@@ -1,0 +1,42 @@
+# rosbag2 recording overrides for latched navigation artifacts.
+# This is a recorder QoS file, not a navigation parameter file.
+/tf_static:
+  history: keep_last
+  depth: 100
+  reliability: reliable
+  durability: transient_local
+/global_laser_cloud_map:
+  history: keep_last
+  depth: 1
+  reliability: reliable
+  durability: transient_local
+/grid_cost_map/global_occupancy_grid_map:
+  history: keep_last
+  depth: 1
+  reliability: reliable
+  durability: transient_local
+/grid_cost_map/global_grid_map:
+  history: keep_last
+  depth: 1
+  reliability: reliable
+  durability: transient_local
+/processed_map:
+  history: keep_last
+  depth: 1
+  reliability: reliable
+  durability: transient_local
+/global_planning/path:
+  history: keep_last
+  depth: 1
+  reliability: reliable
+  durability: transient_local
+/tracking/state:
+  history: keep_last
+  depth: 1
+  reliability: reliable
+  durability: transient_local
+/chassis/state:
+  history: keep_last
+  depth: 1
+  reliability: reliable
+  durability: transient_local

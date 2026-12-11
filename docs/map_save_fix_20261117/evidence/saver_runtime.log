@@ -1,0 +1,3 @@
+[INFO] [1794885094.978346888] [map_saver]: map_saver started.
+[INFO] [1794885094.980752960] [map_saver]: Saving map from /laser_cloud_surround into frame map (service-triggered)
+[INFO] [1794885096.281852096] [map_saver]: point cloud map has saved to /tmp/map_saver_probe_ki721ogv/2026-11-17_11-11-34.pcd

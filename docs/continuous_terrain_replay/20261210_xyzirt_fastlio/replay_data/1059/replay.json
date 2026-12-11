@@ -1,0 +1,119 @@
+{
+  "run": "1059",
+  "counts": {
+    "read": 1870,
+    "outside_imu_coverage": 23,
+    "published": 1845,
+    "pose_ack_timeout": 3,
+    "incomplete_sweep": 2
+  },
+  "poses": 1842,
+  "dropped": [
+    [
+      1796871595595072269,
+      "outside_imu_coverage"
+    ],
+    [
+      1796871595695532084,
+      "outside_imu_coverage"
+    ],
+    [
+      1796871595795135260,
+      "outside_imu_coverage"
+    ],
+    [
+      1796871595899505138,
+      "outside_imu_coverage"
+    ],
+    [
+      1796871595995881081,
+      "outside_imu_coverage"
+    ],
+    [
+      1796871596096048117,
+      "outside_imu_coverage"
+    ],
+    [
+      1796871596195918083,
+      "outside_imu_coverage"
+    ],
+    [
+      1796871596295229197,
+      "outside_imu_coverage"
+    ],
+    [
+      1796871596395398140,
+      "outside_imu_coverage"
+    ],
+    [
+      1796871596496178150,
+      "outside_imu_coverage"
+    ],
+    [
+      1796871596595497131,
+      "outside_imu_coverage"
+    ],
+    [
+      1796871596696168184,
+      "outside_imu_coverage"
+    ],
+    [
+      1796871596796272278,
+      "outside_imu_coverage"
+    ],
+    [
+      1796871596900384188,
+      "outside_imu_coverage"
+    ],
+    [
+      1796871596996290922,
+      "outside_imu_coverage"
+    ],
+    [
+      1796871597095731974,
+      "outside_imu_coverage"
+    ],
+    [
+      1796871597196110964,
+      "outside_imu_coverage"
+    ],
+    [
+      1796871597295979023,
+      "outside_imu_coverage"
+    ],
+    [
+      1796871597395798922,
+      "outside_imu_coverage"
+    ],
+    [
+      1796871597496481895,
+      "outside_imu_coverage"
+    ],
+    [
+      1796871597596187830,
+      "outside_imu_coverage"
+    ],
+    [
+      1796871597695820808,
+      "outside_imu_coverage"
+    ],
+    [
+      1796871597796155930,
+      "outside_imu_coverage"
+    ],
+    [
+      1796871601298249960,
+      "incomplete_sweep"
+    ],
+    [
+      1796871601397979975,
+      "incomplete_sweep"
+    ]
+  ],
+  "imu_gaps_over_50ms": [
+    [
+      1796871601306403399,
+      1796871601376551151
+    ]
+  ]
+}

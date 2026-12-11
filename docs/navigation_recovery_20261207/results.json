@@ -1,0 +1,197 @@
+{
+  "date": "2026-12-07",
+  "mode": "localhost-only; production global planner, local planner and tracker; no chassis node",
+  "isolated_install": "/tmp/scout-navigation-20261207/install",
+  "build": {
+    "packages": [
+      "common",
+      "global_planning",
+      "local_planning",
+      "tracking"
+    ],
+    "gtest_distance_map": "1/1 passed",
+    "existing_replay_step_build": "passed",
+    "existing_20261126_synthetic_input": "original bag absent"
+  },
+  "recorded_replay": {
+    "152150": {
+      "trace": "/tmp/scout-navigation-20261207/release_152150/trace.json",
+      "live_replanning": true,
+      "initial_map_cells_different": 0,
+      "recorded_goals": 1,
+      "goals_with_valid_global_path": 1,
+      "max_abs_command_angular_radps": 0.241124987,
+      "brake_onsets_s": [
+        52.961
+      ],
+      "global_paths": [
+        [
+          25.767,
+          0
+        ],
+        [
+          25.807,
+          118
+        ],
+        [
+          47.411,
+          90
+        ],
+        [
+          49.074,
+          88
+        ],
+        [
+          64.57,
+          0
+        ]
+      ],
+      "reference_frames_at_2_in_44_to_53": 0,
+      "command_linear_range_49_to_52_94_mps": [
+        0.4,
+        0.4
+      ],
+      "first_checked_route_hold_s": 46.381,
+      "later_empty_global_paths": 1,
+      "near_obstacle_stops": [
+        {
+          "t": 52.947007919,
+          "node": "local_planning",
+          "level": 30,
+          "msg": "[LocalPlanning]: occupied stopping corridor at 0.95 m/s; stopping"
+        }
+      ]
+    },
+    "145847": {
+      "trace": "/tmp/scout-navigation-20261207/final_145847/trace.json",
+      "live_replanning": true,
+      "initial_map_cells_different": 0,
+      "recorded_goals": 6,
+      "goals_with_valid_global_path": 2,
+      "max_abs_command_angular_radps": 0.5,
+      "brake_onsets_s": [
+        34.498,
+        82.393
+      ],
+      "global_paths": [
+        [
+          14.296,
+          0
+        ],
+        [
+          14.345,
+          40
+        ],
+        [
+          54.394,
+          0
+        ],
+        [
+          76.303,
+          0
+        ],
+        [
+          76.347,
+          55
+        ],
+        [
+          99.61,
+          0
+        ],
+        [
+          106.53,
+          0
+        ],
+        [
+          112.559,
+          0
+        ]
+      ]
+    },
+    "142035": {
+      "trace": "/tmp/scout-navigation-20261207/final_142035/trace.json",
+      "live_replanning": false,
+      "initial_map_cells_different": 0,
+      "recorded_goals": 3,
+      "goals_with_valid_global_path": 3,
+      "max_abs_command_angular_radps": 0.5,
+      "brake_onsets_s": [
+        39.293,
+        117.288
+      ],
+      "global_paths": [
+        [
+          24.764,
+          0
+        ],
+        [
+          24.809,
+          59
+        ],
+        [
+          72.112,
+          0
+        ],
+        [
+          72.193,
+          111
+        ],
+        [
+          138.917,
+          0
+        ],
+        [
+          138.942,
+          141
+        ]
+      ]
+    }
+  },
+  "synthetic": {
+    "local_resume": {
+      "trace": "/tmp/scout-navigation-20261207/release_local_resume/synthetic_trace.json",
+      "passed": true,
+      "last_obstacle_removed_s": 8.4,
+      "same_goal_restart_s": 10.04,
+      "first_command_mps": 0.025
+    },
+    "global_expiry": {
+      "trace": "/tmp/scout-navigation-20261207/release_global_expiry/synthetic_trace.json",
+      "passed": true,
+      "verified_clear_input_from_s": 6.0,
+      "stationary_empty_paths": 1,
+      "same_goal_replan_s": 15.94
+    }
+  },
+  "feedback": {
+    "release_feedback_152150": {
+      "trace": "/tmp/scout-navigation-20261207/release_feedback_152150/trace.json",
+      "end_s": 50.389,
+      "end_reason": "outside the recorded scan viewpoint support",
+      "pose_delta_m": 0.4528313843692646,
+      "heading_delta_rad": 0.786255713760126,
+      "brake_onsets_s": [
+        48.57
+      ]
+    },
+    "feedback_145847": {
+      "trace": "/tmp/scout-navigation-20261207/feedback_145847/trace.json",
+      "end_s": 21.88,
+      "end_reason": "outside the recorded scan viewpoint support",
+      "pose_delta_m": 0.8880366230204433,
+      "heading_delta_rad": 0.7867964980061068,
+      "brake_onsets_s": [],
+      "modelled_mean_absolute_yaw_rate_error_14_45_to_18_5_radps": 0.055101960010133705
+    },
+    "baseline_feedback_145847": {
+      "trace": "/tmp/scout-navigation-20261207/baseline_feedback_145847/trace.json",
+      "end_s": 23.189,
+      "end_reason": "outside the recorded scan viewpoint support",
+      "pose_delta_m": 1.5024966835623503,
+      "heading_delta_rad": 0.4305769018608579,
+      "brake_onsets_s": [],
+      "modelled_mean_absolute_yaw_rate_error_14_45_to_18_5_radps": 0.09067964718607963
+    }
+  },
+  "on_vehicle": "pending"
+}

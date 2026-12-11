@@ -1,0 +1,19 @@
+{
+  "ros_domain_id": "98",
+  "localhost_only": true,
+  "hardware_started": false,
+  "use_gnss": false,
+  "heading_target": "",
+  "loaded_map_points": 27119,
+  "no_pose_or_vehicle_tf_before_manual_initialization": true,
+  "pose_messages_after_manual_initialization": 1,
+  "odom_to_veh_transforms_after_manual_initialization": 1,
+  "pose_frame": "map",
+  "synthetic_true_translation_z": 0.7725973129272461,
+  "synthetic_result_xyz": [
+    0.003913437947630882,
+    -0.00039697953616268933,
+    0.7723949551582336
+  ],
+  "limitation": "Synthetic PCD-as-scan test; does not validate real vehicle localization."
+}

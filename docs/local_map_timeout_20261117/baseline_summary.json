@@ -1,0 +1,35 @@
+{
+  "frames": 12,
+  "repeats": 3,
+  "profiled_calls": 36,
+  "production_modified": false,
+  "isolated_domain": 97,
+  "notes": "Offline single-process benchmark; not concurrent live navigation performance.",
+  "milliseconds": {
+    "grid_split_ms": {
+      "median": 3.4695935,
+      "p95": 3.74158025,
+      "max": 4.403844
+    },
+    "obstacle_ror_ms": {
+      "median": 40.4757685,
+      "p95": 42.670506,
+      "max": 43.692977
+    },
+    "ground_ror_ms": {
+      "median": 30.366577,
+      "p95": 34.30295825,
+      "max": 35.643137
+    },
+    "voxel_ms": {
+      "median": 0.7106185,
+      "p95": 0.80567,
+      "max": 0.830031
+    },
+    "total_ms": {
+      "median": 74.8973455,
+      "p95": 81.6942255,
+      "max": 81.945011
+    }
+  }
+}

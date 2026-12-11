@@ -1,0 +1,176 @@
+[
+  {
+    "name": "controller_waits_without_goal",
+    "passed": true,
+    "detail": "",
+    "blocking": false
+  },
+  {
+    "name": "controller_tracks_fresh_straight_path",
+    "passed": true,
+    "detail": "geometry_msgs.msg.Twist(linear=geometry_msgs.msg.Vector3(x=0.10000000000000002, y=0.0, z=0.0), angular=geometry_msgs.msg.Vector3(x=0.0, y=0.0, z=0.0))",
+    "blocking": false
+  },
+  {
+    "name": "trial_command_limits",
+    "passed": true,
+    "detail": "",
+    "blocking": false
+  },
+  {
+    "name": "odometry_loss_stops",
+    "passed": true,
+    "detail": "BLOCKED: odometry, TF or localization is stale",
+    "blocking": false
+  },
+  {
+    "name": "blocked_auto_resumes_with_fresh_inputs",
+    "passed": true,
+    "detail": "Observed existing behavior: operator must hold an independent stop during recovery.",
+    "blocking": false
+  },
+  {
+    "name": "localization_loss_stops",
+    "passed": true,
+    "detail": "BLOCKED: odometry, TF or localization is stale",
+    "blocking": false
+  },
+  {
+    "name": "path_update_loss_stops",
+    "passed": true,
+    "detail": "BLOCKED: trajectory missing or stale",
+    "blocking": false
+  },
+  {
+    "name": "empty_current_task_path_stops",
+    "passed": true,
+    "detail": "BLOCKED: trajectory missing or stale",
+    "blocking": false
+  },
+  {
+    "name": "repeated_stale_timestamp_stops",
+    "passed": true,
+    "detail": "",
+    "blocking": false
+  },
+  {
+    "name": "future_timestamp_stops",
+    "passed": true,
+    "detail": "",
+    "blocking": false
+  },
+  {
+    "name": "goal_region_reaches",
+    "passed": true,
+    "detail": "",
+    "blocking": false
+  },
+  {
+    "name": "reached_latch_ignores_old_path",
+    "passed": true,
+    "detail": "",
+    "blocking": false
+  },
+  {
+    "name": "new_goal_rejects_old_task_path",
+    "passed": true,
+    "detail": "",
+    "blocking": false
+  },
+  {
+    "name": "new_goal_can_restart",
+    "passed": true,
+    "detail": "",
+    "blocking": false
+  },
+  {
+    "name": "invalid_Q_dimension_rejected",
+    "passed": true,
+    "detail": "LQR requires Q_Set[3] and R_Set[2]",
+    "blocking": false
+  },
+  {
+    "name": "inconsistent_turn_limits_rejected",
+    "passed": true,
+    "detail": "Invalid LQR reference speed, physical limits or turning limits",
+    "blocking": false
+  },
+  {
+    "name": "startup_only_RATE_rejected",
+    "passed": true,
+    "detail": "parameter 'RATE' cannot be set because it is read-only",
+    "blocking": false
+  },
+  {
+    "name": "valid_runtime_weights_apply",
+    "passed": true,
+    "detail": "",
+    "blocking": false
+  },
+  {
+    "name": "local_planner_generates_free_path",
+    "passed": true,
+    "detail": "",
+    "blocking": false
+  },
+  {
+    "name": "local_planner_blocks_occupied_map",
+    "passed": true,
+    "detail": "",
+    "blocking": false
+  },
+  {
+    "name": "local_planner_blocks_unknown_map",
+    "passed": true,
+    "detail": "",
+    "blocking": false
+  },
+  {
+    "name": "TSHAstar_OSQP_free_map_path",
+    "passed": true,
+    "detail": "points=11",
+    "blocking": false
+  },
+  {
+    "name": "unreachable_goal_clears_global_path",
+    "passed": true,
+    "detail": "",
+    "blocking": false
+  },
+  {
+    "name": "terrain_filters_load_and_publish",
+    "passed": true,
+    "detail": "",
+    "blocking": false
+  },
+  {
+    "name": "empty_cloud_must_not_be_free_map",
+    "passed": false,
+    "detail": "width=100; free=10000",
+    "blocking": true
+  },
+  {
+    "name": "unobserved_cells_remain_unknown",
+    "passed": false,
+    "detail": "unknown=0",
+    "blocking": true
+  },
+  {
+    "name": "twenty_cm_obstacle_is_blocking",
+    "passed": false,
+    "detail": "max_cost=20",
+    "blocking": true
+  },
+  {
+    "name": "NDT_quality_gate_rejects_pose",
+    "passed": true,
+    "detail": "",
+    "blocking": false
+  },
+  {
+    "name": "NDT_rejected_pose_must_not_update_TF",
+    "passed": false,
+    "detail": "accepted_poses=0; vehicle_transforms=18",
+    "blocking": true
+  }
+]

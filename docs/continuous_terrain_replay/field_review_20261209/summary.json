@@ -1,0 +1,351 @@
+{
+  "planner": {
+    "baseline": {
+      "overrides": [],
+      "bag_returncode": 0,
+      "planner_returncode": 0,
+      "empty": {
+        "total": 561,
+        "count": 3,
+        "times": [
+          44.467224185,
+          45.667735532,
+          56.97303231
+        ]
+      },
+      "valid_frames": 558,
+      "speed_p10_p50_p90": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "speed_max": 0.3,
+      "speed_030_fraction": 0.9838709677419355,
+      "offset_frames": 300,
+      "offset_switches": 23,
+      "abs_offset_mean": 0.47866666666666663,
+      "zero_offset_fraction": 0.15,
+      "max_abs_offset": 1.2000000000000002
+    },
+    "offset_09": {
+      "overrides": [
+        "terrain_offset_weight:=0.9"
+      ],
+      "bag_returncode": 0,
+      "planner_returncode": 0,
+      "empty": {
+        "total": 562,
+        "count": 4,
+        "times": [
+          44.421488506,
+          45.62214754,
+          56.915679345,
+          57.013505238
+        ]
+      },
+      "valid_frames": 558,
+      "speed_p10_p50_p90": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "speed_max": 0.3,
+      "speed_030_fraction": 0.9874551971326165,
+      "offset_frames": 299,
+      "offset_switches": 21,
+      "abs_offset_mean": 0.22742474916387959,
+      "zero_offset_fraction": 0.48494983277591974,
+      "max_abs_offset": 0.8
+    },
+    "unknown_weight_02": {
+      "overrides": [
+        "terrain_unknown_weight:=0.2"
+      ],
+      "bag_returncode": 0,
+      "planner_returncode": 0,
+      "empty": {
+        "total": 562,
+        "count": 3,
+        "times": [
+          44.478646265,
+          45.674548362,
+          56.982277972
+        ]
+      },
+      "valid_frames": 559,
+      "speed_p10_p50_p90": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "speed_max": 0.3,
+      "speed_030_fraction": 0.9874776386404294,
+      "offset_frames": 299,
+      "offset_switches": 25,
+      "abs_offset_mean": 0.3464882943143813,
+      "zero_offset_fraction": 0.30434782608695654,
+      "max_abs_offset": 1.2000000000000002
+    },
+    "unknown_speed_08_diagnostic": {
+      "overrides": [
+        "terrain_unknown_speed_mps:=0.8"
+      ],
+      "bag_returncode": 0,
+      "planner_returncode": 0,
+      "empty": {
+        "total": 562,
+        "count": 3,
+        "times": [
+          44.450945581,
+          45.644553708,
+          56.944334545
+        ]
+      },
+      "valid_frames": 559,
+      "speed_p10_p50_p90": [
+        0.32408851339037104,
+        0.35411300632109344,
+        0.40017565690315554
+      ],
+      "speed_max": 0.483247917825604,
+      "speed_030_fraction": 0.0,
+      "offset_frames": 300,
+      "offset_switches": 30,
+      "abs_offset_mean": 0.5013333333333333,
+      "zero_offset_fraction": 0.14666666666666667,
+      "max_abs_offset": 2.0
+    }
+  },
+  "maps": {
+    "map_baseline": {
+      "window": 0.0,
+      "bag_returncode": 0,
+      "map_returncode": -11,
+      "frames": 806,
+      "summary": {
+        "drive": {
+          "frames": 555,
+          "front": {
+            "unknown_mean": 82.3027027027027,
+            "unknown_zero_frames": 0,
+            "hard_mean": 1.1585585585585585
+          },
+          "near": {
+            "unknown_mean": 44.56936936936937,
+            "unknown_zero_frames": 0,
+            "hard_mean": 0.21441441441441442
+          },
+          "footprint": {
+            "unknown_mean": 7.508108108108108,
+            "unknown_zero_frames": 0,
+            "hard_mean": 0.010810810810810811
+          }
+        },
+        "window26_29": {
+          "frames": 30,
+          "front": {
+            "unknown_mean": 81.4,
+            "unknown_zero_frames": 0,
+            "hard_mean": 0.13333333333333333
+          },
+          "near": {
+            "unknown_mean": 45.53333333333333,
+            "unknown_zero_frames": 0,
+            "hard_mean": 0.13333333333333333
+          },
+          "footprint": {
+            "unknown_mean": 7.766666666666667,
+            "unknown_zero_frames": 0,
+            "hard_mean": 0.0
+          }
+        }
+      }
+    },
+    "map_temporal8": {
+      "window": 8.0,
+      "bag_returncode": 0,
+      "map_returncode": 0,
+      "frames": 804,
+      "summary": {
+        "drive": {
+          "frames": 552,
+          "front": {
+            "unknown_mean": 67.25,
+            "unknown_zero_frames": 0,
+            "hard_mean": 1.201086956521739
+          },
+          "near": {
+            "unknown_mean": 30.86413043478261,
+            "unknown_zero_frames": 5,
+            "hard_mean": 0.26268115942028986
+          },
+          "footprint": {
+            "unknown_mean": 7.5144927536231885,
+            "unknown_zero_frames": 0,
+            "hard_mean": 0.05434782608695652
+          }
+        },
+        "window26_29": {
+          "frames": 30,
+          "front": {
+            "unknown_mean": 70.93333333333334,
+            "unknown_zero_frames": 0,
+            "hard_mean": 0.13333333333333333
+          },
+          "near": {
+            "unknown_mean": 35.833333333333336,
+            "unknown_zero_frames": 0,
+            "hard_mean": 0.13333333333333333
+          },
+          "footprint": {
+            "unknown_mean": 7.633333333333334,
+            "unknown_zero_frames": 0,
+            "hard_mean": 0.0
+          }
+        }
+      }
+    },
+    "map_temporal12": {
+      "window": 12.0,
+      "status": "unsupported_by_current_code",
+      "reason": "temporal_ground_window_sec is validated as <=8.0 in build_cost_map_core.cpp"
+    },
+    "map_baseline_repeat": {
+      "window": 0.0,
+      "bag_returncode": 0,
+      "map_returncode": -11,
+      "frames": 814,
+      "summary": {
+        "drive": {
+          "frames": 563,
+          "front": {
+            "unknown_mean": 82.44227353463587,
+            "unknown_zero_frames": 0,
+            "hard_mean": 1.1403197158081706
+          },
+          "near": {
+            "unknown_mean": 44.6145648312611,
+            "unknown_zero_frames": 0,
+            "hard_mean": 0.2113676731793961
+          },
+          "footprint": {
+            "unknown_mean": 7.52753108348135,
+            "unknown_zero_frames": 0,
+            "hard_mean": 0.010657193605683837
+          }
+        },
+        "window26_29": {
+          "frames": 30,
+          "front": {
+            "unknown_mean": 81.4,
+            "unknown_zero_frames": 0,
+            "hard_mean": 0.13333333333333333
+          },
+          "near": {
+            "unknown_mean": 45.53333333333333,
+            "unknown_zero_frames": 0,
+            "hard_mean": 0.13333333333333333
+          },
+          "footprint": {
+            "unknown_mean": 7.766666666666667,
+            "unknown_zero_frames": 0,
+            "hard_mean": 0.0
+          }
+        }
+      }
+    }
+  },
+  "limits": [
+    "Open-loop recorded motion and maps. Candidate path offsets are relative to the clipped reference line, not closed-loop tracking errors.",
+    "Map replay uses recorded preprocessed clouds. Recorded geometry threshold sweeps do not recompute geometry or inflation.",
+    "Concurrent independent replay processes may affect scheduling. Latency values from original bag are analyzed separately."
+  ],
+  "matched_map_comparison": {
+    "drive": {
+      "frames": 551,
+      "front": {
+        "baseline": {
+          "unknown_mean": 82.30852994555354,
+          "unknown_zero_frames": 0,
+          "hard_mean": 1.1669691470054446
+        },
+        "temporal8": {
+          "unknown_mean": 67.21597096188748,
+          "unknown_zero_frames": 0,
+          "hard_mean": 1.2032667876588021
+        }
+      },
+      "near": {
+        "baseline": {
+          "unknown_mean": 44.55898366606171,
+          "unknown_zero_frames": 0,
+          "hard_mean": 0.2159709618874773
+        },
+        "temporal8": {
+          "unknown_mean": 30.834845735027223,
+          "unknown_zero_frames": 5,
+          "hard_mean": 0.2631578947368421
+        }
+      },
+      "footprint": {
+        "baseline": {
+          "unknown_mean": 7.506352087114338,
+          "unknown_zero_frames": 0,
+          "hard_mean": 0.010889292196007259
+        },
+        "temporal8": {
+          "unknown_mean": 7.513611615245009,
+          "unknown_zero_frames": 0,
+          "hard_mean": 0.0544464609800363
+        }
+      }
+    },
+    "window26_29": {
+      "frames": 30,
+      "front": {
+        "baseline": {
+          "unknown_mean": 81.4,
+          "unknown_zero_frames": 0,
+          "hard_mean": 0.13333333333333333
+        },
+        "temporal8": {
+          "unknown_mean": 70.93333333333334,
+          "unknown_zero_frames": 0,
+          "hard_mean": 0.13333333333333333
+        }
+      },
+      "near": {
+        "baseline": {
+          "unknown_mean": 45.53333333333333,
+          "unknown_zero_frames": 0,
+          "hard_mean": 0.13333333333333333
+        },
+        "temporal8": {
+          "unknown_mean": 35.833333333333336,
+          "unknown_zero_frames": 0,
+          "hard_mean": 0.13333333333333333
+        }
+      },
+      "footprint": {
+        "baseline": {
+          "unknown_mean": 7.766666666666667,
+          "unknown_zero_frames": 0,
+          "hard_mean": 0.0
+        },
+        "temporal8": {
+          "unknown_mean": 7.633333333333334,
+          "unknown_zero_frames": 0,
+          "hard_mean": 0.0
+        }
+      }
+    }
+  },
+  "map_replay_notes": [
+    "Global map initialized before playback for baseline, temporal8 and baseline_repeat.",
+    "map_initialization_incomplete is excluded because global initialization consumed the initial segment.",
+    "map_baseline returned SIGSEGV after SIGINT at the end of playback. This is a separate unlocalized shutdown failure.",
+    "The footprint statistic is a rectangular region x in [-0.45,0.65], abs(y)<=0.30, not the exact three-circle collision union.",
+    "12 seconds was rejected by source parameter-range review and was not executed.",
+    "Baseline repeat exit code -11; repeat processed 814 maps."
+  ]
+}

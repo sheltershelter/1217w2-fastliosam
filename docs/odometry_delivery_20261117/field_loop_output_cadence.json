@@ -1,0 +1,23 @@
+{
+  "/local_planning/pdt_path_in_map": {
+    "messages": 2938,
+    "max_receipt_gap_sec": 0.1086721420288086,
+    "gap_start": "2026-11-17T14:28:46.604847+08:00",
+    "gap_end": "2026-11-17T14:28:46.713519+08:00",
+    "gaps_over_0_25_sec": 0
+  },
+  "/cmd_vel": {
+    "messages": 5871,
+    "max_receipt_gap_sec": 0.0714271068572998,
+    "gap_start": "2026-11-17T14:30:00.484149+08:00",
+    "gap_end": "2026-11-17T14:30:00.555576+08:00",
+    "gaps_over_0_25_sec": 0
+  },
+  "/tracking/state": {
+    "messages": 5872,
+    "max_receipt_gap_sec": 0.07149076461791992,
+    "gap_start": "2026-11-17T14:30:00.483927+08:00",
+    "gap_end": "2026-11-17T14:30:00.555418+08:00",
+    "gaps_over_0_25_sec": 0
+  }
+}

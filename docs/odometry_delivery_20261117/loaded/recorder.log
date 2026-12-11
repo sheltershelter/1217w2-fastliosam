@@ -1,0 +1,23 @@
+stdin is not a terminal device. Keyboard handling disabled.[INFO] [1794900784.627923661] [rosbag2_recorder]: Press SPACE for pausing/resuming
+[INFO] [1794900784.628921910] [rosbag2_storage]: Opened database '/tmp/odometry_delivery_probe/navigation_load_1794900784419893764/navigation_load_1794900784419893764_0.db3' for READ_WRITE.
+[INFO] [1794900784.629282523] [rosbag2_recorder]: Listening for topics...
+[INFO] [1794900784.629313939] [rosbag2_recorder]: Event publisher thread: Starting
+[INFO] [1794900784.630380235] [rosbag2_recorder]: Subscribed to topic '/tracking/input_timing'
+[INFO] [1794900784.630681689] [rosbag2_recorder]: Subscribed to topic '/delivery_probe/state'
+[INFO] [1794900784.631477355] [rosbag2_recorder]: Subscribed to topic '/delivery_probe/odom'
+[INFO] [1794900784.631842749] [rosbag2_recorder]: Subscribed to topic '/delivery_probe/local_path'
+[INFO] [1794900784.632269347] [rosbag2_recorder]: Subscribed to topic '/delivery_probe/cmd'
+[INFO] [1794900784.632558752] [rosbag2_recorder]: Subscribed to topic '/local_planning/input_timing'
+[INFO] [1794900784.632684503] [rosbag2_recorder]: Overriding subscription profile for /delivery_probe/cloud_3
+[INFO] [1794900784.633176136] [rosbag2_recorder]: Subscribed to topic '/delivery_probe/cloud_3'
+[INFO] [1794900784.633310601] [rosbag2_recorder]: Overriding subscription profile for /delivery_probe/cloud_2
+[INFO] [1794900784.633464319] [rosbag2_recorder]: Subscribed to topic '/delivery_probe/cloud_2'
+[INFO] [1794900784.633583423] [rosbag2_recorder]: Overriding subscription profile for /delivery_probe/cloud_1
+[INFO] [1794900784.633733140] [rosbag2_recorder]: Subscribed to topic '/delivery_probe/cloud_1'
+[INFO] [1794900784.633851588] [rosbag2_recorder]: Overriding subscription profile for /delivery_probe/cloud_0
+[INFO] [1794900784.633996654] [rosbag2_recorder]: Subscribed to topic '/delivery_probe/cloud_0'
+[INFO] [1794900784.634040897] [rosbag2_recorder]: Recording...
+[INFO] [1794900784.635066994] [rosbag2_recorder]: All requested topics are subscribed. Stopping discovery...
+[INFO] [1794900797.421785773] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1794900797.422732746] [rosbag2_recorder]: Event publisher thread: Exiting
+[INFO] [1794900797.422795700] [rosbag2_recorder]: Recording stopped

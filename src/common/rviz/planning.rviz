@@ -1,0 +1,653 @@
+Panels:
+- Class: rviz_common/Displays
+  Help Height: 78
+  Name: Displays
+  Property Tree Widget:
+    Expanded:
+    - /laserPointCloudPreprocess1
+    - /laserPointCloudPreprocess1/concat1
+    - /laserPointCloudPreprocess1/concat1/All_Lidars_Preprocess1
+    - /Localization1/VehPositionByGnss1/Shape1
+    - /Planning1/GlobalPlanning1
+    - /Planning1/LocalPlanning1
+    Splitter Ratio: 0.6038135886192322
+  Tree Height: 726
+- Class: rviz_common/Selection
+  Name: Selection
+- Class: rviz_common/Tool Properties
+  Expanded:
+  - /2D Pose Estimate1
+  - /2D Nav Goal1
+  - /Publish Point1
+  Name: Tool Properties
+  Splitter Ratio: 0.5886790156364441
+- Class: rviz_common/Views
+  Expanded:
+  - /Current View1
+  Name: Views
+  Splitter Ratio: 0.5
+- Class: rviz_common/Time
+  Experimental: false
+  Name: Time
+  SyncMode: 0
+  SyncSource: All_Lidars_Preprocess
+Preferences:
+  PromptSaveOnExit: true
+Toolbars:
+  toolButtonStyle: 2
+Visualization Manager:
+  Class: ''
+  Displays:
+  - Alpha: 0.5
+    Cell Size: 1
+    Class: rviz_default_plugins/Grid
+    Color: 160; 160; 164
+    Enabled: false
+    Line Style:
+      Line Width: 0.029999999329447746
+      Value: Lines
+    Name: Grid
+    Normal Cell Count: 0
+    Offset:
+      X: 0
+      Y: 0
+      Z: 0
+    Plane: XY
+    Plane Cell Count: 160
+    Reference Frame: <Fixed Frame>
+    Value: false
+  - Alpha: 1
+    Class: rviz_default_plugins/RobotModel
+    Collision Enabled: false
+    Enabled: true
+    Links:
+      All Links Enabled: true
+      Expand Joint Details: false
+      Expand Link Details: false
+      Expand Tree: false
+      Link Tree Style: ''
+      veh:
+        Alpha: 1
+        Show Axes: false
+        Show Trail: false
+        Value: true
+    Name: ScoutMiniModel
+    TF Prefix: ''
+    Update Interval: 0
+    Value: true
+    Visual Enabled: true
+    Description Source: Topic
+    Description Topic:
+      Value: /robot_description
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Depth: 1
+  - Class: rviz_default_plugins/Axes
+    Enabled: false
+    Length: 20
+    Name: Axes
+    Radius: 5
+    Reference Frame: odom
+    Value: false
+  - Class: rviz_default_plugins/TF
+    Enabled: false
+    Filter (blacklist): ''
+    Filter (whitelist): ''
+    Frame Timeout: 15
+    Frames:
+      All Enabled: false
+    Marker Scale: 30
+    Name: TF
+    Show Arrows: true
+    Show Axes: true
+    Show Names: true
+    Tree: {}
+    Update Interval: 0
+    Value: false
+  - Class: rviz_common/Group
+    Displays:
+    - Class: rviz_common/Group
+      Displays:
+      - Alpha: 1
+        Autocompute Intensity Bounds: true
+        Autocompute Value Bounds:
+          Max Value: 10
+          Min Value: -10
+          Value: true
+        Axis: Z
+        Channel Name: intensity
+        Class: rviz_default_plugins/PointCloud2
+        Color: 255; 255; 255
+        Color Transformer: Intensity
+        Decay Time: 0
+        Enabled: false
+        Invert Rainbow: false
+        Max Color: 255; 255; 255
+        Min Color: 0; 0; 0
+        Name: RSlidar_16A
+        Position Transformer: XYZ
+        Queue Size: 10
+        Selectable: true
+        Size (Pixels): 3
+        Size (m): 0.009999999776482582
+        Style: Flat Squares
+        Topic:
+          Value: /rslidar_points_16A
+          Reliability Policy: Best Effort
+          Durability Policy: Volatile
+          History Policy: Keep Last
+          Depth: 10
+        Use Fixed Frame: true
+        Use rainbow: true
+        Value: false
+      - Alpha: 1
+        Autocompute Intensity Bounds: true
+        Autocompute Value Bounds:
+          Max Value: 10
+          Min Value: -10
+          Value: true
+        Axis: Z
+        Channel Name: intensity
+        Class: rviz_default_plugins/PointCloud2
+        Color: 255; 255; 255
+        Color Transformer: ''
+        Decay Time: 0
+        Enabled: false
+        Invert Rainbow: false
+        Max Color: 255; 255; 255
+        Min Color: 0; 0; 0
+        Name: RSlidar_16B
+        Position Transformer: ''
+        Queue Size: 10
+        Selectable: true
+        Size (Pixels): 3
+        Size (m): 0.009999999776482582
+        Style: Flat Squares
+        Topic:
+          Value: /rslidar_points_16B
+          Reliability Policy: Best Effort
+          Durability Policy: Volatile
+          History Policy: Keep Last
+          Depth: 10
+        Use Fixed Frame: true
+        Use rainbow: true
+        Value: false
+      - Alpha: 1
+        Autocompute Intensity Bounds: true
+        Autocompute Value Bounds:
+          Max Value: 10
+          Min Value: -10
+          Value: true
+        Axis: Z
+        Channel Name: intensity
+        Class: rviz_default_plugins/PointCloud2
+        Color: 255; 255; 255
+        Color Transformer: ''
+        Decay Time: 0
+        Enabled: false
+        Invert Rainbow: false
+        Max Color: 255; 255; 255
+        Min Color: 0; 0; 0
+        Name: RSlidar_16C
+        Position Transformer: ''
+        Queue Size: 10
+        Selectable: true
+        Size (Pixels): 3
+        Size (m): 0.009999999776482582
+        Style: Flat Squares
+        Topic:
+          Value: /rslidar_points_16C
+          Reliability Policy: Best Effort
+          Durability Policy: Volatile
+          History Policy: Keep Last
+          Depth: 10
+        Use Fixed Frame: true
+        Use rainbow: true
+        Value: false
+      - Alpha: 1
+        Autocompute Intensity Bounds: true
+        Autocompute Value Bounds:
+          Max Value: 10
+          Min Value: -10
+          Value: true
+        Axis: Z
+        Channel Name: intensity
+        Class: rviz_default_plugins/PointCloud2
+        Color: 255; 255; 255
+        Color Transformer: ''
+        Decay Time: 0
+        Enabled: false
+        Invert Rainbow: false
+        Max Color: 255; 255; 255
+        Min Color: 0; 0; 0
+        Name: RSlidar_32
+        Position Transformer: ''
+        Queue Size: 10
+        Selectable: true
+        Size (Pixels): 3
+        Size (m): 0.009999999776482582
+        Style: Flat Squares
+        Topic:
+          Value: /rslidar_points_32
+          Reliability Policy: Best Effort
+          Durability Policy: Volatile
+          History Policy: Keep Last
+          Depth: 10
+        Use Fixed Frame: true
+        Use rainbow: true
+        Value: false
+      Enabled: true
+      Name: raw
+    - Class: rviz_common/Group
+      Displays:
+      - Alpha: 1
+        Autocompute Intensity Bounds: true
+        Autocompute Value Bounds:
+          Max Value: 0.9376078844070435
+          Min Value: -0.6512333154678345
+          Value: true
+        Axis: Z
+        Channel Name: x
+        Class: rviz_default_plugins/PointCloud2
+        Color: 252; 233; 79
+        Color Transformer: FlatColor
+        Decay Time: 0
+        Enabled: false
+        Invert Rainbow: false
+        Max Color: 78; 154; 6
+        Min Color: 78; 154; 6
+        Name: All_Lidars_Concat
+        Position Transformer: XYZ
+        Queue Size: 10
+        Selectable: true
+        Size (Pixels): 3
+        Size (m): 0.30000001192092896
+        Style: Flat Squares
+        Topic:
+          Value: /all_lidars_concat_ros
+          Reliability Policy: Best Effort
+          Durability Policy: Volatile
+          History Policy: Keep Last
+          Depth: 10
+        Use Fixed Frame: true
+        Use rainbow: false
+        Value: false
+      - Alpha: 1
+        Autocompute Intensity Bounds: true
+        Autocompute Value Bounds:
+          Max Value: 0.9337280988693237
+          Min Value: -0.6489837765693665
+          Value: true
+        Axis: Z
+        Channel Name: intensity
+        Class: rviz_default_plugins/PointCloud2
+        Color: 25; 255; 0
+        Color Transformer: FlatColor
+        Decay Time: 0
+        Enabled: true
+        Invert Rainbow: false
+        Max Color: 252; 233; 79
+        Min Color: 252; 233; 79
+        Name: All_Lidars_Preprocess
+        Position Transformer: XYZ
+        Queue Size: 10
+        Selectable: true
+        Size (Pixels): 3
+        Size (m): 0.15000000596046448
+        Style: Flat Squares
+        Topic:
+          Value: /all_lidars_preprocessed_ros
+          Reliability Policy: Best Effort
+          Durability Policy: Volatile
+          History Policy: Keep Last
+          Depth: 10
+        Use Fixed Frame: true
+        Use rainbow: true
+        Value: true
+      Enabled: true
+      Name: concat
+    Enabled: true
+    Name: laserPointCloudPreprocess
+  - Class: rviz_common/Group
+    Displays:
+    - Alpha: 1
+      Autocompute Intensity Bounds: true
+      Autocompute Value Bounds:
+        Max Value: 10
+        Min Value: -10
+        Value: true
+      Axis: Z
+      Channel Name: intensity
+      Class: rviz_default_plugins/PointCloud2
+      Color: 255; 255; 255
+      Color Transformer: Intensity
+      Decay Time: 0
+      Enabled: false
+      Invert Rainbow: false
+      Max Color: 255; 255; 255
+      Min Color: 0; 0; 0
+      Name: PCD_points_map
+      Position Transformer: XYZ
+      Queue Size: 10
+      Selectable: true
+      Size (Pixels): 3
+      Size (m): 0.10000000149011612
+      Style: Flat Squares
+      Topic:
+        Value: /global_laser_cloud_map
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Depth: 1
+      Use Fixed Frame: true
+      Use rainbow: true
+      Value: false
+    - Alpha: 1
+      Axes Length: 1
+      Axes Radius: 0.10000000149011612
+      Class: rviz_default_plugins/Pose
+      Color: 255; 25; 0
+      Enabled: false
+      Head Length: 3
+      Head Radius: 5
+      Name: NDT_out_pose
+      Shaft Length: 15
+      Shaft Radius: 2
+      Shape: Arrow
+      Topic:
+        Value: /ndt_out/ndt_pose
+        Reliability Policy: Reliable
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Depth: 10
+      Value: false
+    - Angle Tolerance: 0.10000000149011612
+      Class: rviz_default_plugins/Odometry
+      Covariance:
+        Orientation:
+          Alpha: 0.5
+          Color: 255; 255; 127
+          Color Style: Unique
+          Frame: Local
+          Offset: 1
+          Scale: 1
+          Value: true
+        Position:
+          Alpha: 0.30000001192092896
+          Color: 204; 51; 204
+          Scale: 1
+          Value: true
+        Value: true
+      Enabled: true
+      Keep: 100
+      Name: VehPositionByGnss
+      Position Tolerance: 0.10000000149011612
+      Shape:
+        Alpha: 1
+        Axes Length: 1
+        Axes Radius: 0.10000000149011612
+        Color: 52; 101; 164
+        Head Length: 0.20000000298023224
+        Head Radius: 0.20000000298023224
+        Shaft Length: 1
+        Shaft Radius: 0.10000000149011612
+        Value: Arrow
+      Topic: /odom_by_imu_gnss
+      Unreliable: false
+      Value: true
+    Enabled: true
+    Name: Localization
+  - Class: rviz_common/Group
+    Displays:
+    - Class: rviz_common/Group
+      Displays:
+      - Alpha: 0.699999988079071
+        Class: rviz_default_plugins/Map
+        Color Scheme: map
+        Draw Behind: false
+        Enabled: false
+        Name: GlobalMap
+        Topic:
+          Value: /grid_cost_map/global_occupancy_grid_map
+          Reliability Policy: Reliable
+          Durability Policy: Transient Local
+          History Policy: Keep Last
+          Depth: 1
+        Use Timestamp: false
+        Value: false
+      - Alpha: 0.699999988079071
+        Class: rviz_default_plugins/Map
+        Color Scheme: map
+        Draw Behind: false
+        Enabled: true
+        Name: GlobalProcessedMap
+        Topic:
+          Value: /global_planning/processed_map
+          Reliability Policy: Reliable
+          Durability Policy: Volatile
+          History Policy: Keep Last
+          Depth: 10
+        Use Timestamp: false
+        Value: true
+      - Alpha: 1
+        Buffer Length: 1
+        Class: rviz_default_plugins/Path
+        Color: 25; 255; 0
+        Enabled: true
+        Head Diameter: 0.30000001192092896
+        Head Length: 0.20000000298023224
+        Length: 0.30000001192092896
+        Line Style: Billboards
+        Line Width: 0.3499999940395355
+        Name: GlobalPlanningPath
+        Offset:
+          X: 0
+          Y: 0
+          Z: 0
+        Pose Color: 255; 85; 255
+        Pose Style: None
+        Radius: 0.029999999329447746
+        Shaft Diameter: 0.10000000149011612
+        Shaft Length: 0.10000000149011612
+        Topic:
+          Value: /global_planning/path
+          Reliability Policy: Reliable
+          Durability Policy: Transient Local
+          History Policy: Keep Last
+          Depth: 1
+        Value: true
+      - Class: rviz_default_plugins/MarkerArray
+        Enabled: false
+        Name: GlobalPlanningAuxiliaryInfo
+        Namespaces: {}
+        Queue Size: 100
+        Value: false
+        Topic:
+          Value: /global_planning/auxiliary_info
+          Reliability Policy: Reliable
+          Durability Policy: Volatile
+          History Policy: Keep Last
+          Depth: 10
+      Enabled: true
+      Name: GlobalPlanning
+    - Class: rviz_common/Group
+      Displays:
+      - Alpha: 0.699999988079071
+        Class: rviz_default_plugins/Map
+        Color Scheme: map
+        Draw Behind: false
+        Enabled: false
+        Name: LocalOccupancyGridMap
+        Topic:
+          Value: /grid_cost_map/local_occupancy_grid_map
+          Reliability Policy: Reliable
+          Durability Policy: Volatile
+          History Policy: Keep Last
+          Depth: 10
+        Use Timestamp: false
+        Value: false
+      - Alpha: 1
+        Buffer Length: 1
+        Class: rviz_default_plugins/Path
+        Color: 252; 233; 79
+        Enabled: false
+        Head Diameter: 0.30000001192092896
+        Head Length: 0.20000000298023224
+        Length: 0.30000001192092896
+        Line Style: Billboards
+        Line Width: 0.800000011920929
+        Name: LocalPathInVeh
+        Offset:
+          X: 0
+          Y: 0
+          Z: 0
+        Pose Color: 255; 85; 255
+        Pose Style: None
+        Radius: 0.029999999329447746
+        Shaft Diameter: 0.10000000149011612
+        Shaft Length: 0.10000000149011612
+        Topic:
+          Value: /local_planning/local_path_in_veh
+          Reliability Policy: Reliable
+          Durability Policy: Volatile
+          History Policy: Keep Last
+          Depth: 10
+        Value: false
+      - Alpha: 1
+        Buffer Length: 1
+        Class: rviz_default_plugins/Path
+        Color: 239; 41; 41
+        Enabled: false
+        Head Diameter: 0.30000001192092896
+        Head Length: 0.20000000298023224
+        Length: 0.30000001192092896
+        Line Style: Billboards
+        Line Width: 0.30000001192092896
+        Name: PdtPathInVeh
+        Offset:
+          X: 0
+          Y: 0
+          Z: 0
+        Pose Color: 255; 85; 255
+        Pose Style: None
+        Radius: 0.029999999329447746
+        Shaft Diameter: 0.10000000149011612
+        Shaft Length: 0.10000000149011612
+        Topic:
+          Value: /local_planning/pdt_path_in_veh
+          Reliability Policy: Reliable
+          Durability Policy: Volatile
+          History Policy: Keep Last
+          Depth: 10
+        Value: false
+      - Alpha: 1
+        Buffer Length: 1
+        Class: rviz_default_plugins/Path
+        Color: 164; 0; 0
+        Enabled: true
+        Head Diameter: 0.30000001192092896
+        Head Length: 0.20000000298023224
+        Length: 0.30000001192092896
+        Line Style: Billboards
+        Line Width: 0.8999999761581421
+        Name: PdtPathInMap
+        Offset:
+          X: 0
+          Y: 0
+          Z: 0
+        Pose Color: 255; 85; 255
+        Pose Style: None
+        Radius: 0.029999999329447746
+        Shaft Diameter: 0.10000000149011612
+        Shaft Length: 0.10000000149011612
+        Topic:
+          Value: /local_planning/pdt_path_in_map
+          Reliability Policy: Reliable
+          Durability Policy: Volatile
+          History Policy: Keep Last
+          Depth: 10
+        Value: true
+      - Alpha: 1
+        Arrow Length: 0.30000001192092896
+        Axes Length: 0.30000001192092896
+        Axes Radius: 0.009999999776482582
+        Class: rviz_default_plugins/PoseArray
+        Color: 52; 101; 164
+        Enabled: false
+        Head Length: 0
+        Head Radius: 0.10000000149011612
+        Name: OffsetPathClusters
+        Shaft Length: 0.20000000298023224
+        Shaft Radius: 0.05000000074505806
+        Shape: Arrow (3D)
+        Topic:
+          Value: /local_planning/offset_path_clusters
+          Reliability Policy: Reliable
+          Durability Policy: Volatile
+          History Policy: Keep Last
+          Depth: 10
+        Value: false
+      Enabled: true
+      Name: LocalPlanning
+    Enabled: true
+    Name: Planning
+  Enabled: true
+  Global Options:
+    Background Color: 0; 0; 0
+    Default Light: true
+    Fixed Frame: map
+    Frame Rate: 30
+  Name: root
+  Tools:
+  - Class: rviz_default_plugins/Interact
+    Hide Inactive Objects: true
+  - Class: rviz_default_plugins/MoveCamera
+  - Class: rviz_default_plugins/Select
+  - Class: rviz_default_plugins/FocusCamera
+  - Class: rviz_default_plugins/Measure
+  - Class: rviz_default_plugins/SetInitialPose
+    Theta std deviation: 0.2617993950843811
+    Topic: /initialpose
+    X std deviation: 0.5
+    Y std deviation: 0.5
+  - Class: rviz_default_plugins/SetGoal
+    Topic: /move_base_simple/goal
+  - Class: rviz_default_plugins/PublishPoint
+    Single click: true
+    Topic: /clicked_point
+  Value: true
+  Views:
+    Current:
+      Angle: 0.01000000350177288
+      Class: rviz_default_plugins/TopDownOrtho
+      Enable Stereo Rendering:
+        Stereo Eye Separation: 0.05999999865889549
+        Stereo Focal Distance: 1
+        Swap Stereo Eyes: false
+        Value: false
+      Invert Z Axis: false
+      Name: Current View
+      Near Clip Distance: 0.009999999776482582
+      Scale: 4.383954048156738
+      Target Frame: <Fixed Frame>
+      X: 38.185791015625
+      Y: -51.286590576171875
+    Saved: null
+Window Geometry:
+  Displays:
+    collapsed: false
+  Height: 1023
+  Hide Left Dock: false
+  Hide Right Dock: false
+  Selection:
+    collapsed: false
+  Time:
+    collapsed: false
+  Tool Properties:
+    collapsed: false
+  Views:
+    collapsed: false
+  Width: 1267
+  X: 653
+  Y: 27

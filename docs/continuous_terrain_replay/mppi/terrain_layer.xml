@@ -1,0 +1,5 @@
+<library path="terrain_mppi_plugins">
+  <class type="terrain_mppi::TraversabilityLayer" base_class_type="nav2_costmap_2d::Layer">
+    <description>Imports continuous OccupancyGrid terrain costs with explicit unknown handling.</description>
+  </class>
+</library>

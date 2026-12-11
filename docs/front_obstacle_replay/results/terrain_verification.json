@@ -1,0 +1,98 @@
+[
+  {
+    "time": "13:57:20.529",
+    "bag_base_different_cells": 0,
+    "bag_base_max_abs_difference": 0,
+    "marked_cells": 0,
+    "overlay_changes": 0,
+    "installed_fixed_different_cells": 0
+  },
+  {
+    "time": "13:58:50.536",
+    "bag_base_different_cells": 0,
+    "bag_base_max_abs_difference": 0,
+    "marked_cells": 0,
+    "overlay_changes": 0,
+    "installed_fixed_different_cells": 0
+  },
+  {
+    "time": "13:59:19.452",
+    "bag_base_different_cells": 0,
+    "bag_base_max_abs_difference": 0,
+    "marked_cells": 0,
+    "overlay_changes": 0,
+    "installed_fixed_different_cells": 0
+  },
+  {
+    "time": "13:59:21.544",
+    "bag_base_different_cells": 0,
+    "bag_base_max_abs_difference": 0,
+    "marked_cells": 0,
+    "overlay_changes": 0,
+    "installed_fixed_different_cells": 0
+  },
+  {
+    "time": "13:59:21.948",
+    "bag_base_different_cells": 0,
+    "bag_base_max_abs_difference": 0,
+    "marked_cells": 0,
+    "overlay_changes": 0,
+    "installed_fixed_different_cells": 0
+  },
+  {
+    "time": "13:59:22.148",
+    "bag_base_different_cells": 0,
+    "bag_base_max_abs_difference": 0,
+    "marked_cells": 1,
+    "overlay_changes": 1,
+    "installed_fixed_different_cells": 0
+  },
+  {
+    "time": "13:59:22.329",
+    "bag_base_different_cells": 0,
+    "bag_base_max_abs_difference": 0,
+    "marked_cells": 4,
+    "overlay_changes": 4,
+    "installed_fixed_different_cells": 0
+  },
+  {
+    "time": "13:59:22.638",
+    "bag_base_different_cells": 0,
+    "bag_base_max_abs_difference": 0,
+    "marked_cells": 4,
+    "overlay_changes": 4,
+    "installed_fixed_different_cells": 0
+  },
+  {
+    "time": "13:59:23.047",
+    "bag_base_different_cells": 0,
+    "bag_base_max_abs_difference": 0,
+    "marked_cells": 5,
+    "overlay_changes": 5,
+    "installed_fixed_different_cells": 0
+  },
+  {
+    "time": "13:59:24.947",
+    "bag_base_different_cells": 0,
+    "bag_base_max_abs_difference": 0,
+    "marked_cells": 4,
+    "overlay_changes": 4,
+    "installed_fixed_different_cells": 0
+  },
+  {
+    "time": "13:59:28.541",
+    "bag_base_different_cells": 0,
+    "bag_base_max_abs_difference": 0,
+    "marked_cells": 4,
+    "overlay_changes": 4,
+    "installed_fixed_different_cells": 0
+  },
+  {
+    "time": "13:59:35.031",
+    "bag_base_different_cells": 0,
+    "bag_base_max_abs_difference": 0,
+    "marked_cells": 0,
+    "overlay_changes": 0,
+    "installed_fixed_different_cells": 0
+  }
+]

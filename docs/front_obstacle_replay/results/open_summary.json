@@ -1,0 +1,218 @@
+{
+  "records": 3162,
+  "paired": 3161,
+  "raw_before_pre": 3161,
+  "scenes": {
+    "turn2": {
+      "active_paired_frames": 151,
+      "turning": 132,
+      "fixed": {
+        "frames": 0,
+        "first": null
+      },
+      "speed": {
+        "frames": 0,
+        "first": null
+      },
+      "swept": {
+        "frames": 0,
+        "first": null
+      },
+      "extension_only": {
+        "frames": 0,
+        "first": null
+      },
+      "sweep_only": {
+        "frames": 0,
+        "first": null
+      }
+    },
+    "turn4": {
+      "active_paired_frames": 162,
+      "turning": 136,
+      "fixed": {
+        "frames": 0,
+        "first": null
+      },
+      "speed": {
+        "frames": 0,
+        "first": null
+      },
+      "swept": {
+        "frames": 0,
+        "first": null
+      },
+      "extension_only": {
+        "frames": 0,
+        "first": null
+      },
+      "sweep_only": {
+        "frames": 0,
+        "first": null
+      }
+    },
+    "bollard": {
+      "active_paired_frames": 46,
+      "turning": 16,
+      "fixed": {
+        "frames": 15,
+        "first": {
+          "scan_ns": 1795672761992108000,
+          "receive_ns": 1795672762148868458,
+          "time": "13:59:22.148",
+          "scene": "bollard",
+          "paired": true,
+          "raw_before_pre": true,
+          "wheel_age_s": 0.035876388,
+          "v": 1.431,
+          "w": 0.02,
+          "state": "TRACKING",
+          "control_mode": 1,
+          "recorded_brake": false,
+          "fixed_n": 33,
+          "fixed_nearest_x": 2.4210023880004883,
+          "speed_n": 251,
+          "speed_nearest_x": 2.4210023880004883,
+          "swept_n": 251,
+          "swept_nearest_x": 2.4210023880004883,
+          "extension_only_n": 218,
+          "extension_only_nearest_x": 2.45107364654541,
+          "sweep_only_n": 0,
+          "sweep_only_nearest_x": null
+        }
+      },
+      "speed": {
+        "frames": 21,
+        "first": {
+          "scan_ns": 1795672761392395000,
+          "receive_ns": 1795672761544234018,
+          "time": "13:59:21.544",
+          "scene": "bollard",
+          "paired": true,
+          "raw_before_pre": true,
+          "wheel_age_s": 0.03118939,
+          "v": 1.185,
+          "w": -0.07,
+          "state": "TRACKING",
+          "control_mode": 1,
+          "recorded_brake": false,
+          "fixed_n": 0,
+          "fixed_nearest_x": null,
+          "speed_n": 41,
+          "speed_nearest_x": 3.2877609729766846,
+          "swept_n": 41,
+          "swept_nearest_x": 3.2877609729766846,
+          "extension_only_n": 41,
+          "extension_only_nearest_x": 3.2877609729766846,
+          "sweep_only_n": 0,
+          "sweep_only_nearest_x": null
+        }
+      },
+      "swept": {
+        "frames": 21,
+        "first": {
+          "scan_ns": 1795672761392395000,
+          "receive_ns": 1795672761544234018,
+          "time": "13:59:21.544",
+          "scene": "bollard",
+          "paired": true,
+          "raw_before_pre": true,
+          "wheel_age_s": 0.03118939,
+          "v": 1.185,
+          "w": -0.07,
+          "state": "TRACKING",
+          "control_mode": 1,
+          "recorded_brake": false,
+          "fixed_n": 0,
+          "fixed_nearest_x": null,
+          "speed_n": 41,
+          "speed_nearest_x": 3.2877609729766846,
+          "swept_n": 41,
+          "swept_nearest_x": 3.2877609729766846,
+          "extension_only_n": 41,
+          "extension_only_nearest_x": 3.2877609729766846,
+          "sweep_only_n": 0,
+          "sweep_only_nearest_x": null
+        }
+      },
+      "extension_only": {
+        "frames": 8,
+        "first": {
+          "scan_ns": 1795672761392395000,
+          "receive_ns": 1795672761544234018,
+          "time": "13:59:21.544",
+          "scene": "bollard",
+          "paired": true,
+          "raw_before_pre": true,
+          "wheel_age_s": 0.03118939,
+          "v": 1.185,
+          "w": -0.07,
+          "state": "TRACKING",
+          "control_mode": 1,
+          "recorded_brake": false,
+          "fixed_n": 0,
+          "fixed_nearest_x": null,
+          "speed_n": 41,
+          "speed_nearest_x": 3.2877609729766846,
+          "swept_n": 41,
+          "swept_nearest_x": 3.2877609729766846,
+          "extension_only_n": 41,
+          "extension_only_nearest_x": 3.2877609729766846,
+          "sweep_only_n": 0,
+          "sweep_only_nearest_x": null
+        }
+      },
+      "sweep_only": {
+        "frames": 0,
+        "first": null
+      }
+    },
+    "other": {
+      "active_paired_frames": 1229,
+      "turning": 370,
+      "fixed": {
+        "frames": 0,
+        "first": null
+      },
+      "speed": {
+        "frames": 0,
+        "first": null
+      },
+      "swept": {
+        "frames": 0,
+        "first": null
+      },
+      "extension_only": {
+        "frames": 0,
+        "first": null
+      },
+      "sweep_only": {
+        "frames": 0,
+        "first": null
+      }
+    }
+  },
+  "recorded_tracking_transitions": [
+    {
+      "receive_ns": 1795672761033837575,
+      "time": "13:59:21.033",
+      "state": "TRACKING",
+      "brake": false,
+      "reason": ""
+    },
+    {
+      "receive_ns": 1795672762383870379,
+      "time": "13:59:22.383",
+      "state": "BLOCKED",
+      "brake": true,
+      "reason": "planner navigation permission unavailable"
+    },
+    {
+      "receive_ns": 1795672762583786047,
+      "time": "13:59:22.583",
+      "state": "TRACKING",
+      "brake": false,
+      "reason": ""
+    }
+  ]
+}

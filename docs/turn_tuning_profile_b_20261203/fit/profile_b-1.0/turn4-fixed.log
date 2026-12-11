@@ -1,0 +1,47 @@
+[WARN] [1796267505.758567727] [tf2_buffer]: Detected time source change. Clearing TF buffer.
+[WARN] [1796267505.758615788] [tf2_buffer]: Detected time source change. Clearing TF buffer.
+[INFO] [1796267505.763349380] [path_follow]: Goal received in frame [map]: x=19.329 y=-29.178
+[INFO] [1796267505.790206876] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[WARN] [1796267505.790244039] [local_planning]: [LocalPlanning]: replan: path_pdt is empty
+[INFO] [1796267505.793653162] [path_follow]: [4] cmd_v = 0.025 ; cmd_w = 0.020
+[WARN] [1796267505.820155326] [local_planning]: [LocalPlanning]: replan: new global path
+[INFO] [1796267505.848903090] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1796267505.860138318] [path_follow]: [4] cmd_v = 0.150 ; cmd_w = 0.022
+[INFO] [1796267505.943974215] [path_follow]: [4] cmd_v = 0.275 ; cmd_w = 0.024
+[INFO] [1796267506.013102193] [path_follow]: [4] cmd_v = 0.400 ; cmd_w = 0.024
+[INFO] [1796267506.089957392] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796267506.093238345] [path_follow]: [4] cmd_v = 0.525 ; cmd_w = 0.031
+[INFO] [1796267506.147783773] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1796267506.159048751] [path_follow]: [4] cmd_v = 0.650 ; cmd_w = 0.049
+[WARN] [1796267506.207397636] [local_planning]: [LocalPlanning]: replan: path_pdt should be updated
+[INFO] [1796267506.239512849] [path_follow]: [4] cmd_v = 0.775 ; cmd_w = -0.007
+[INFO] [1796267506.305515186] [path_follow]: [4] cmd_v = 0.900 ; cmd_w = 0.078
+[WARN] [1796267506.322324341] [local_planning]: [LocalPlanning]: replan: path_pdt should be updated
+[INFO] [1796267506.381104930] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[WARN] [1796267506.381139829] [local_planning]: [LocalPlanning]: replan: path_pdt should be updated
+[INFO] [1796267506.384565742] [path_follow]: [4] cmd_v = 1.025 ; cmd_w = -0.119
+[INFO] [1796267506.439482379] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1796267506.450967729] [path_follow]: [4] cmd_v = 1.026 ; cmd_w = -0.052
+[INFO] [1796267506.532025782] [path_follow]: [4] cmd_v = 1.026 ; cmd_w = 0.026
+[WARN] [1796267506.556845465] [local_planning]: [LocalPlanning]: replan: path_pdt should be updated
+[INFO] [1796267506.599994154] [path_follow]: [4] cmd_v = 1.026 ; cmd_w = -0.128
+[WARN] [1796267506.647292910] [local_planning]: [LocalPlanning]: replan: path_pdt should be updated
+[INFO] [1796267506.677711451] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796267506.680950909] [path_follow]: [4] cmd_v = 1.026 ; cmd_w = -0.328
+[INFO] [1796267506.736814763] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1796267506.748312021] [path_follow]: [4] cmd_v = 1.026 ; cmd_w = -0.280
+[WARN] [1796267506.765369288] [local_planning]: [LocalPlanning]: replan: path_pdt should be updated
+[INFO] [1796267506.829628663] [path_follow]: [4] cmd_v = 1.026 ; cmd_w = -0.299
+[WARN] [1796267506.887189596] [local_planning]: [LocalPlanning]: replan: path_pdt should be updated
+[INFO] [1796267506.899086047] [path_follow]: [4] cmd_v = 1.053 ; cmd_w = -0.311
+[INFO] [1796267506.976970458] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796267506.980235363] [path_follow]: [4] cmd_v = 1.026 ; cmd_w = -0.245
+[WARN] [1796267507.005269738] [local_planning]: [LocalPlanning]: replan: path_pdt should be updated
+[INFO] [1796267507.034159842] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1796267507.045626845] [path_follow]: [4] cmd_v = 1.026 ; cmd_w = -0.322
+[WARN] [1796267507.120888115] [local_planning]: [LocalPlanning]: replan: path_pdt should be updated
+[INFO] [1796267507.124259319] [path_follow]: [4] cmd_v = 1.051 ; cmd_w = -0.272
+[INFO] [1796267507.191682819] [path_follow]: [4] cmd_v = 0.934 ; cmd_w = -0.425
+[WARN] [1796267507.210052862] [local_planning]: [LocalPlanning]: replan: path_pdt should be updated
+[INFO] [1796267507.272200347] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796267507.275724609] [path_follow]: [4] cmd_v = 0.834 ; cmd_w = -0.401

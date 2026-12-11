@@ -1,0 +1,3 @@
+[INFO] [1794884716.603728466] [map_loader]: ----> Map Loader Started.
+[INFO] [1794884716.684619556] [map_loader]: have load map and publish successfully: /home/shelter/ros2_ws/src/map/2026-11-17_10-57-28/2026-11-17_10-58-29.pcd
+[INFO] [1794884789.375636186] [rclcpp]: signal_handler(SIGINT/SIGTERM)

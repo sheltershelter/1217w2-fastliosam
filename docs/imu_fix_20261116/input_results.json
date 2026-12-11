@@ -1,0 +1,45 @@
+[
+  {
+    "name": "IMU_level_specific_force_matches_LeGO",
+    "passed": true,
+    "blocking": true,
+    "detail": "level roll=pitch=0, input body_z=-9.81: output z=9.81; LeGO residual=0.0 m/s^2"
+  },
+  {
+    "name": "IMU_yaw_average_across_wrap",
+    "passed": true,
+    "blocking": true,
+    "detail": "179 and -179 degree inputs -> -180.0 degree output"
+  },
+  {
+    "name": "recorded_bag_can_feed_current_postprocessor",
+    "passed": true,
+    "blocking": true,
+    "bag": "record_20261113_174623",
+    "sys_state_messages": 664,
+    "status_messages": 973,
+    "generated_odom": 661,
+    "generated_imu": 661,
+    "last_preparing_reason": "未收到近期MSG_STATUS航向初始化标志（位2）"
+  },
+  {
+    "name": "recorded_bag_can_feed_current_postprocessor",
+    "passed": false,
+    "blocking": true,
+    "bag": "record_20261116_110053",
+    "sys_state_messages": 0,
+    "status_messages": 132,
+    "generated_odom": 0,
+    "generated_imu": 0,
+    "last_preparing_reason": ""
+  },
+  {
+    "name": "saved_GNSS_map_pairs_consistency",
+    "passed": false,
+    "blocking": true,
+    "map": "2026-11-16_09-47-57.pcd",
+    "max_residual_m": 1.3654267579368478,
+    "rms_residual_m": 1.1046478973810379,
+    "detail": "0.3 m is the provisional test-plan maximum tracking error, not a certified localization tolerance."
+  }
+]

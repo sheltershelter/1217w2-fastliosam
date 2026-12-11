@@ -1,0 +1,6 @@
+serial_unpack:
+  ros__parameters:
+    inclinometer:
+      port: /dev/ttyUSB0
+      baudrate: 115200
+      timeout: 2000

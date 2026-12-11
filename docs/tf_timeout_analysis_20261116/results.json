@@ -1,0 +1,241 @@
+{
+  "evidence_kind": "Archived field logs; NDT callback ENTRY timestamps, not completion times",
+  "window_start": "2026-11-16T17:42:37.000+08:00",
+  "window_end": "2026-11-16T17:43:02.000+08:00",
+  "whole_log_ndt": {
+    "count": 632,
+    "first": "2026-11-16T17:39:51.066+08:00",
+    "last": "2026-11-16T17:43:25.207+08:00",
+    "rate_hz": 2.9466618842803576,
+    "median_entry_gap_sec": 0.20008134841918945,
+    "max_entry_gap_sec": 3.5833563804626465,
+    "gaps_ge_0_8_sec": 59
+  },
+  "drive_window_ndt": {
+    "count": 82,
+    "first": "2026-11-16T17:42:37.086+08:00",
+    "last": "2026-11-16T17:43:01.087+08:00",
+    "rate_hz": 3.3747891580162968,
+    "median_entry_gap_sec": 0.20131254196166992,
+    "max_entry_gap_sec": 1.2074997425079346,
+    "gaps_ge_0_8_sec": 5
+  },
+  "stale_events": [
+    {
+      "time": "2026-11-16T17:42:38.646+08:00",
+      "local_planning_line": 1700,
+      "map_age_sec": 1.04,
+      "odom_age_sec": 0.006,
+      "tf_age_sec": 1.04,
+      "inferred_last_scan_stamp_approx": "2026-11-16T17:42:37.606+08:00",
+      "last_ndt_entry": "2026-11-16T17:42:37.800+08:00",
+      "last_ndt_entry_line": 493,
+      "next_ndt_entry": "2026-11-16T17:42:38.692+08:00",
+      "next_ndt_entry_line": 494,
+      "nearby_velocity_log_samples": [
+        {
+          "time": "2026-11-16T17:42:38.475+08:00",
+          "linear": 0.135,
+          "angular": 0.036,
+          "line": 606
+        },
+        {
+          "time": "2026-11-16T17:42:38.775+08:00",
+          "linear": 0.005,
+          "angular": 0.015,
+          "line": 607
+        },
+        {
+          "time": "2026-11-16T17:42:39.075+08:00",
+          "linear": 0.035,
+          "angular": 0.033,
+          "line": 608
+        },
+        {
+          "time": "2026-11-16T17:42:39.325+08:00",
+          "linear": 0.06,
+          "angular": 0.033,
+          "line": 609
+        }
+      ]
+    },
+    {
+      "time": "2026-11-16T17:42:40.746+08:00",
+      "local_planning_line": 1706,
+      "map_age_sec": 1.042,
+      "odom_age_sec": 0.021,
+      "tf_age_sec": 1.042,
+      "inferred_last_scan_stamp_approx": "2026-11-16T17:42:39.704+08:00",
+      "last_ndt_entry": "2026-11-16T17:42:40.745+08:00",
+      "last_ndt_entry_line": 499,
+      "next_ndt_entry": "2026-11-16T17:42:40.850+08:00",
+      "next_ndt_entry_line": 500,
+      "nearby_velocity_log_samples": [
+        {
+          "time": "2026-11-16T17:42:40.475+08:00",
+          "linear": 0.175,
+          "angular": 0.036,
+          "line": 613
+        },
+        {
+          "time": "2026-11-16T17:42:40.775+08:00",
+          "linear": 0.0,
+          "angular": 0.0,
+          "line": 614
+        },
+        {
+          "time": "2026-11-16T17:42:41.025+08:00",
+          "linear": 0.02,
+          "angular": 0.033,
+          "line": 615
+        },
+        {
+          "time": "2026-11-16T17:42:41.325+08:00",
+          "linear": 0.05,
+          "angular": 0.033,
+          "line": 616
+        }
+      ]
+    },
+    {
+      "time": "2026-11-16T17:42:46.946+08:00",
+      "local_planning_line": 1725,
+      "map_age_sec": 1.038,
+      "odom_age_sec": 0.001,
+      "tf_age_sec": 1.038,
+      "inferred_last_scan_stamp_approx": "2026-11-16T17:42:45.908+08:00",
+      "last_ndt_entry": "2026-11-16T17:42:46.094+08:00",
+      "last_ndt_entry_line": 521,
+      "next_ndt_entry": "2026-11-16T17:42:47.194+08:00",
+      "next_ndt_entry_line": 522,
+      "nearby_velocity_log_samples": [
+        {
+          "time": "2026-11-16T17:42:46.875+08:00",
+          "linear": 0.2,
+          "angular": 0.025,
+          "line": 636
+        },
+        {
+          "time": "2026-11-16T17:42:47.175+08:00",
+          "linear": 0.0,
+          "angular": 0.0,
+          "line": 637
+        },
+        {
+          "time": "2026-11-16T17:42:47.425+08:00",
+          "linear": 0.02,
+          "angular": 0.02,
+          "line": 638
+        }
+      ]
+    },
+    {
+      "time": "2026-11-16T17:42:49.046+08:00",
+      "local_planning_line": 1731,
+      "map_age_sec": 1.042,
+      "odom_age_sec": 0.041,
+      "tf_age_sec": 1.042,
+      "inferred_last_scan_stamp_approx": "2026-11-16T17:42:48.004+08:00",
+      "last_ndt_entry": "2026-11-16T17:42:48.192+08:00",
+      "last_ndt_entry_line": 524,
+      "next_ndt_entry": "2026-11-16T17:42:49.085+08:00",
+      "next_ndt_entry_line": 525,
+      "nearby_velocity_log_samples": [
+        {
+          "time": "2026-11-16T17:42:48.875+08:00",
+          "linear": 0.165,
+          "angular": 0.021,
+          "line": 643
+        },
+        {
+          "time": "2026-11-16T17:42:49.175+08:00",
+          "linear": 0.005,
+          "angular": 0.015,
+          "line": 644
+        },
+        {
+          "time": "2026-11-16T17:42:49.475+08:00",
+          "linear": 0.035,
+          "angular": 0.027,
+          "line": 645
+        }
+      ]
+    },
+    {
+      "time": "2026-11-16T17:42:57.246+08:00",
+      "local_planning_line": 1756,
+      "map_age_sec": 1.043,
+      "odom_age_sec": 0.004,
+      "tf_age_sec": 1.043,
+      "inferred_last_scan_stamp_approx": "2026-11-16T17:42:56.203+08:00",
+      "last_ndt_entry": "2026-11-16T17:42:56.393+08:00",
+      "last_ndt_entry_line": 557,
+      "next_ndt_entry": "2026-11-16T17:42:57.601+08:00",
+      "next_ndt_entry_line": 558,
+      "nearby_velocity_log_samples": [
+        {
+          "time": "2026-11-16T17:42:56.975+08:00",
+          "linear": 0.2,
+          "angular": -0.005,
+          "line": 672
+        },
+        {
+          "time": "2026-11-16T17:42:57.275+08:00",
+          "linear": 0.0,
+          "angular": 0.0,
+          "line": 673
+        },
+        {
+          "time": "2026-11-16T17:42:57.525+08:00",
+          "linear": 0.0,
+          "angular": 0.0,
+          "line": 674
+        },
+        {
+          "time": "2026-11-16T17:42:57.825+08:00",
+          "linear": 0.02,
+          "angular": 0.06,
+          "line": 675
+        }
+      ]
+    },
+    {
+      "time": "2026-11-16T17:43:01.946+08:00",
+      "local_planning_line": 1772,
+      "map_age_sec": 1.038,
+      "odom_age_sec": 0.012,
+      "tf_age_sec": 1.038,
+      "inferred_last_scan_stamp_approx": "2026-11-16T17:43:00.908+08:00",
+      "last_ndt_entry": "2026-11-16T17:43:01.087+08:00",
+      "last_ndt_entry_line": 572,
+      "next_ndt_entry": "2026-11-16T17:43:02.502+08:00",
+      "next_ndt_entry_line": 573,
+      "nearby_velocity_log_samples": [
+        {
+          "time": "2026-11-16T17:43:01.775+08:00",
+          "linear": 0.2,
+          "angular": 0.059,
+          "line": 689
+        },
+        {
+          "time": "2026-11-16T17:43:02.075+08:00",
+          "linear": 0.0,
+          "angular": 0.0,
+          "line": 690
+        },
+        {
+          "time": "2026-11-16T17:43:02.375+08:00",
+          "linear": 0.0,
+          "angular": 0.0,
+          "line": 691
+        },
+        {
+          "time": "2026-11-16T17:43:02.625+08:00",
+          "linear": 0.0,
+          "angular": 0.0,
+          "line": 692
+        }
+      ]
+    }
+  ]
+}

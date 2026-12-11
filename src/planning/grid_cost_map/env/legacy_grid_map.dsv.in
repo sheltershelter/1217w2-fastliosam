@@ -1,0 +1,4 @@
+prepend-non-duplicate;AMENT_PREFIX_PATH;@LEGACY_GRID_PREFIX@
+prepend-non-duplicate;CMAKE_PREFIX_PATH;@LEGACY_GRID_PREFIX@
+prepend-non-duplicate;LD_LIBRARY_PATH;@LEGACY_GRID_PREFIX@/lib
+prepend-non-duplicate;PYTHONPATH;@LEGACY_GRID_PREFIX@/local/lib/python3.10/dist-packages

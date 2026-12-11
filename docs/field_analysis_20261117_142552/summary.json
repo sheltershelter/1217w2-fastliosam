@@ -1,0 +1,404 @@
+{
+  "bag": "/home/shelter/ros2_ws/bags/navigation_20261117_142552",
+  "bag_start": "2026-11-17T14:25:53.218+08:00",
+  "bag_end": "2026-11-17T14:30:47.065+08:00",
+  "missions": [
+    {
+      "index": 1,
+      "goal_time": "2026-11-17T14:26:05.001+08:00",
+      "goal_xy": [
+        24.283435821533203,
+        13.203001022338867
+      ],
+      "lo": 1794896768.649645,
+      "hi": 1794896860.037133,
+      "start": "2026-11-17T14:26:08.649+08:00",
+      "end": "2026-11-17T14:27:40.037+08:00",
+      "duration_sec": 91.38748788833618,
+      "blocked_episode_count": 25,
+      "blocked_duration_sec": 13.841064214706421,
+      "first_tracking_reason_counts": {
+        "BLOCKED: trajectory missing or stale": 17,
+        "BLOCKED: odometry is stale": 8
+      },
+      "tracking_state_duration_sec": {
+        "BLOCKED: trajectory missing or stale": 6.238367080688477,
+        "TRACKING: ": 77.54642367362976,
+        "BLOCKED: map -> veh TF is stale": 0.29849886894226074,
+        "BLOCKED: odometry is stale": 7.304198265075684
+      }
+    },
+    {
+      "index": 2,
+      "goal_time": "2026-11-17T14:28:24.980+08:00",
+      "goal_xy": [
+        26.08651351928711,
+        -6.09954309463501
+      ],
+      "lo": 1794896905.2497146,
+      "hi": 1794897031.1367676,
+      "start": "2026-11-17T14:28:25.249+08:00",
+      "end": "2026-11-17T14:30:31.136+08:00",
+      "duration_sec": 125.8870530128479,
+      "blocked_episode_count": 81,
+      "blocked_duration_sec": 12.304984092712402,
+      "first_tracking_reason_counts": {
+        "BLOCKED: odometry is stale": 27,
+        "BLOCKED: trajectory missing or stale": 54
+      },
+      "tracking_state_duration_sec": {
+        "BLOCKED: trajectory missing or stale": 8.606008768081665,
+        "TRACKING: ": 113.5820689201355,
+        "BLOCKED: map -> veh TF is stale": 0.7002716064453125,
+        "BLOCKED: odometry is stale": 2.998703718185425
+      }
+    }
+  ],
+  "total_motion_window_sec": 217.27454090118408,
+  "blocked_episode_count": 106,
+  "blocked_duration_sec": 26.146048307418823,
+  "first_tracking_reason_counts": {
+    "BLOCKED: trajectory missing or stale": 71,
+    "BLOCKED: odometry is stale": 35
+  },
+  "onset_classification_counts": {
+    "Local map timeout (empty trajectory + scan age > 1 s)": 13,
+    "Odometry timeout (local planner reported)": 41,
+    "Odometry timeout (controller reported)": 35,
+    "Trajectory invalid; exact consumer input unavailable": 17
+  },
+  "command_mean_mps": 0.19985041215406915,
+  "feedback_mean_mps": 0.1956217211228716,
+  "command_max_mps": 0.5,
+  "command_fraction_at_least_0_45": 0.24078341013824886,
+  "driver_states_during_motion_windows": {
+    "ACTIVE": 1888,
+    "PARKED": 264,
+    "WAITING_INPUTS": 20,
+    "STATUS_TIMEOUT": 1
+  },
+  "waiting_input_reset_reasons": {
+    "BRAKE_REQUESTED": 19,
+    "STATUS_TIMEOUT": 1
+  },
+  "status_timeout_samples_all": [
+    {
+      "time": "2026-11-17T14:28:09.449+08:00",
+      "during_motion": false,
+      "age": 0.3161206999998285,
+      "interval": 0.1999289300001692,
+      "max_interval": 1.0599825019999116
+    },
+    {
+      "time": "2026-11-17T14:29:29.949+08:00",
+      "during_motion": true,
+      "age": 0.3362195029999384,
+      "interval": 0.21983794100015075,
+      "max_interval": 1.0599825019999116
+    }
+  ],
+  "command_timeout_samples": 0,
+  "brake_timeout_samples": 0,
+  "topic_timing": {
+    "/cmd_vel": {
+      "count": 5871,
+      "recorded_rate_hz": 19.98155322899987,
+      "receipt_gap_sec": {
+        "median": 0.05002641677856445,
+        "p95": 0.05221850872039795,
+        "max": 0.0714271068572998
+      },
+      "gaps_gt_1_sec": 0
+    },
+    "/brake": {
+      "count": 5872,
+      "recorded_rate_hz": 19.981925422031996,
+      "receipt_gap_sec": {
+        "median": 0.050025224685668945,
+        "p95": 0.052321553230285645,
+        "max": 0.07119488716125488
+      },
+      "gaps_gt_1_sec": 0
+    },
+    "/chassis/measured_twist": {
+      "count": 2939,
+      "recorded_rate_hz": 10.000002387432358,
+      "receipt_gap_sec": {
+        "median": 0.09999728202819824,
+        "p95": 0.10213897228240967,
+        "max": 0.10843634605407715
+      },
+      "gaps_gt_1_sec": 0,
+      "receipt_scan_age_sec": {
+        "median": 0.00014829635620117188,
+        "p95": 0.0013320922851562497,
+        "max": 0.005616426467895508
+      }
+    },
+    "/rslidar_points_fairy": {
+      "count": 1685,
+      "recorded_rate_hz": 5.7558061484641625,
+      "receipt_gap_sec": {
+        "median": 0.10093343257904053,
+        "p95": 0.4023698568344116,
+        "max": 1.300565242767334
+      },
+      "gaps_gt_1_sec": 4,
+      "receipt_scan_age_sec": {
+        "median": 0.1020960807800293,
+        "p95": 0.10635228157043457,
+        "max": 0.12080788612365723
+      }
+    },
+    "/all_lidars_preprocessed_ros": {
+      "count": 1341,
+      "recorded_rate_hz": 4.580205894522075,
+      "receipt_gap_sec": {
+        "median": 0.13895440101623535,
+        "p95": 0.583298909664154,
+        "max": 1.6996586322784424
+      },
+      "gaps_gt_1_sec": 11,
+      "receipt_scan_age_sec": {
+        "median": 0.17526483535766602,
+        "p95": 0.2140648365020752,
+        "max": 0.302767276763916
+      }
+    },
+    "/ndt_out/ndt_pose": {
+      "count": 1331,
+      "recorded_rate_hz": 4.534611926828789,
+      "receipt_gap_sec": {
+        "median": 0.15835797786712646,
+        "p95": 0.5837276101112365,
+        "max": 1.6732113361358643
+      },
+      "gaps_gt_1_sec": 9,
+      "receipt_scan_age_sec": {
+        "median": 0.2077655792236328,
+        "p95": 0.2815760374069214,
+        "max": 0.40922999382019043
+      }
+    },
+    "/grid_cost_map/local_occupancy_grid_map": {
+      "count": 1325,
+      "recorded_rate_hz": 4.5132268239060105,
+      "receipt_gap_sec": {
+        "median": 0.14672505855560303,
+        "p95": 0.5838755011558532,
+        "max": 2.4898908138275146
+      },
+      "gaps_gt_1_sec": 10,
+      "receipt_scan_age_sec": {
+        "median": 0.191178560256958,
+        "p95": 0.23414239883422852,
+        "max": 0.3323953151702881
+      }
+    },
+    "/odom_by_imu_gnss": {
+      "count": 16043,
+      "recorded_rate_hz": 54.79037349493104,
+      "receipt_gap_sec": {
+        "median": 0.015743136405944824,
+        "p95": 0.037438476085662836,
+        "max": 1.0157082080841064
+      },
+      "gaps_gt_1_sec": 2,
+      "receipt_scan_age_sec": {
+        "median": 0.0013856887817382812,
+        "p95": 0.00496983528137207,
+        "max": 0.04192686080932617
+      }
+    }
+  },
+  "matched_stage_delays": {
+    "/rslidar_points_fairy -> /all_lidars_preprocessed_ros": {
+      "matched": 839,
+      "downstream_total": 1341,
+      "recorded_receive_difference_sec": {
+        "median": 0.06084752082824707,
+        "p95": 0.10394368171691891,
+        "max": 0.19943928718566895
+      },
+      "negative_difference_count": 0
+    },
+    "/all_lidars_preprocessed_ros -> /ndt_out/ndt_pose": {
+      "matched": 1287,
+      "downstream_total": 1331,
+      "recorded_receive_difference_sec": {
+        "median": 0.025690078735351562,
+        "p95": 0.0739907741546631,
+        "max": 0.20875930786132812
+      },
+      "negative_difference_count": 0
+    },
+    "/all_lidars_preprocessed_ros -> /grid_cost_map/local_occupancy_grid_map": {
+      "matched": 1283,
+      "downstream_total": 1325,
+      "recorded_receive_difference_sec": {
+        "median": 0.013395547866821289,
+        "p95": 0.026187062263488735,
+        "max": 0.059628963470458984
+      },
+      "negative_difference_count": 0
+    }
+  },
+  "local_planner_warning_count_during_motion": 63,
+  "consumer_odom_lag_over_recorder_sec": {
+    "median": 0.48902278327941895,
+    "p95": 0.5718909967422485,
+    "max": 1.3655946140289306
+  },
+  "warnings_consumer_odom_older_than_recorder_by_0_15_sec": 61,
+  "heading_bit_false_intervals": [
+    {
+      "start": "2026-11-17T14:26:53.326+08:00",
+      "end": "2026-11-17T14:26:53.624+08:00",
+      "lo": 1794896813.3266277,
+      "hi": 1794896813.6241438,
+      "duration_sec": 0.2975161075592041
+    },
+    {
+      "start": "2026-11-17T14:26:53.732+08:00",
+      "end": "2026-11-17T14:26:54.532+08:00",
+      "lo": 1794896813.7326772,
+      "hi": 1794896814.532551,
+      "duration_sec": 0.7998738288879395
+    },
+    {
+      "start": "2026-11-17T14:26:56.431+08:00",
+      "end": "2026-11-17T14:26:57.420+08:00",
+      "lo": 1794896816.431964,
+      "hi": 1794896817.4207757,
+      "duration_sec": 0.988811731338501
+    },
+    {
+      "start": "2026-11-17T14:26:59.537+08:00",
+      "end": "2026-11-17T14:26:59.621+08:00",
+      "lo": 1794896819.5376155,
+      "hi": 1794896819.6214309,
+      "duration_sec": 0.08381533622741699
+    },
+    {
+      "start": "2026-11-17T14:27:00.229+08:00",
+      "end": "2026-11-17T14:27:00.719+08:00",
+      "lo": 1794896820.2299144,
+      "hi": 1794896820.7196102,
+      "duration_sec": 0.48969578742980957
+    },
+    {
+      "start": "2026-11-17T14:27:04.732+08:00",
+      "end": "2026-11-17T14:27:04.938+08:00",
+      "lo": 1794896824.7329967,
+      "hi": 1794896824.9382632,
+      "duration_sec": 0.20526647567749023
+    },
+    {
+      "start": "2026-11-17T14:27:05.124+08:00",
+      "end": "2026-11-17T14:27:05.919+08:00",
+      "lo": 1794896825.1245866,
+      "hi": 1794896825.9191577,
+      "duration_sec": 0.7945711612701416
+    },
+    {
+      "start": "2026-11-17T14:27:08.828+08:00",
+      "end": "2026-11-17T14:27:09.223+08:00",
+      "lo": 1794896828.8281405,
+      "hi": 1794896829.223767,
+      "duration_sec": 0.3956265449523926
+    },
+    {
+      "start": "2026-11-17T14:27:11.121+08:00",
+      "end": "2026-11-17T14:27:11.530+08:00",
+      "lo": 1794896831.1219664,
+      "hi": 1794896831.530411,
+      "duration_sec": 0.4084446430206299
+    },
+    {
+      "start": "2026-11-17T14:27:15.421+08:00",
+      "end": "2026-11-17T14:27:15.922+08:00",
+      "lo": 1794896835.4211829,
+      "hi": 1794896835.9224265,
+      "duration_sec": 0.5012435913085938
+    },
+    {
+      "start": "2026-11-17T14:27:18.119+08:00",
+      "end": "2026-11-17T14:27:18.718+08:00",
+      "lo": 1794896838.1193619,
+      "hi": 1794896838.7189026,
+      "duration_sec": 0.5995407104492188
+    },
+    {
+      "start": "2026-11-17T14:27:18.836+08:00",
+      "end": "2026-11-17T14:27:19.330+08:00",
+      "lo": 1794896838.8365767,
+      "hi": 1794896839.330116,
+      "duration_sec": 0.49353933334350586
+    },
+    {
+      "start": "2026-11-17T14:27:21.721+08:00",
+      "end": "2026-11-17T14:27:22.134+08:00",
+      "lo": 1794896841.7214684,
+      "hi": 1794896842.134195,
+      "duration_sec": 0.41272664070129395
+    },
+    {
+      "start": "2026-11-17T14:27:22.221+08:00",
+      "end": "2026-11-17T14:27:22.724+08:00",
+      "lo": 1794896842.2213652,
+      "hi": 1794896842.7245727,
+      "duration_sec": 0.5032074451446533
+    },
+    {
+      "start": "2026-11-17T14:27:25.531+08:00",
+      "end": "2026-11-17T14:27:26.526+08:00",
+      "lo": 1794896845.5311096,
+      "hi": 1794896846.526296,
+      "duration_sec": 0.9951863288879395
+    },
+    {
+      "start": "2026-11-17T14:27:30.533+08:00",
+      "end": "2026-11-17T14:27:31.026+08:00",
+      "lo": 1794896850.5332332,
+      "hi": 1794896851.026595,
+      "duration_sec": 0.4933619499206543
+    }
+  ],
+  "heading_bit_false_total_sec": 8.462427616119385,
+  "preprocess_sampled_log_count": 277,
+  "preprocess_sampled_metrics_ms": {
+    "input_age": {
+      "median": 111.2,
+      "p95": 122.73999999999998,
+      "max": 183.3
+    },
+    "callback_gap": {
+      "median": 100.4,
+      "p95": 114.02,
+      "max": 134.9
+    },
+    "total": {
+      "median": 72.5,
+      "p95": 100.88,
+      "max": 149.4
+    },
+    "publish": {
+      "median": 0.6,
+      "p95": 1.2,
+      "max": 13.0
+    }
+  },
+  "preprocess_sampled_stamps_found_downstream": {
+    "/all_lidars_preprocessed_ros": 131,
+    "/ndt_out/ndt_pose": 129,
+    "/grid_cost_map/local_occupancy_grid_map": 130
+  },
+  "limitations": [
+    "Recorder receipt time is not each consumer callback time. Consumer freshness warnings are retained separately.",
+    "Large point clouds recorded best-effort can be absent from bag. Counts do not establish physical LiDAR frame loss.",
+    "ROS logs instrument preprocessing only once per second; they do not measure every frame.",
+    "Unclassified trajectory failures lack exact per-cycle consumer freshness telemetry; do not force all into map timeout.",
+    "Stage receive differences include transport, recorder scheduling and processing; they are not direct CPU timings.",
+    "No CPU/network/UDP-loss telemetry was recorded; exact middleware or resource bottleneck remains unproven."
+  ]
+}

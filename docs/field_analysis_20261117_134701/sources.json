@@ -1,0 +1,18 @@
+{
+  "bag_files": [
+    {
+      "path": "/home/shelter/ros2_ws/bags/navigation_20261117_134701/navigation_20261117_134701_0.db3",
+      "size_bytes": 1074216960,
+      "message_count": 140298
+    },
+    {
+      "path": "/home/shelter/ros2_ws/bags/navigation_20261117_134701/navigation_20261117_134701_1.db3",
+      "size_bytes": 290545664,
+      "message_count": 39432
+    }
+  ],
+  "metadata_sha256": "7a6301de7139968b6076a436b4f9951e85c06b8853174b07c0cff96f316d76e2",
+  "context_manifest": "/home/shelter/ros2_ws/bags/navigation_20261117_134701_context/manifest.json",
+  "analysis_read_only": true,
+  "validation": "SQL counts match metadata; event counts and durations agree with CSV."
+}

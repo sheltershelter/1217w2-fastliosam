@@ -1,0 +1,38 @@
+[INFO] [1794896609.504622584] [deta100_process]: Reading DETA100 status/data from /ins/raw; requiring GNSS fix type 6 and a recent MSG_STATUS heading-initialized flag
+[WARN] [1794896609.504891579] [deta100_process]: 惯导正在准备中，后处理尚未输出，SLAM静态点云地图暂不可用：等待 /ins/raw 原始报文
+[WARN] [1794896609.518507634] [deta100_process]: 惯导正在准备中，后处理尚未输出，SLAM静态点云地图暂不可用：未收到近期MSG_STATUS航向初始化标志（位2）
+[INFO] [1794896609.521623664] [deta100_process]: 惯导后处理已开始输出 /odom_by_imu_gnss、/imu/raw_data 和 /gnss；惯导数据已就绪，可用于SLAM建图
+[WARN] [1794896669.591875943] [deta100_process]: 惯导正在准备中，后处理尚未输出，SLAM静态点云地图暂不可用：未收到近期MSG_STATUS航向初始化标志（位2）
+[INFO] [1794896669.603079593] [deta100_process]: 惯导后处理已开始输出 /odom_by_imu_gnss、/imu/raw_data 和 /gnss；惯导数据已就绪，可用于SLAM建图
+[WARN] [1794896813.343880224] [deta100_process]: 惯导正在准备中，后处理尚未输出，SLAM静态点云地图暂不可用：MSG_STATUS.Filter_status 位2=0：航向尚未初始化
+[INFO] [1794896813.634258718] [deta100_process]: 惯导后处理已开始输出 /odom_by_imu_gnss、/imu/raw_data 和 /gnss；惯导数据已就绪，可用于SLAM建图
+[WARN] [1794896813.748197340] [deta100_process]: 惯导正在准备中，后处理尚未输出，SLAM静态点云地图暂不可用：MSG_STATUS.Filter_status 位2=0：航向尚未初始化
+[INFO] [1794896814.546838631] [deta100_process]: 惯导后处理已开始输出 /odom_by_imu_gnss、/imu/raw_data 和 /gnss；惯导数据已就绪，可用于SLAM建图
+[WARN] [1794896816.444556301] [deta100_process]: 惯导正在准备中，后处理尚未输出，SLAM静态点云地图暂不可用：MSG_STATUS.Filter_status 位2=0：航向尚未初始化
+[INFO] [1794896817.432116505] [deta100_process]: 惯导后处理已开始输出 /odom_by_imu_gnss、/imu/raw_data 和 /gnss；惯导数据已就绪，可用于SLAM建图
+[WARN] [1794896819.551524470] [deta100_process]: 惯导正在准备中，后处理尚未输出，SLAM静态点云地图暂不可用：MSG_STATUS.Filter_status 位2=0：航向尚未初始化
+[INFO] [1794896819.637271727] [deta100_process]: 惯导后处理已开始输出 /odom_by_imu_gnss、/imu/raw_data 和 /gnss；惯导数据已就绪，可用于SLAM建图
+[WARN] [1794896820.246167363] [deta100_process]: 惯导正在准备中，后处理尚未输出，SLAM静态点云地图暂不可用：MSG_STATUS.Filter_status 位2=0：航向尚未初始化
+[INFO] [1794896820.734156218] [deta100_process]: 惯导后处理已开始输出 /odom_by_imu_gnss、/imu/raw_data 和 /gnss；惯导数据已就绪，可用于SLAM建图
+[WARN] [1794896824.773306829] [deta100_process]: 惯导正在准备中，后处理尚未输出，SLAM静态点云地图暂不可用：MSG_STATUS.Filter_status 位2=0：航向尚未初始化
+[INFO] [1794896824.949557374] [deta100_process]: 惯导后处理已开始输出 /odom_by_imu_gnss、/imu/raw_data 和 /gnss；惯导数据已就绪，可用于SLAM建图
+[WARN] [1794896825.141205481] [deta100_process]: 惯导正在准备中，后处理尚未输出，SLAM静态点云地图暂不可用：MSG_STATUS.Filter_status 位2=0：航向尚未初始化
+[INFO] [1794896825.937817921] [deta100_process]: 惯导后处理已开始输出 /odom_by_imu_gnss、/imu/raw_data 和 /gnss；惯导数据已就绪，可用于SLAM建图
+[WARN] [1794896828.850222182] [deta100_process]: 惯导正在准备中，后处理尚未输出，SLAM静态点云地图暂不可用：MSG_STATUS.Filter_status 位2=0：航向尚未初始化
+[INFO] [1794896829.245999836] [deta100_process]: 惯导后处理已开始输出 /odom_by_imu_gnss、/imu/raw_data 和 /gnss；惯导数据已就绪，可用于SLAM建图
+[WARN] [1794896831.143242720] [deta100_process]: 惯导正在准备中，后处理尚未输出，SLAM静态点云地图暂不可用：MSG_STATUS.Filter_status 位2=0：航向尚未初始化
+[INFO] [1794896831.549804369] [deta100_process]: 惯导后处理已开始输出 /odom_by_imu_gnss、/imu/raw_data 和 /gnss；惯导数据已就绪，可用于SLAM建图
+[WARN] [1794896835.435111490] [deta100_process]: 惯导正在准备中，后处理尚未输出，SLAM静态点云地图暂不可用：MSG_STATUS.Filter_status 位2=0：航向尚未初始化
+[INFO] [1794896835.942217188] [deta100_process]: 惯导后处理已开始输出 /odom_by_imu_gnss、/imu/raw_data 和 /gnss；惯导数据已就绪，可用于SLAM建图
+[WARN] [1794896838.128100170] [deta100_process]: 惯导正在准备中，后处理尚未输出，SLAM静态点云地图暂不可用：MSG_STATUS.Filter_status 位2=0：航向尚未初始化
+[INFO] [1794896838.736865956] [deta100_process]: 惯导后处理已开始输出 /odom_by_imu_gnss、/imu/raw_data 和 /gnss；惯导数据已就绪，可用于SLAM建图
+[WARN] [1794896838.870282984] [deta100_process]: 惯导正在准备中，后处理尚未输出，SLAM静态点云地图暂不可用：MSG_STATUS.Filter_status 位2=0：航向尚未初始化
+[INFO] [1794896839.344222102] [deta100_process]: 惯导后处理已开始输出 /odom_by_imu_gnss、/imu/raw_data 和 /gnss；惯导数据已就绪，可用于SLAM建图
+[WARN] [1794896841.738087463] [deta100_process]: 惯导正在准备中，后处理尚未输出，SLAM静态点云地图暂不可用：MSG_STATUS.Filter_status 位2=0：航向尚未初始化
+[INFO] [1794896842.174179905] [deta100_process]: 惯导后处理已开始输出 /odom_by_imu_gnss、/imu/raw_data 和 /gnss；惯导数据已就绪，可用于SLAM建图
+[WARN] [1794896842.242498037] [deta100_process]: 惯导正在准备中，后处理尚未输出，SLAM静态点云地图暂不可用：MSG_STATUS.Filter_status 位2=0：航向尚未初始化
+[INFO] [1794896842.748701643] [deta100_process]: 惯导后处理已开始输出 /odom_by_imu_gnss、/imu/raw_data 和 /gnss；惯导数据已就绪，可用于SLAM建图
+[WARN] [1794896845.549893587] [deta100_process]: 惯导正在准备中，后处理尚未输出，SLAM静态点云地图暂不可用：MSG_STATUS.Filter_status 位2=0：航向尚未初始化
+[INFO] [1794896846.547914932] [deta100_process]: 惯导后处理已开始输出 /odom_by_imu_gnss、/imu/raw_data 和 /gnss；惯导数据已就绪，可用于SLAM建图
+[WARN] [1794896850.543741520] [deta100_process]: 惯导正在准备中，后处理尚未输出，SLAM静态点云地图暂不可用：MSG_STATUS.Filter_status 位2=0：航向尚未初始化
+[INFO] [1794896851.045243127] [deta100_process]: 惯导后处理已开始输出 /odom_by_imu_gnss、/imu/raw_data 和 /gnss；惯导数据已就绪，可用于SLAM建图

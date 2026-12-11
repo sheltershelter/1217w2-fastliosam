@@ -1,0 +1,41 @@
+{
+  "method": "Recalculate only the ground dilation mask from identical W2 obstacle labels, using the exact 0.4 m C++ binning and 200x200 grid. Check every default-1 ground partition against the captured data; compare dilation 0. Frozen-scene control also ran the actual executable with only the dilation parameter changed. No independent moving-object point labels.",
+  "runs": [
+    {
+      "run": "1059",
+      "frames": 1845,
+      "real_ground_inputs": 3888033,
+      "real_dropped_at_1": 818604,
+      "real_dropped_at_0": 255549,
+      "real_dropped_pct_at_1": 21.054450926728244,
+      "real_dropped_pct_at_0": 6.572706558817788,
+      "frozen_p95_ground_at_1": 1.1213114754098361,
+      "frozen_p95_ground_at_0": 0.0,
+      "frozen_p95_nonground_both": 0.6437852414807556
+    },
+    {
+      "run": "1110",
+      "frames": 1731,
+      "real_ground_inputs": 3888218,
+      "real_dropped_at_1": 861630,
+      "real_dropped_at_0": 273310,
+      "real_dropped_pct_at_1": 22.160022920525545,
+      "real_dropped_pct_at_0": 7.029184063239253,
+      "frozen_p95_ground_at_1": 2.521306818181819,
+      "frozen_p95_ground_at_0": 0.07102272727272728,
+      "frozen_p95_nonground_both": 0.7092305375696433
+    },
+    {
+      "run": "1118",
+      "frames": 1754,
+      "real_ground_inputs": 3759265,
+      "real_dropped_at_1": 894859,
+      "real_dropped_at_0": 278714,
+      "real_dropped_pct_at_1": 23.80409468340221,
+      "real_dropped_pct_at_0": 7.414055673116953,
+      "frozen_p95_ground_at_1": 4.239414532148458,
+      "frozen_p95_ground_at_0": 0.7841087297438578,
+      "frozen_p95_nonground_both": 3.0670742257338954
+    }
+  ]
+}

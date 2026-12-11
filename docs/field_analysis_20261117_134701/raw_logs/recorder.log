@@ -1,0 +1,54 @@
+[INFO] [1794894421.445629295] [rosbag2_recorder]: Press SPACE for pausing/resuming
+[INFO] [1794894421.447884806] [rosbag2_storage]: Opened database '/home/shelter/ros2_ws/bags/navigation_20261117_134701/navigation_20261117_134701_0.db3' for READ_WRITE.
+[INFO] [1794894421.449224562] [rosbag2_recorder]: Listening for topics...
+[INFO] [1794894421.449238059] [rosbag2_recorder]: Event publisher thread: Starting
+[INFO] [1794894421.451194997] [rosbag2_recorder]: Overriding subscription profile for /tracking/state
+[INFO] [1794894421.451891143] [rosbag2_recorder]: Subscribed to topic '/tracking/state'
+[INFO] [1794894421.452396626] [rosbag2_recorder]: Overriding subscription profile for /tf_static
+[INFO] [1794894421.453487757] [rosbag2_recorder]: Subscribed to topic '/tf_static'
+[INFO] [1794894421.454066209] [rosbag2_recorder]: Subscribed to topic '/tf'
+[INFO] [1794894421.454949504] [rosbag2_recorder]: Subscribed to topic '/pdt_path_in_veh'
+[INFO] [1794894421.455557307] [rosbag2_recorder]: Subscribed to topic '/odom_by_imu_gnss'
+[INFO] [1794894421.456086377] [rosbag2_recorder]: Subscribed to topic '/offset_path_in_veh'
+[INFO] [1794894421.456268020] [rosbag2_recorder]: Overriding subscription profile for /all_lidars_preprocessed_ros
+[INFO] [1794894421.457028177] [rosbag2_recorder]: Subscribed to topic '/all_lidars_preprocessed_ros'
+[INFO] [1794894421.457720733] [rosbag2_recorder]: Subscribed to topic '/initialpose'
+[INFO] [1794894421.458267239] [rosbag2_recorder]: Subscribed to topic '/brake'
+[INFO] [1794894421.460217585] [rosbag2_recorder]: Subscribed to topic '/parameter_events'
+[INFO] [1794894421.460824766] [rosbag2_recorder]: Subscribed to topic '/cmd_vel'
+[INFO] [1794894421.461416830] [rosbag2_recorder]: Subscribed to topic '/offset_path_clusters'
+[INFO] [1794894421.461960405] [rosbag2_recorder]: Subscribed to topic '/ins/raw'
+[INFO] [1794894421.462190041] [rosbag2_recorder]: Overriding subscription profile for /global_laser_cloud_map
+[INFO] [1794894421.462560452] [rosbag2_recorder]: Subscribed to topic '/global_laser_cloud_map'
+[INFO] [1794894421.463152025] [rosbag2_recorder]: Subscribed to topic '/imu/raw_data'
+[INFO] [1794894421.463738246] [rosbag2_recorder]: Subscribed to topic '/move_base_simple/goal'
+[INFO] [1794894421.464021021] [rosbag2_recorder]: Overriding subscription profile for /gnss_origin
+[INFO] [1794894421.464471703] [rosbag2_recorder]: Subscribed to topic '/gnss_origin'
+[INFO] [1794894421.465016359] [rosbag2_recorder]: Subscribed to topic '/gnss'
+[INFO] [1794894421.465735561] [rosbag2_recorder]: Subscribed to topic '/local_path_in_veh'
+[INFO] [1794894421.468691454] [rosbag2_recorder]: Subscribed to topic '/rosout'
+[INFO] [1794894421.469455318] [rosbag2_recorder]: Subscribed to topic '/local_planning/pdt_path_in_map'
+[INFO] [1794894421.470162658] [rosbag2_recorder]: Subscribed to topic '/ndt_out/ndt_pose'
+[INFO] [1794894421.470252153] [rosbag2_recorder]: Recording...
+[INFO] [1794894421.473448101] [rosbag2_recorder]: Overriding subscription profile for /rslidar_points_fairy
+[INFO] [1794894421.474074746] [rosbag2_recorder]: Subscribed to topic '/rslidar_points_fairy'
+[INFO] [1794894422.491312937] [rosbag2_recorder]: Overriding subscription profile for /grid_cost_map/global_occupancy_grid_map
+[INFO] [1794894422.492025680] [rosbag2_recorder]: Subscribed to topic '/grid_cost_map/global_occupancy_grid_map'
+[INFO] [1794894422.493224624] [rosbag2_recorder]: Subscribed to topic '/grid_cost_map/local_grid_map'
+[INFO] [1794894422.493899179] [rosbag2_recorder]: Subscribed to topic '/grid_cost_map/local_occupancy_grid_map'
+[INFO] [1794894422.494937242] [rosbag2_recorder]: Subscribed to topic '/auxiliary_info'
+[INFO] [1794894422.495098495] [rosbag2_recorder]: Overriding subscription profile for /processed_map
+[INFO] [1794894422.495415544] [rosbag2_recorder]: Subscribed to topic '/processed_map'
+[INFO] [1794894422.495929977] [rosbag2_recorder]: Subscribed to topic '/chassis/measured_twist'
+[INFO] [1794894422.496093501] [rosbag2_recorder]: Overriding subscription profile for /grid_cost_map/global_grid_map
+[INFO] [1794894422.496363429] [rosbag2_recorder]: Subscribed to topic '/grid_cost_map/global_grid_map'
+[INFO] [1794894422.496519452] [rosbag2_recorder]: Overriding subscription profile for /chassis/state
+[INFO] [1794894422.496800048] [rosbag2_recorder]: Subscribed to topic '/chassis/state'
+[INFO] [1794894422.496940971] [rosbag2_recorder]: Overriding subscription profile for /global_planning/path
+[INFO] [1794894422.497215047] [rosbag2_recorder]: Subscribed to topic '/global_planning/path'
+[INFO] [1794894422.497227961] [rosbag2_recorder]: All requested topics are subscribed. Stopping discovery...
+[INFO] [1794894554.161027143] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1794894554.161914960] [rosbag2_storage]: Opened database '/home/shelter/ros2_ws/bags/navigation_20261117_134701/navigation_20261117_134701_1.db3' for READ_WRITE.
+[INFO] [1794894595.754406409] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1794894595.761930183] [rosbag2_recorder]: Event publisher thread: Exiting
+[INFO] [1794894595.762067513] [rosbag2_recorder]: Recording stopped

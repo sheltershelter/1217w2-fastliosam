@@ -1,0 +1,78 @@
+{
+  "missions": [
+    {
+      "index": 1,
+      "goal_time": "2026-11-17T14:26:05.001+08:00",
+      "goal_xy": [
+        24.283435821533203,
+        13.203001022338867
+      ],
+      "lo": 1794896768.649645,
+      "hi": 1794896860.037133,
+      "start": "2026-11-17T14:26:08.649+08:00",
+      "end": "2026-11-17T14:27:40.037+08:00",
+      "duration_sec": 91.38748788833618,
+      "blocked_episode_count": 25,
+      "blocked_duration_sec": 13.841064214706421,
+      "first_tracking_reason_counts": {
+        "BLOCKED: trajectory missing or stale": 17,
+        "BLOCKED: odometry is stale": 8
+      },
+      "tracking_state_duration_sec": {
+        "BLOCKED: trajectory missing or stale": 6.238367080688477,
+        "TRACKING: ": 77.54642367362976,
+        "BLOCKED: map -> veh TF is stale": 0.29849886894226074,
+        "BLOCKED: odometry is stale": 7.304198265075684
+      }
+    },
+    {
+      "index": 2,
+      "goal_time": "2026-11-17T14:28:24.980+08:00",
+      "goal_xy": [
+        26.08651351928711,
+        -6.09954309463501
+      ],
+      "lo": 1794896905.2497146,
+      "hi": 1794897031.1367676,
+      "start": "2026-11-17T14:28:25.249+08:00",
+      "end": "2026-11-17T14:30:31.136+08:00",
+      "duration_sec": 125.8870530128479,
+      "blocked_episode_count": 81,
+      "blocked_duration_sec": 12.304984092712402,
+      "first_tracking_reason_counts": {
+        "BLOCKED: odometry is stale": 27,
+        "BLOCKED: trajectory missing or stale": 54
+      },
+      "tracking_state_duration_sec": {
+        "BLOCKED: trajectory missing or stale": 8.606008768081665,
+        "TRACKING: ": 113.5820689201355,
+        "BLOCKED: map -> veh TF is stale": 0.7002716064453125,
+        "BLOCKED: odometry is stale": 2.998703718185425
+      }
+    }
+  ],
+  "blocked_episode_count": 106,
+  "blocked_duration_sec": 26.146048307418823,
+  "first_tracking_reason_counts": {
+    "BLOCKED: trajectory missing or stale": 71,
+    "BLOCKED: odometry is stale": 35
+  },
+  "onset_classification_counts": {
+    "Local map timeout (empty trajectory + scan age > 1 s)": 13,
+    "Odometry timeout (local planner reported)": 41,
+    "Odometry timeout (controller reported)": 35,
+    "Trajectory invalid; exact consumer input unavailable": 17
+  },
+  "command_mean_mps": 0.19985041215406915,
+  "feedback_mean_mps": 0.1956217211228716,
+  "waiting_input_reset_reasons": {
+    "BRAKE_REQUESTED": 19,
+    "STATUS_TIMEOUT": 1
+  },
+  "consumer_odom_lag_over_recorder_sec": {
+    "median": 0.48902278327941895,
+    "p95": 0.5718909967422485,
+    "max": 1.3655946140289306
+  },
+  "heading_bit_false_total_sec": 8.462427616119385
+}

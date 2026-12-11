@@ -1,0 +1,1 @@
+[INFO] [1794896116.982322910] [ros1_compat]: Preprocess timing: stamp=1794896116.716344726 input_age=225.9ms callback_gap=0.0ms total=40.1ms split=3.6ms obstacle=32.9ms ground=29.8ms voxel=0.5ms filters_wall=33.0ms publish=1.2ms parallel=1 points=69120/21417

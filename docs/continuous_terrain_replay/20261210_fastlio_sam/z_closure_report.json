@@ -1,0 +1,810 @@
+{
+  "runs": [
+    {
+      "run": "1059",
+      "scans": 1833,
+      "evaluation_first": "10:59:58.196",
+      "evaluation_last": "11:03:02.150",
+      "start_area_outbound": [
+        "10:59:58.196",
+        "11:00:36.487"
+      ],
+      "start_area_return": [
+        "11:02:20.608",
+        "11:03:02.150"
+      ],
+      "initial_XY": [
+        -2.7870247843366445e-05,
+        3.459534150812639e-05
+      ],
+      "return_nearest_to_start_m": 0.15839302876783648,
+      "results": {
+        "start_4m_actual_map_0.00": {
+          "common_cells": 1117,
+          "metrics": {
+            "LeGO-LOAM": {
+              "signed_median_cm": 5.516032874584198,
+              "abs_median_cm": 5.516032874584198,
+              "abs_p95_cm": 7.861896902322771,
+              "abs_ge_5cm": 687,
+              "abs_ge_10cm": 22
+            },
+            "FAST-LIO2": {
+              "signed_median_cm": 0.7859177887439728,
+              "abs_median_cm": 0.7945001125335693,
+              "abs_p95_cm": 2.3222887516021733,
+              "abs_ge_5cm": 18,
+              "abs_ge_10cm": 16
+            },
+            "FAST-LIO-SAM": {
+              "signed_median_cm": -5.829095840454102,
+              "abs_median_cm": 5.840472877025604,
+              "abs_p95_cm": 6.796370297670364,
+              "abs_ge_5cm": 1038,
+              "abs_ge_10cm": 12
+            }
+          }
+        },
+        "start_4m_fixed_XY_0.00": {
+          "common_cells": 1150,
+          "metrics": {
+            "LeGO-LOAM": {
+              "signed_median_cm": 6.2193915247917175,
+              "abs_median_cm": 6.221092864871025,
+              "abs_p95_cm": 8.649346344172955,
+              "abs_ge_5cm": 879,
+              "abs_ge_10cm": 23
+            },
+            "FAST-LIO2": {
+              "signed_median_cm": 0.44240839779376984,
+              "abs_median_cm": 0.5609152838587761,
+              "abs_p95_cm": 1.9897401332855218,
+              "abs_ge_5cm": 24,
+              "abs_ge_10cm": 20
+            },
+            "FAST-LIO-SAM": {
+              "signed_median_cm": -6.155609339475632,
+              "abs_median_cm": 6.166678294539452,
+              "abs_p95_cm": 7.491495311260223,
+              "abs_ge_5cm": 1097,
+              "abs_ge_10cm": 18
+            }
+          }
+        },
+        "repeat_corridor_actual_map_0.00": {
+          "common_cells": 3047,
+          "metrics": {
+            "LeGO-LOAM": {
+              "signed_median_cm": 2.536720037460327,
+              "abs_median_cm": 4.1913628578186035,
+              "abs_p95_cm": 15.25346383452415,
+              "abs_ge_5cm": 1335,
+              "abs_ge_10cm": 584
+            },
+            "FAST-LIO2": {
+              "signed_median_cm": -0.23112893104553223,
+              "abs_median_cm": 0.5717895925045013,
+              "abs_p95_cm": 1.5569978952407837,
+              "abs_ge_5cm": 2,
+              "abs_ge_10cm": 2
+            },
+            "FAST-LIO-SAM": {
+              "signed_median_cm": -2.19203382730484,
+              "abs_median_cm": 2.2008344531059265,
+              "abs_p95_cm": 5.823718011379241,
+              "abs_ge_5cm": 347,
+              "abs_ge_10cm": 2
+            }
+          }
+        },
+        "repeat_corridor_fixed_XY_0.00": {
+          "common_cells": 3052,
+          "metrics": {
+            "LeGO-LOAM": {
+              "signed_median_cm": 2.7670323848724365,
+              "abs_median_cm": 3.568841749802232,
+              "abs_p95_cm": 16.12131454050541,
+              "abs_ge_5cm": 1238,
+              "abs_ge_10cm": 605
+            },
+            "FAST-LIO2": {
+              "signed_median_cm": -0.32704174518585205,
+              "abs_median_cm": 0.9082696633413434,
+              "abs_p95_cm": 4.260334298014639,
+              "abs_ge_5cm": 67,
+              "abs_ge_10cm": 1
+            },
+            "FAST-LIO-SAM": {
+              "signed_median_cm": -3.353537619113922,
+              "abs_median_cm": 3.400745801627636,
+              "abs_p95_cm": 6.3402003794908515,
+              "abs_ge_5cm": 620,
+              "abs_ge_10cm": 1
+            }
+          }
+        },
+        "start_4m_actual_map_0.10": {
+          "common_cells": 1096,
+          "metrics": {
+            "LeGO-LOAM": {
+              "signed_median_cm": 5.57742181699723,
+              "abs_median_cm": 5.57742181699723,
+              "abs_p95_cm": 7.934887520968914,
+              "abs_ge_5cm": 680,
+              "abs_ge_10cm": 13
+            },
+            "FAST-LIO2": {
+              "signed_median_cm": 0.8180275559425354,
+              "abs_median_cm": 0.8470483124256134,
+              "abs_p95_cm": 2.2249046713113785,
+              "abs_ge_5cm": 22,
+              "abs_ge_10cm": 18
+            },
+            "FAST-LIO-SAM": {
+              "signed_median_cm": -5.806892365217209,
+              "abs_median_cm": 5.835693329572678,
+              "abs_p95_cm": 6.785009056329727,
+              "abs_ge_5cm": 1017,
+              "abs_ge_10cm": 17
+            }
+          }
+        },
+        "start_4m_fixed_XY_0.10": {
+          "common_cells": 1129,
+          "metrics": {
+            "LeGO-LOAM": {
+              "signed_median_cm": 6.25983290374279,
+              "abs_median_cm": 6.262324750423431,
+              "abs_p95_cm": 8.471408411860464,
+              "abs_ge_5cm": 857,
+              "abs_ge_10cm": 25
+            },
+            "FAST-LIO2": {
+              "signed_median_cm": 0.46605411916971207,
+              "abs_median_cm": 0.6129175424575806,
+              "abs_p95_cm": 2.118685245513916,
+              "abs_ge_5cm": 24,
+              "abs_ge_10cm": 16
+            },
+            "FAST-LIO-SAM": {
+              "signed_median_cm": -6.145581603050232,
+              "abs_median_cm": 6.163426488637924,
+              "abs_p95_cm": 7.666530013084411,
+              "abs_ge_5cm": 1066,
+              "abs_ge_10cm": 15
+            }
+          }
+        },
+        "repeat_corridor_actual_map_0.10": {
+          "common_cells": 3031,
+          "metrics": {
+            "LeGO-LOAM": {
+              "signed_median_cm": 2.4962246417999268,
+              "abs_median_cm": 4.07726913690567,
+              "abs_p95_cm": 15.211015939712524,
+              "abs_ge_5cm": 1302,
+              "abs_ge_10cm": 589
+            },
+            "FAST-LIO2": {
+              "signed_median_cm": -0.2760887145996094,
+              "abs_median_cm": 0.592862069606781,
+              "abs_p95_cm": 1.5918266028165817,
+              "abs_ge_5cm": 2,
+              "abs_ge_10cm": 2
+            },
+            "FAST-LIO-SAM": {
+              "signed_median_cm": -2.2132152691483498,
+              "abs_median_cm": 2.2170692682266235,
+              "abs_p95_cm": 5.8552853763103485,
+              "abs_ge_5cm": 344,
+              "abs_ge_10cm": 2
+            }
+          }
+        },
+        "repeat_corridor_fixed_XY_0.10": {
+          "common_cells": 3034,
+          "metrics": {
+            "LeGO-LOAM": {
+              "signed_median_cm": 2.6003479957580566,
+              "abs_median_cm": 3.4509867429733276,
+              "abs_p95_cm": 16.12554967403412,
+              "abs_ge_5cm": 1206,
+              "abs_ge_10cm": 603
+            },
+            "FAST-LIO2": {
+              "signed_median_cm": -0.36065950989723206,
+              "abs_median_cm": 0.8811045438051224,
+              "abs_p95_cm": 4.275088030844927,
+              "abs_ge_5cm": 65,
+              "abs_ge_10cm": 1
+            },
+            "FAST-LIO-SAM": {
+              "signed_median_cm": -3.3133812248706818,
+              "abs_median_cm": 3.3612124621868134,
+              "abs_p95_cm": 6.335799768567085,
+              "abs_ge_5cm": 619,
+              "abs_ge_10cm": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "run": "1110",
+      "scans": 1720,
+      "evaluation_first": "11:10:19.221",
+      "evaluation_last": "11:13:22.018",
+      "start_area_outbound": [
+        "11:10:19.221",
+        "11:11:03.701"
+      ],
+      "start_area_return": [
+        "11:13:02.810",
+        "11:13:22.018"
+      ],
+      "initial_XY": [
+        2.776280363011215e-17,
+        2.168404344971009e-19
+      ],
+      "return_nearest_to_start_m": 0.6526454356389478,
+      "results": {
+        "start_4m_actual_map_0.00": {
+          "common_cells": 1181,
+          "metrics": {
+            "LeGO-LOAM": {
+              "signed_median_cm": -6.2703728675842285,
+              "abs_median_cm": 6.296558678150177,
+              "abs_p95_cm": 8.837267756462097,
+              "abs_ge_5cm": 940,
+              "abs_ge_10cm": 26
+            },
+            "FAST-LIO2": {
+              "signed_median_cm": 4.656718671321869,
+              "abs_median_cm": 4.716278612613678,
+              "abs_p95_cm": 7.125116419047117,
+              "abs_ge_5cm": 517,
+              "abs_ge_10cm": 18
+            },
+            "FAST-LIO-SAM": {
+              "signed_median_cm": 0.4020407795906067,
+              "abs_median_cm": 1.4182113111019135,
+              "abs_p95_cm": 3.7055321037769318,
+              "abs_ge_5cm": 32,
+              "abs_ge_10cm": 22
+            },
+            "SAM 短折返": {
+              "signed_median_cm": 2.5025084614753723,
+              "abs_median_cm": 2.618809789419174,
+              "abs_p95_cm": 4.726857505738735,
+              "abs_ge_5cm": 44,
+              "abs_ge_10cm": 17
+            }
+          }
+        },
+        "start_4m_fixed_XY_0.00": {
+          "common_cells": 1192,
+          "metrics": {
+            "LeGO-LOAM": {
+              "signed_median_cm": -6.337175518274307,
+              "abs_median_cm": 6.345950067043304,
+              "abs_p95_cm": 8.906341306865215,
+              "abs_ge_5cm": 960,
+              "abs_ge_10cm": 29
+            },
+            "FAST-LIO2": {
+              "signed_median_cm": 4.694199375808239,
+              "abs_median_cm": 4.752054065465927,
+              "abs_p95_cm": 7.3215563991107055,
+              "abs_ge_5cm": 527,
+              "abs_ge_10cm": 19
+            },
+            "FAST-LIO-SAM": {
+              "signed_median_cm": 0.46637654304504395,
+              "abs_median_cm": 1.4134738594293594,
+              "abs_p95_cm": 3.915890827775002,
+              "abs_ge_5cm": 29,
+              "abs_ge_10cm": 16
+            },
+            "SAM 短折返": {
+              "signed_median_cm": 2.5419287383556366,
+              "abs_median_cm": 2.651418000459671,
+              "abs_p95_cm": 4.9081745906732985,
+              "abs_ge_5cm": 52,
+              "abs_ge_10cm": 16
+            }
+          }
+        },
+        "repeat_corridor_actual_map_0.00": {
+          "common_cells": 2965,
+          "metrics": {
+            "LeGO-LOAM": {
+              "signed_median_cm": -1.6326457262039185,
+              "abs_median_cm": 3.2836824655532837,
+              "abs_p95_cm": 7.3917710781097385,
+              "abs_ge_5cm": 902,
+              "abs_ge_10cm": 8
+            },
+            "FAST-LIO2": {
+              "signed_median_cm": 1.267087459564209,
+              "abs_median_cm": 1.5478640794754028,
+              "abs_p95_cm": 6.303167045116422,
+              "abs_ge_5cm": 231,
+              "abs_ge_10cm": 0
+            },
+            "FAST-LIO-SAM": {
+              "signed_median_cm": -0.9824395179748535,
+              "abs_median_cm": 1.5901505947113037,
+              "abs_p95_cm": 4.148030281066892,
+              "abs_ge_5cm": 62,
+              "abs_ge_10cm": 0
+            },
+            "SAM 短折返": {
+              "signed_median_cm": -3.289228677749634,
+              "abs_median_cm": 3.3822357654571533,
+              "abs_p95_cm": 5.686138868331907,
+              "abs_ge_5cm": 255,
+              "abs_ge_10cm": 0
+            }
+          }
+        },
+        "repeat_corridor_fixed_XY_0.00": {
+          "common_cells": 2971,
+          "metrics": {
+            "LeGO-LOAM": {
+              "signed_median_cm": -1.6625180840492249,
+              "abs_median_cm": 3.2257437705993652,
+              "abs_p95_cm": 7.431554980576038,
+              "abs_ge_5cm": 903,
+              "abs_ge_10cm": 8
+            },
+            "FAST-LIO2": {
+              "signed_median_cm": 1.3101935386657715,
+              "abs_median_cm": 1.5766054391860962,
+              "abs_p95_cm": 6.120962090790272,
+              "abs_ge_5cm": 203,
+              "abs_ge_10cm": 0
+            },
+            "FAST-LIO-SAM": {
+              "signed_median_cm": -0.7988333702087402,
+              "abs_median_cm": 1.5810295939445496,
+              "abs_p95_cm": 3.864765167236328,
+              "abs_ge_5cm": 25,
+              "abs_ge_10cm": 0
+            },
+            "SAM 短折返": {
+              "signed_median_cm": -3.315603733062744,
+              "abs_median_cm": 3.403407335281372,
+              "abs_p95_cm": 5.296391248703003,
+              "abs_ge_5cm": 194,
+              "abs_ge_10cm": 0
+            }
+          }
+        },
+        "start_4m_actual_map_0.10": {
+          "common_cells": 1164,
+          "metrics": {
+            "LeGO-LOAM": {
+              "signed_median_cm": -6.287577375769615,
+              "abs_median_cm": 6.299750879406929,
+              "abs_p95_cm": 8.94831199198961,
+              "abs_ge_5cm": 905,
+              "abs_ge_10cm": 30
+            },
+            "FAST-LIO2": {
+              "signed_median_cm": 4.6759482473134995,
+              "abs_median_cm": 4.74369190633297,
+              "abs_p95_cm": 7.215021224692463,
+              "abs_ge_5cm": 515,
+              "abs_ge_10cm": 19
+            },
+            "FAST-LIO-SAM": {
+              "signed_median_cm": 0.39247386157512665,
+              "abs_median_cm": 1.4213252812623978,
+              "abs_p95_cm": 3.6063570994883767,
+              "abs_ge_5cm": 30,
+              "abs_ge_10cm": 19
+            },
+            "SAM 短折返": {
+              "signed_median_cm": 2.517050877213478,
+              "abs_median_cm": 2.607084810733795,
+              "abs_p95_cm": 4.725169176235794,
+              "abs_ge_5cm": 47,
+              "abs_ge_10cm": 19
+            }
+          }
+        },
+        "start_4m_fixed_XY_0.10": {
+          "common_cells": 1183,
+          "metrics": {
+            "LeGO-LOAM": {
+              "signed_median_cm": -6.28608837723732,
+              "abs_median_cm": 6.3063859939575195,
+              "abs_p95_cm": 8.825681358575814,
+              "abs_ge_5cm": 931,
+              "abs_ge_10cm": 32
+            },
+            "FAST-LIO2": {
+              "signed_median_cm": 4.675115644931793,
+              "abs_median_cm": 4.739834368228912,
+              "abs_p95_cm": 7.456498090177773,
+              "abs_ge_5cm": 524,
+              "abs_ge_10cm": 19
+            },
+            "FAST-LIO-SAM": {
+              "signed_median_cm": 0.424957275390625,
+              "abs_median_cm": 1.467004418373108,
+              "abs_p95_cm": 3.907825928181403,
+              "abs_ge_5cm": 28,
+              "abs_ge_10cm": 20
+            },
+            "SAM 短折返": {
+              "signed_median_cm": 2.5939926505088806,
+              "abs_median_cm": 2.6575058698654175,
+              "abs_p95_cm": 5.0452475296333406,
+              "abs_ge_5cm": 65,
+              "abs_ge_10cm": 19
+            }
+          }
+        },
+        "repeat_corridor_actual_map_0.10": {
+          "common_cells": 2916,
+          "metrics": {
+            "LeGO-LOAM": {
+              "signed_median_cm": -1.671922579407692,
+              "abs_median_cm": 3.210536763072014,
+              "abs_p95_cm": 7.418279722332954,
+              "abs_ge_5cm": 870,
+              "abs_ge_10cm": 6
+            },
+            "FAST-LIO2": {
+              "signed_median_cm": 1.2561053037643433,
+              "abs_median_cm": 1.549980789422989,
+              "abs_p95_cm": 6.246213964186609,
+              "abs_ge_5cm": 230,
+              "abs_ge_10cm": 0
+            },
+            "FAST-LIO-SAM": {
+              "signed_median_cm": -0.9478667750954628,
+              "abs_median_cm": 1.525241881608963,
+              "abs_p95_cm": 4.090752452611923,
+              "abs_ge_5cm": 64,
+              "abs_ge_10cm": 0
+            },
+            "SAM 短折返": {
+              "signed_median_cm": -3.2875999808311462,
+              "abs_median_cm": 3.377297520637512,
+              "abs_p95_cm": 5.614172667264938,
+              "abs_ge_5cm": 266,
+              "abs_ge_10cm": 0
+            }
+          }
+        },
+        "repeat_corridor_fixed_XY_0.10": {
+          "common_cells": 2923,
+          "metrics": {
+            "LeGO-LOAM": {
+              "signed_median_cm": -1.7473317682743073,
+              "abs_median_cm": 3.165873885154724,
+              "abs_p95_cm": 7.429907843470574,
+              "abs_ge_5cm": 885,
+              "abs_ge_10cm": 7
+            },
+            "FAST-LIO2": {
+              "signed_median_cm": 1.3324201107025146,
+              "abs_median_cm": 1.5603333711624146,
+              "abs_p95_cm": 6.016426431015137,
+              "abs_ge_5cm": 192,
+              "abs_ge_10cm": 0
+            },
+            "FAST-LIO-SAM": {
+              "signed_median_cm": -0.7357001304626465,
+              "abs_median_cm": 1.5725880861282349,
+              "abs_p95_cm": 3.715237826108933,
+              "abs_ge_5cm": 20,
+              "abs_ge_10cm": 0
+            },
+            "SAM 短折返": {
+              "signed_median_cm": -3.291654586791992,
+              "abs_median_cm": 3.391796350479126,
+              "abs_p95_cm": 5.223687142133715,
+              "abs_ge_5cm": 176,
+              "abs_ge_10cm": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "run": "1118",
+      "scans": 1749,
+      "evaluation_first": "11:18:34.106",
+      "evaluation_last": "11:21:31.417",
+      "start_area_outbound": [
+        "11:18:34.106",
+        "11:19:00.079"
+      ],
+      "start_area_return": [
+        "11:21:03.941",
+        "11:21:31.417"
+      ],
+      "initial_XY": [
+        4.065758146820642e-18,
+        1.7618285302889447e-19
+      ],
+      "return_nearest_to_start_m": 0.4137577377343341,
+      "results": {
+        "start_4m_actual_map_0.00": {
+          "common_cells": 1221,
+          "metrics": {
+            "LeGO-LOAM": {
+              "signed_median_cm": -0.09171217679977417,
+              "abs_median_cm": 1.8827512860298157,
+              "abs_p95_cm": 3.9770714938640594,
+              "abs_ge_5cm": 6,
+              "abs_ge_10cm": 2
+            },
+            "FAST-LIO2": {
+              "signed_median_cm": 0.7898174226284027,
+              "abs_median_cm": 0.8224613964557648,
+              "abs_p95_cm": 2.178862690925598,
+              "abs_ge_5cm": 3,
+              "abs_ge_10cm": 2
+            },
+            "FAST-LIO-SAM": {
+              "signed_median_cm": -2.8550833463668823,
+              "abs_median_cm": 2.8550833463668823,
+              "abs_p95_cm": 4.210013151168823,
+              "abs_ge_5cm": 12,
+              "abs_ge_10cm": 2
+            },
+            "SAM 短折返": {
+              "signed_median_cm": -3.2427288591861725,
+              "abs_median_cm": 3.2427288591861725,
+              "abs_p95_cm": 4.656019806861877,
+              "abs_ge_5cm": 27,
+              "abs_ge_10cm": 2
+            }
+          }
+        },
+        "start_4m_fixed_XY_0.00": {
+          "common_cells": 1232,
+          "metrics": {
+            "LeGO-LOAM": {
+              "signed_median_cm": -0.09885737672448158,
+              "abs_median_cm": 1.874345913529396,
+              "abs_p95_cm": 3.9583338052034382,
+              "abs_ge_5cm": 6,
+              "abs_ge_10cm": 2
+            },
+            "FAST-LIO2": {
+              "signed_median_cm": 0.775480642914772,
+              "abs_median_cm": 0.8250456303358078,
+              "abs_p95_cm": 2.1963977068662643,
+              "abs_ge_5cm": 3,
+              "abs_ge_10cm": 2
+            },
+            "FAST-LIO-SAM": {
+              "signed_median_cm": -2.8386542573571205,
+              "abs_median_cm": 2.8386542573571205,
+              "abs_p95_cm": 4.265798814594746,
+              "abs_ge_5cm": 12,
+              "abs_ge_10cm": 2
+            },
+            "SAM 短折返": {
+              "signed_median_cm": -3.227037936449051,
+              "abs_median_cm": 3.227037936449051,
+              "abs_p95_cm": 4.689637646079063,
+              "abs_ge_5cm": 25,
+              "abs_ge_10cm": 2
+            }
+          }
+        },
+        "repeat_corridor_actual_map_0.00": {
+          "common_cells": 3320,
+          "metrics": {
+            "LeGO-LOAM": {
+              "signed_median_cm": -0.6136685609817505,
+              "abs_median_cm": 1.9184231758117676,
+              "abs_p95_cm": 3.7935964763164516,
+              "abs_ge_5cm": 28,
+              "abs_ge_10cm": 14
+            },
+            "FAST-LIO2": {
+              "signed_median_cm": 0.1813545823097229,
+              "abs_median_cm": 0.6685592234134674,
+              "abs_p95_cm": 2.6333868317305993,
+              "abs_ge_5cm": 16,
+              "abs_ge_10cm": 14
+            },
+            "FAST-LIO-SAM": {
+              "signed_median_cm": -3.14982533454895,
+              "abs_median_cm": 3.1692571938037872,
+              "abs_p95_cm": 4.567358642816544,
+              "abs_ge_5cm": 72,
+              "abs_ge_10cm": 14
+            },
+            "SAM 短折返": {
+              "signed_median_cm": -3.3962100744247437,
+              "abs_median_cm": 3.4125372767448425,
+              "abs_p95_cm": 4.554801881313322,
+              "abs_ge_5cm": 75,
+              "abs_ge_10cm": 14
+            }
+          }
+        },
+        "repeat_corridor_fixed_XY_0.00": {
+          "common_cells": 3324,
+          "metrics": {
+            "LeGO-LOAM": {
+              "signed_median_cm": -0.5521297454833984,
+              "abs_median_cm": 1.8285870552062988,
+              "abs_p95_cm": 3.688078559935093,
+              "abs_ge_5cm": 31,
+              "abs_ge_10cm": 17
+            },
+            "FAST-LIO2": {
+              "signed_median_cm": 0.14816299080848694,
+              "abs_median_cm": 0.6333053112030029,
+              "abs_p95_cm": 2.6207809150218964,
+              "abs_ge_5cm": 16,
+              "abs_ge_10cm": 15
+            },
+            "FAST-LIO-SAM": {
+              "signed_median_cm": -3.203120082616806,
+              "abs_median_cm": 3.219132125377655,
+              "abs_p95_cm": 4.567202031612395,
+              "abs_ge_5cm": 73,
+              "abs_ge_10cm": 15
+            },
+            "SAM 短折返": {
+              "signed_median_cm": -3.4441471099853516,
+              "abs_median_cm": 3.454865515232086,
+              "abs_p95_cm": 4.572403430938721,
+              "abs_ge_5cm": 76,
+              "abs_ge_10cm": 15
+            }
+          }
+        },
+        "start_4m_actual_map_0.10": {
+          "common_cells": 1203,
+          "metrics": {
+            "LeGO-LOAM": {
+              "signed_median_cm": -0.177060067653656,
+              "abs_median_cm": 1.7954126000404358,
+              "abs_p95_cm": 3.9423254132270786,
+              "abs_ge_5cm": 4,
+              "abs_ge_10cm": 1
+            },
+            "FAST-LIO2": {
+              "signed_median_cm": 0.7743798196315765,
+              "abs_median_cm": 0.8348032832145691,
+              "abs_p95_cm": 2.19433806836605,
+              "abs_ge_5cm": 3,
+              "abs_ge_10cm": 1
+            },
+            "FAST-LIO-SAM": {
+              "signed_median_cm": -2.843163162469864,
+              "abs_median_cm": 2.843163162469864,
+              "abs_p95_cm": 4.216062501072882,
+              "abs_ge_5cm": 11,
+              "abs_ge_10cm": 2
+            },
+            "SAM 短折返": {
+              "signed_median_cm": -3.2490871846675873,
+              "abs_median_cm": 3.2490871846675873,
+              "abs_p95_cm": 4.580112323164939,
+              "abs_ge_5cm": 27,
+              "abs_ge_10cm": 2
+            }
+          }
+        },
+        "start_4m_fixed_XY_0.10": {
+          "common_cells": 1214,
+          "metrics": {
+            "LeGO-LOAM": {
+              "signed_median_cm": -0.06970474496483803,
+              "abs_median_cm": 1.8199579790234566,
+              "abs_p95_cm": 3.9487295597791667,
+              "abs_ge_5cm": 6,
+              "abs_ge_10cm": 1
+            },
+            "FAST-LIO2": {
+              "signed_median_cm": 0.7592890411615372,
+              "abs_median_cm": 0.8157327771186829,
+              "abs_p95_cm": 2.205953933298586,
+              "abs_ge_5cm": 3,
+              "abs_ge_10cm": 2
+            },
+            "FAST-LIO-SAM": {
+              "signed_median_cm": -2.8627950698137283,
+              "abs_median_cm": 2.8649132698774338,
+              "abs_p95_cm": 4.166196286678314,
+              "abs_ge_5cm": 9,
+              "abs_ge_10cm": 1
+            },
+            "SAM 短折返": {
+              "signed_median_cm": -3.2675374299287796,
+              "abs_median_cm": 3.269806131720543,
+              "abs_p95_cm": 4.5538542047142965,
+              "abs_ge_5cm": 26,
+              "abs_ge_10cm": 1
+            }
+          }
+        },
+        "repeat_corridor_actual_map_0.10": {
+          "common_cells": 3338,
+          "metrics": {
+            "LeGO-LOAM": {
+              "signed_median_cm": -0.6079248152673244,
+              "abs_median_cm": 1.8986821174621582,
+              "abs_p95_cm": 3.646595925092697,
+              "abs_ge_5cm": 25,
+              "abs_ge_10cm": 9
+            },
+            "FAST-LIO2": {
+              "signed_median_cm": 0.17970725893974304,
+              "abs_median_cm": 0.6650075316429138,
+              "abs_p95_cm": 2.570916283875701,
+              "abs_ge_5cm": 11,
+              "abs_ge_10cm": 9
+            },
+            "FAST-LIO-SAM": {
+              "signed_median_cm": -3.134092688560486,
+              "abs_median_cm": 3.1506044673733413,
+              "abs_p95_cm": 4.541308677289634,
+              "abs_ge_5cm": 76,
+              "abs_ge_10cm": 9
+            },
+            "SAM 短折返": {
+              "signed_median_cm": -3.378129005432129,
+              "abs_median_cm": 3.3878691494464874,
+              "abs_p95_cm": 4.562344402074813,
+              "abs_ge_5cm": 72,
+              "abs_ge_10cm": 9
+            }
+          }
+        },
+        "repeat_corridor_fixed_XY_0.10": {
+          "common_cells": 3343,
+          "metrics": {
+            "LeGO-LOAM": {
+              "signed_median_cm": -0.561581552028656,
+              "abs_median_cm": 1.80511474609375,
+              "abs_p95_cm": 3.585408627986906,
+              "abs_ge_5cm": 29,
+              "abs_ge_10cm": 10
+            },
+            "FAST-LIO2": {
+              "signed_median_cm": 0.15180297195911407,
+              "abs_median_cm": 0.6546676158905029,
+              "abs_p95_cm": 2.5223769992589924,
+              "abs_ge_5cm": 11,
+              "abs_ge_10cm": 11
+            },
+            "FAST-LIO-SAM": {
+              "signed_median_cm": -3.2027140259742737,
+              "abs_median_cm": 3.2232582569122314,
+              "abs_p95_cm": 4.526968002319335,
+              "abs_ge_5cm": 67,
+              "abs_ge_10cm": 11
+            },
+            "SAM 短折返": {
+              "signed_median_cm": -3.4389764070510864,
+              "abs_median_cm": 3.453567624092102,
+              "abs_p95_cm": 4.594908654689789,
+              "abs_ge_5cm": 70,
+              "abs_ge_10cm": 11
+            }
+          }
+        }
+      }
+    }
+  ],
+  "method": {
+    "start_area": "Common XY cells within 4 m of the starting position, built independently using the same W2 scans seen with the vehicle within 8 m of start on outgoing and return passes.",
+    "repeat_corridor": "0.8 m around the shared traveled centerline; both passes separated by excluding 4 seconds on either side of the turnaround. Whole overlapping route, all common matched scans with valid W2 and FAST/LeGO pose support.",
+    "height_score": "0.20 m cells; each pass has at least 3 scans. First median Z per scan in the cell, then equal-scan-weight median per pass. Report signed return-minus-outgoing median and absolute P95 across common cells shared by all available methods.",
+    "sensitivity": "Shift grid by 0.10 m on both axes. Independently fix a canonical XY per original return point from the midpoint of the LeGO and non-SAM FAST estimates; keep height from each map. Actual map results are evaluated using each map actual point XY.",
+    "scope": "Vertical closure and repeat overlap, not absolute surveyed elevation. In 1110 W2 evaluation ends before the recorded GNSS/odometry gap."
+  }
+}

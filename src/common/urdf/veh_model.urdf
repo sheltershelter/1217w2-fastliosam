@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<robot name="scout_mini">
+
+<!-- Vehicle model frame_id: /veh. 
+Without GNSS-IMU (this package was originally intended to replace GNSS-IMU...), which can broadcast /map->/veh, 
+the NDT node will broadcast /map ->/veh TF transformation -->
+        
+    <link name="veh">
+        <visual>
+            <!-- STL: X=length, Y=height, Z=width. Rotate Y up to ROS Z up,
+                 center the footprint, and place the lowest vertex at Z=0. -->
+            <origin xyz="-0.341159 0.312235 -0.018204" rpy="1.57079632679 0 0" />
+            <geometry>
+                <mesh filename="package://common/urdf/AGILE.stl"/>
+            </geometry>
+            <material name="white">
+                <color rgba="1.0 1.0 1.0 1.0" />
+            </material>
+        </visual>
+    </link>
+
+</robot>

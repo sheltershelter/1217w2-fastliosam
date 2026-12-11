@@ -1,0 +1,342 @@
+{
+  "1110": [
+    {
+      "station": 0,
+      "outbound_station_m": [
+        0.0,
+        4.0
+      ],
+      "common_ground_cells": 187,
+      "ground_thickness_p95_cm": {
+        "LeGO-LOAM": 21.634405564516783,
+        "FAST-LIO2": 13.921590444631873
+      },
+      "non_ground_overlap_p95_cm": {
+        "LeGO-LOAM": 55.49334316207046,
+        "FAST-LIO2": 47.051136120279565
+      }
+    },
+    {
+      "station": 1,
+      "outbound_station_m": [
+        4.0,
+        8.0
+      ],
+      "common_ground_cells": 70,
+      "ground_thickness_p95_cm": {
+        "LeGO-LOAM": 16.249891381710764,
+        "FAST-LIO2": 10.028164310380815
+      },
+      "non_ground_overlap_p95_cm": {
+        "LeGO-LOAM": 64.4624224692233,
+        "FAST-LIO2": 49.48465363785959
+      }
+    },
+    {
+      "station": 2,
+      "outbound_station_m": [
+        8.0,
+        12.0
+      ],
+      "common_ground_cells": 106,
+      "ground_thickness_p95_cm": {
+        "LeGO-LOAM": 16.67846217518672,
+        "FAST-LIO2": 9.352755602449173
+      },
+      "non_ground_overlap_p95_cm": {
+        "LeGO-LOAM": 29.32299461494683,
+        "FAST-LIO2": 17.84229588807291
+      }
+    },
+    {
+      "station": 6,
+      "outbound_station_m": [
+        24.0,
+        28.0
+      ],
+      "common_ground_cells": 217,
+      "ground_thickness_p95_cm": {
+        "LeGO-LOAM": 12.665928019210702,
+        "FAST-LIO2": 7.103596448898321
+      },
+      "non_ground_overlap_p95_cm": {
+        "LeGO-LOAM": 23.473872010222223,
+        "FAST-LIO2": 18.354070186873102
+      }
+    },
+    {
+      "station": 7,
+      "outbound_station_m": [
+        28.0,
+        32.0
+      ],
+      "common_ground_cells": 108,
+      "ground_thickness_p95_cm": {
+        "LeGO-LOAM": 18.8119883686304,
+        "FAST-LIO2": 10.382743924856188
+      },
+      "non_ground_overlap_p95_cm": {
+        "LeGO-LOAM": 14.747646295444254,
+        "FAST-LIO2": 16.164060683559395
+      }
+    },
+    {
+      "station": 8,
+      "outbound_station_m": [
+        32.0,
+        36.0
+      ],
+      "common_ground_cells": 170,
+      "ground_thickness_p95_cm": {
+        "LeGO-LOAM": 20.52770741749554,
+        "FAST-LIO2": 14.881342023611055
+      },
+      "non_ground_overlap_p95_cm": {
+        "LeGO-LOAM": 40.31153891754966,
+        "FAST-LIO2": 46.62541444124749
+      }
+    },
+    {
+      "station": 9,
+      "outbound_station_m": [
+        36.0,
+        40.0
+      ],
+      "common_ground_cells": 145,
+      "ground_thickness_p95_cm": {
+        "LeGO-LOAM": 19.455338180065144,
+        "FAST-LIO2": 13.94178020954131
+      },
+      "non_ground_overlap_p95_cm": {
+        "LeGO-LOAM": 34.24471452927541,
+        "FAST-LIO2": 25.536736543758366
+      }
+    },
+    {
+      "station": 10,
+      "outbound_station_m": [
+        40.0,
+        44.0
+      ],
+      "common_ground_cells": 138,
+      "ground_thickness_p95_cm": {
+        "LeGO-LOAM": 20.85844188928604,
+        "FAST-LIO2": 14.556506946682932
+      },
+      "non_ground_overlap_p95_cm": {
+        "LeGO-LOAM": 39.52333131772328,
+        "FAST-LIO2": 64.8990406140272
+      }
+    },
+    {
+      "station": 12,
+      "outbound_station_m": [
+        48.0,
+        52.0
+      ],
+      "common_ground_cells": 113,
+      "ground_thickness_p95_cm": {
+        "LeGO-LOAM": 16.99968682229518,
+        "FAST-LIO2": 12.285820066928862
+      },
+      "non_ground_overlap_p95_cm": {
+        "LeGO-LOAM": 11.982299679710367,
+        "FAST-LIO2": 18.119378788263422
+      }
+    },
+    {
+      "station": 13,
+      "outbound_station_m": [
+        52.0,
+        56.0
+      ],
+      "common_ground_cells": 190,
+      "ground_thickness_p95_cm": {
+        "LeGO-LOAM": 22.824658110737786,
+        "FAST-LIO2": 16.919967066496607
+      },
+      "non_ground_overlap_p95_cm": {
+        "LeGO-LOAM": 33.63555230909169,
+        "FAST-LIO2": 52.666102966206395
+      }
+    }
+  ],
+  "1118": [
+    {
+      "station": 0,
+      "outbound_station_m": [
+        0.0,
+        4.0
+      ],
+      "common_ground_cells": 174,
+      "ground_thickness_p95_cm": {
+        "LeGO-LOAM": 19.054854109883294,
+        "FAST-LIO2": 13.432774231769143
+      },
+      "non_ground_overlap_p95_cm": {
+        "LeGO-LOAM": 49.91178993272754,
+        "FAST-LIO2": 49.81177214643655
+      }
+    },
+    {
+      "station": 1,
+      "outbound_station_m": [
+        4.0,
+        8.0
+      ],
+      "common_ground_cells": 154,
+      "ground_thickness_p95_cm": {
+        "LeGO-LOAM": 18.040792154148203,
+        "FAST-LIO2": 8.502716427785336
+      },
+      "non_ground_overlap_p95_cm": {
+        "LeGO-LOAM": 13.880002159820954,
+        "FAST-LIO2": 13.203908241966039
+      }
+    },
+    {
+      "station": 2,
+      "outbound_station_m": [
+        8.0,
+        12.0
+      ],
+      "common_ground_cells": 39,
+      "ground_thickness_p95_cm": {
+        "LeGO-LOAM": 19.017586678266525,
+        "FAST-LIO2": 10.59967450425029
+      },
+      "non_ground_overlap_p95_cm": {
+        "LeGO-LOAM": 17.405152810915638,
+        "FAST-LIO2": 17.016433132186286
+      }
+    },
+    {
+      "station": 3,
+      "outbound_station_m": [
+        12.0,
+        16.0
+      ],
+      "common_ground_cells": 87,
+      "ground_thickness_p95_cm": {
+        "LeGO-LOAM": 17.529222145676616,
+        "FAST-LIO2": 11.952261079102753
+      },
+      "non_ground_overlap_p95_cm": {
+        "LeGO-LOAM": 15.73047281162972,
+        "FAST-LIO2": 18.125058124171957
+      }
+    },
+    {
+      "station": 6,
+      "outbound_station_m": [
+        24.0,
+        28.0
+      ],
+      "common_ground_cells": 211,
+      "ground_thickness_p95_cm": {
+        "LeGO-LOAM": 15.312510281801222,
+        "FAST-LIO2": 7.969638034701346
+      },
+      "non_ground_overlap_p95_cm": {
+        "LeGO-LOAM": 16.875829362239898,
+        "FAST-LIO2": 19.671138761127498
+      }
+    },
+    {
+      "station": 7,
+      "outbound_station_m": [
+        28.0,
+        32.0
+      ],
+      "common_ground_cells": 71,
+      "ground_thickness_p95_cm": {
+        "LeGO-LOAM": 17.75138154625892,
+        "FAST-LIO2": 8.929783254861828
+      },
+      "non_ground_overlap_p95_cm": {
+        "LeGO-LOAM": 11.126924019502898,
+        "FAST-LIO2": 12.242742302310045
+      }
+    },
+    {
+      "station": 8,
+      "outbound_station_m": [
+        32.0,
+        36.0
+      ],
+      "common_ground_cells": 163,
+      "ground_thickness_p95_cm": {
+        "LeGO-LOAM": 17.693936616182324,
+        "FAST-LIO2": 12.975785732269287
+      },
+      "non_ground_overlap_p95_cm": {
+        "LeGO-LOAM": 30.20241901709974,
+        "FAST-LIO2": 35.77578452060711
+      }
+    },
+    {
+      "station": 9,
+      "outbound_station_m": [
+        36.0,
+        40.0
+      ],
+      "common_ground_cells": 131,
+      "ground_thickness_p95_cm": {
+        "LeGO-LOAM": 18.89581367373466,
+        "FAST-LIO2": 13.482983559370041
+      },
+      "non_ground_overlap_p95_cm": {
+        "LeGO-LOAM": 13.647884092335083,
+        "FAST-LIO2": 15.396945395597392
+      }
+    },
+    {
+      "station": 12,
+      "outbound_station_m": [
+        48.0,
+        52.0
+      ],
+      "common_ground_cells": 157,
+      "ground_thickness_p95_cm": {
+        "LeGO-LOAM": 17.335191607475274,
+        "FAST-LIO2": 11.792879473417992
+      },
+      "non_ground_overlap_p95_cm": {
+        "LeGO-LOAM": 12.395299290278068,
+        "FAST-LIO2": 13.248121075464786
+      }
+    },
+    {
+      "station": 13,
+      "outbound_station_m": [
+        52.0,
+        56.0
+      ],
+      "common_ground_cells": 90,
+      "ground_thickness_p95_cm": {
+        "LeGO-LOAM": 18.84575027227401,
+        "FAST-LIO2": 13.34648713027127
+      },
+      "non_ground_overlap_p95_cm": {
+        "LeGO-LOAM": 14.72652196521339,
+        "FAST-LIO2": 13.912263522311347
+      }
+    },
+    {
+      "station": 14,
+      "outbound_station_m": [
+        56.0,
+        60.0
+      ],
+      "common_ground_cells": 128,
+      "ground_thickness_p95_cm": {
+        "LeGO-LOAM": 165.1554065346717,
+        "FAST-LIO2": 128.31316571962057
+      },
+      "non_ground_overlap_p95_cm": {
+        "LeGO-LOAM": 27.90523272260259,
+        "FAST-LIO2": 28.22869957519422
+      }
+    }
+  ]
+}

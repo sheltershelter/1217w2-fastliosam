@@ -1,0 +1,38 @@
+{
+  "map_file": "/home/shelter/ros2_ws/src/map/2026-11-17_14-32-40/2026-11-17_14-35-35.pcd",
+  "points": [
+    {
+      "index": 0,
+      "distance_label_m": 0,
+      "gnss_displacement_m": 0.0,
+      "map_displacement_m": 0.0
+    },
+    {
+      "index": 1,
+      "distance_label_m": 0.5,
+      "gnss_displacement_m": 0.015355960147254176,
+      "map_displacement_m": 0.047980193468906404
+    },
+    {
+      "index": 2,
+      "distance_label_m": 1,
+      "gnss_displacement_m": 0.01981521852866597,
+      "map_displacement_m": 0.01386390757062302
+    },
+    {
+      "index": 3,
+      "distance_label_m": 1.5,
+      "gnss_displacement_m": 0.022034450488366254,
+      "map_displacement_m": 0.007843406009917573
+    },
+    {
+      "index": 4,
+      "distance_label_m": 2,
+      "gnss_displacement_m": 0.46723818703399533,
+      "map_displacement_m": 0.2848707074910375
+    }
+  ],
+  "alignment_strength_m2": 0.133573248818734,
+  "required_min_m2": 1.0,
+  "calibration_accepted": false
+}

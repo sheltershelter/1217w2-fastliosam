@@ -1,0 +1,17 @@
+{
+  "label": "light",
+  "domain": 89,
+  "localhost_only": false,
+  "hardware_started": false,
+  "control_outputs_remapped": true,
+  "published": {
+    "odom": 1300
+  },
+  "steady_tracking_states": {
+    "TRACKING: ": 196
+  },
+  "consumer_freshness_warnings": [],
+  "max_command_mps": 0.5,
+  "empty_paths_after_warmup": 0,
+  "recorder_odom_max_age_sec": 0.003670930862426758
+}

@@ -1,0 +1,15 @@
+{
+  "bag": "/tmp/odometry_delivery_probe/navigation_load_1794900784419893764",
+  "counts": {
+    "/delivery_probe/cloud_0": 47,
+    "/delivery_probe/cloud_1": 79,
+    "/delivery_probe/cloud_2": 91,
+    "/delivery_probe/cloud_3": 90,
+    "/local_planning/input_timing": 127,
+    "/delivery_probe/cmd": 255,
+    "/delivery_probe/local_path": 128,
+    "/delivery_probe/odom": 1278,
+    "/delivery_probe/state": 256,
+    "/tracking/input_timing": 256
+  }
+}

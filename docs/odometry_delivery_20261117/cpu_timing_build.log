@@ -1,0 +1,20 @@
+[0.213s] WARNING:colcon.colcon_ros.prefix_path.ament:The path '/home/shelter/ros2_ws/src/planning/grid_cost_map/../../../deps/grid_map_runtime/opt/ros/humble' in the environment variable AMENT_PREFIX_PATH doesn't contain any 'local_setup.*' files.
+[0.235s] WARNING:colcon.colcon_core.package_selection:Some selected packages are already built in one or more underlay workspaces:
+	'local_planning' is in: /home/shelter/ros2_ws/install/local_planning
+	'tracking' is in: /home/shelter/ros2_ws/install/tracking
+	'common' is in: /home/shelter/ros2_ws/install/common
+If a package in a merged underlay workspace is overridden and it installs headers, then all packages in the overlay must sort their include directories by workspace order. Failure to do so may result in build failures or undefined behavior at run time.
+If the overridden package is used by another package in any underlay, then the overriding package in the overlay must be API and ABI compatible or undefined behavior at run time may occur.
+
+If you understand the risks and want to override a package anyways, add the following to the command line:
+	--allow-overriding common local_planning tracking
+
+This may be promoted to an error in a future release of colcon-override-check.
+Starting >>> common
+Finished <<< common [0.31s]
+Starting >>> local_planning
+Starting >>> tracking
+Finished <<< tracking [14.0s]
+Finished <<< local_planning [14.7s]
+
+Summary: 3 packages finished [15.2s]

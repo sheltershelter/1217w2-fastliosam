@@ -1,0 +1,101 @@
+{
+  "method": "Shared rough corridors enlarged to 4 m; non-ground W2 points with local z 0.10–2 m, sensor XY range <=12m, 0.12 m voxel centroids. Keep only 1m XY cells observed (six or more voxels) in both legs for both poses. Bidirectional 3D nearest distances, with no post alignment, on the jointly-supported cells. Repeat after shifting support grid by half a cell. Captures overlap consistency; also sensitive to occlusion and different surfaces.",
+  "runs": {
+    "1059": {
+      "shared_xy_grid": {
+        "common_1m_cells": 61,
+        "LeGO-LOAM": {
+          "pass_1_voxels": 16194,
+          "pass_2_voxels": 15322,
+          "median_cm": 16.54831781975435,
+          "p95_cm": 56.56308833458871
+        },
+        "FAST-LIO2": {
+          "pass_1_voxels": 16093,
+          "pass_2_voxels": 16641,
+          "median_cm": 4.328118915964801,
+          "p95_cm": 21.4395352891627
+        }
+      },
+      "shifted_xy_grid": {
+        "common_1m_cells": 63,
+        "LeGO-LOAM": {
+          "pass_1_voxels": 20094,
+          "pass_2_voxels": 13772,
+          "median_cm": 18.804967658363573,
+          "p95_cm": 75.47690474578063
+        },
+        "FAST-LIO2": {
+          "pass_1_voxels": 19652,
+          "pass_2_voxels": 19541,
+          "median_cm": 4.05569020882499,
+          "p95_cm": 18.328037093526298
+        }
+      }
+    },
+    "1110": {
+      "shared_xy_grid": {
+        "common_1m_cells": 97,
+        "LeGO-LOAM": {
+          "pass_1_voxels": 24061,
+          "pass_2_voxels": 24795,
+          "median_cm": 4.510085825705891,
+          "p95_cm": 29.974390702871528
+        },
+        "FAST-LIO2": {
+          "pass_1_voxels": 17391,
+          "pass_2_voxels": 17386,
+          "median_cm": 5.80513182470268,
+          "p95_cm": 45.44905411794196
+        }
+      },
+      "shifted_xy_grid": {
+        "common_1m_cells": 103,
+        "LeGO-LOAM": {
+          "pass_1_voxels": 23199,
+          "pass_2_voxels": 23947,
+          "median_cm": 4.860674482266696,
+          "p95_cm": 32.10647116111794
+        },
+        "FAST-LIO2": {
+          "pass_1_voxels": 22098,
+          "pass_2_voxels": 22047,
+          "median_cm": 5.634735043820511,
+          "p95_cm": 48.726539516617024
+        }
+      }
+    },
+    "1118": {
+      "shared_xy_grid": {
+        "common_1m_cells": 152,
+        "LeGO-LOAM": {
+          "pass_1_voxels": 30590,
+          "pass_2_voxels": 36313,
+          "median_cm": 3.313594296260917,
+          "p95_cm": 19.66878853944014
+        },
+        "FAST-LIO2": {
+          "pass_1_voxels": 28668,
+          "pass_2_voxels": 34332,
+          "median_cm": 4.07329098074719,
+          "p95_cm": 24.232718023314185
+        }
+      },
+      "shifted_xy_grid": {
+        "common_1m_cells": 147,
+        "LeGO-LOAM": {
+          "pass_1_voxels": 30570,
+          "pass_2_voxels": 36912,
+          "median_cm": 3.3334147877003577,
+          "p95_cm": 18.877575512427292
+        },
+        "FAST-LIO2": {
+          "pass_1_voxels": 28557,
+          "pass_2_voxels": 34369,
+          "median_cm": 4.057301387789639,
+          "p95_cm": 21.92415300349444
+        }
+      }
+    }
+  }
+}

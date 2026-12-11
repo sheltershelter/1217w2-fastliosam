@@ -1,0 +1,21 @@
+stdin is not a terminal device. Keyboard handling disabled.[INFO] [1794900448.752876792] [rosbag2_recorder]: Press SPACE for pausing/resuming
+[INFO] [1794900448.754564392] [rosbag2_storage]: Opened database '/tmp/odometry_delivery_probe/navigation_load_1794900448532016547/navigation_load_1794900448532016547_0.db3' for READ_WRITE.
+[INFO] [1794900448.755582429] [rosbag2_recorder]: Listening for topics...
+[INFO] [1794900448.755593974] [rosbag2_recorder]: Event publisher thread: Starting
+[INFO] [1794900448.757521218] [rosbag2_recorder]: Subscribed to topic '/delivery_probe/state'
+[INFO] [1794900448.758926540] [rosbag2_recorder]: Subscribed to topic '/delivery_probe/odom'
+[INFO] [1794900448.759553242] [rosbag2_recorder]: Subscribed to topic '/delivery_probe/local_path'
+[INFO] [1794900448.760211985] [rosbag2_recorder]: Subscribed to topic '/delivery_probe/cmd'
+[INFO] [1794900448.760424992] [rosbag2_recorder]: Overriding subscription profile for /delivery_probe/cloud_3
+[INFO] [1794900448.761967852] [rosbag2_recorder]: Subscribed to topic '/delivery_probe/cloud_3'
+[INFO] [1794900448.762177080] [rosbag2_recorder]: Overriding subscription profile for /delivery_probe/cloud_2
+[INFO] [1794900448.762466990] [rosbag2_recorder]: Subscribed to topic '/delivery_probe/cloud_2'
+[INFO] [1794900448.762665685] [rosbag2_recorder]: Overriding subscription profile for /delivery_probe/cloud_1
+[INFO] [1794900448.762967181] [rosbag2_recorder]: Subscribed to topic '/delivery_probe/cloud_1'
+[INFO] [1794900448.763169516] [rosbag2_recorder]: Overriding subscription profile for /delivery_probe/cloud_0
+[INFO] [1794900448.763450911] [rosbag2_recorder]: Subscribed to topic '/delivery_probe/cloud_0'
+[INFO] [1794900448.763522037] [rosbag2_recorder]: Recording...
+[INFO] [1794900448.764378840] [rosbag2_recorder]: All requested topics are subscribed. Stopping discovery...
+[INFO] [1794900461.533891703] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1794900461.534739743] [rosbag2_recorder]: Event publisher thread: Exiting
+[INFO] [1794900461.534806088] [rosbag2_recorder]: Recording stopped

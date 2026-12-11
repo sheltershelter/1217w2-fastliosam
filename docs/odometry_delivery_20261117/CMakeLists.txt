@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.8)
+project(odometry_delivery_probe)
+set(CMAKE_CXX_STANDARD 17)
+find_package(ament_cmake REQUIRED)
+find_package(rclcpp REQUIRED)
+find_package(nav_msgs REQUIRED)
+add_executable(consumer consumer.cpp)
+ament_target_dependencies(consumer rclcpp nav_msgs)

@@ -1,0 +1,53 @@
+<launch>
+
+    <arg name="point_cloud_topic" default="/rslidar_points_32"/> <!--  /rslidar_points_32  最好使用原始、量大的点云-->
+    <arg name="forSlamPointCloudTopic" default="/static_point_ros"/> <!-- /static_point_ros  /all_lidars_preprocessed_without_ground_ros 用于建图的预处理后点云-->
+    <arg name="imu_topic" default="/imu/raw_data"/> <!-- 故意写错"/imu/raw_data"可以避免IMU信息与SLAM融合。 -->
+
+    <!-- 为了防止人在车附近启动建图后，前几秒人站在车辆附近被认为静态点，因此dropout掉前max_delay帧 -->
+    <!-- XG：[30-85] 左右适合，建议自己多调调 -->
+    <!-- 如果是现场进行在线建图，推荐：使用较大的max_delay，并在启动建图后，人员尽快离开车辆附近并保持移动 -->
+    <!-- 车辆在起始点待一段时间再运动建图（因为dropout了前n帧，需要车辆在原地等待进行起始点附近的地图创建） -->
+    <!-- 同时尽可能创造[回环]场景，帮助SLAM回环。 -->
+    <arg name="max_delay" default="-1"/>   <!-- 50 -->
+
+    <!-- 回环参数 -->
+    <arg name="loopTimeThre" default="60.0"/>   <!-- 回环触发时间阈值，越大，则越大，单位：秒 -->
+    <arg name="isLoopMode2D" default="false"/>   <!-- 回环距离检测模式，默认为3D即false；如果希望进行2D检测，改为true。 PS：2D回环的效果不能保证。3D回环效果通常较好。-->
+    
+    <!-- IMU Merge 参数 -->
+    <arg name="pitchShakeThre1D" default="0.10"/>   <!-- IMU抖动阈值：IMU抖动大于此则不参与Merge。越小越能去除抖动对merge的影响，但也会降低merge的频率 -->
+    <arg name="pitchDataThre" default="1.50"/>   <!-- IMU异常阈值：算法估计、IMU测量之间的差值阈值，大于此，则说明IMU的数据太差，异常值剔除。 -->
+    <arg name="coeffP" default="0.990"/>   <!-- Merge中来自算法本身Pitch的融合比例：经验值，不能太小，否则过分依赖IMU会导致其抖动与异常影响算法精度；也不必太小，测试表明，不是越小Z漂就越改善。XG环境测试，0.700附近效果较好。 -->
+    <arg name="coeffR" default="0.990"/>   <!-- Merge中来自算法本身Roll的融合比例：经验值，一般0.9~1.0 -->
+    <arg name="coeffZ" default="0.990"/>   <!-- Merge中来自算法本身Z的融合比例：经验值，如果信任GPS的海拔值，则可以调小。 -->
+
+    <!--- TF -->
+    <!-- <node pkg="tf" type="static_transform_publisher" name="camera_init_to_map"  args="0 0 0 1.570795   0        1.570795 map    camera_init 10" /> -->
+    <!-- <node pkg="tf" type="static_transform_publisher" name="base_link_to_camera" args="0 0 0 -1.570795 -1.570795 0        camera base_link   10" /> -->
+
+    <!--- LeGO-LOAM -->    
+    <node pkg="lego_loam" type="imageProjection"    name="imageProjection">
+        <param name="point_cloud_topic" value="$(arg point_cloud_topic)" />
+    </node>
+
+    <node pkg="lego_loam" type="featureAssociation" name="featureAssociation" output="screen">
+        <param name="imu_topic" value="$(arg imu_topic)" />
+    </node>
+
+    <node pkg="lego_loam" type="mapOptmization"     name="mapOptmization"     output="screen">
+        <param name="imu_topic" value="$(arg imu_topic)" />
+        <param name="forSlamPointCloudTopic" value="$(arg forSlamPointCloudTopic)" />
+        <param name="max_delay" value="$(arg max_delay)" />
+        <param name="loopTimeThre" value="$(arg loopTimeThre)" />
+        <param name="isLoopMode2D" value="$(arg isLoopMode2D)" />
+        <param name="pitchShakeThre1D" value="$(arg pitchShakeThre1D)" />
+        <param name="pitchDataThre" value="$(arg pitchDataThre)" />
+        <param name="coeffP" value="$(arg coeffP)" />
+        <param name="coeffR" value="$(arg coeffR)" />
+        <param name="coeffZ" value="$(arg coeffZ)" />
+    </node>
+    
+    <node pkg="lego_loam" type="transformFusion"    name="transformFusion"    output="screen"/>
+
+</launch>

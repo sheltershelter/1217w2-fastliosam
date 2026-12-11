@@ -1,0 +1,11 @@
+<library path="legacy_median_fill">
+  <class name="legacy_grid_map/MedianFillFilter" type="legacy_grid_map::MedianFillFilter" base_class_type="filters::FilterBase&lt;grid_map::GridMap&gt;">
+    <description>Circular finite-value median fill for the Scout terrain pipeline.</description>
+  </class>
+  <class name="legacy_grid_map/SlopeDeviationFilter" type="legacy_grid_map::SlopeDeviationFilter" base_class_type="filters::FilterBase&lt;grid_map::GridMap&gt;">
+    <description>Standard deviation over a cropped sliding window of slope values.</description>
+  </class>
+  <class name="legacy_grid_map/ClearanceInpaintFilter" type="legacy_grid_map::ClearanceInpaintFilter" base_class_type="filters::FilterBase&lt;grid_map::GridMap&gt;">
+    <description>Legacy inpainting with a validity-only mask for internal clearance terrain.</description>
+  </class>
+</library>

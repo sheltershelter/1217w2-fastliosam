@@ -1,0 +1,220 @@
+{
+  "bag": "/home/shelter/data/bags/mapping_2026-12-09_1609_bumpy_48s",
+  "pcd_export": "/home/shelter/.cache/scout-fastlio2-test/fastlio2_1609_bumpy_48s_0p2m.pcd",
+  "counts": {
+    "relay_scans": 476,
+    "relay_finite_points": 29778041,
+    "received_registered_scans": 473,
+    "frames": {
+      "fast": 473,
+      "ins": 4761,
+      "lego": 119
+    },
+    "raw_imu": 4761
+  },
+  "aligned_poses": 469,
+  "common_time_s": [
+    0.36058974200000005,
+    47.546135425
+  ],
+  "stationary_initial_leveling": {
+    "samples": 151,
+    "mean_acc_m_s2": [
+      0.16621736968984663,
+      -0.0556665519511463,
+      9.710112427086232
+    ],
+    "az_std_m_s2": 0.0019263336768040318,
+    "ins_stationary_speed_max_m_s": 0.02406834496666878,
+    "pitch_deg": -0.9806752845833941,
+    "roll_deg": -0.32846412134206865,
+    "level_angle_deg": 1.0342157207080722,
+    "rotation": [
+      [
+        0.999853523428776,
+        4.905531640212218e-05,
+        -0.01711517690933752
+      ],
+      [
+        4.905531640212218e-05,
+        0.9999835712698133,
+        0.005731909284537879
+      ],
+      [
+        0.01711517690933752,
+        -0.005731909284537879,
+        0.9998370946985893
+      ]
+    ]
+  },
+  "trajectory": {
+    "fast_raw": {
+      "xy_length_m": 44.33906319224236,
+      "xy_end_displacement_m": 32.18032206514355,
+      "z_min_cm": -58.52022224335731,
+      "z_max_cm": 6.660650695596384,
+      "z_end_cm": -58.04737680628054,
+      "minus_ins_end_cm": -58.619187138365824,
+      "minus_ins_max_abs_cm": 58.622053029790614,
+      "minus_ins_rms_cm": 24.491181160995005,
+      "minus_ins_end_abs_cm_per_10m": 13.220664334789543
+    },
+    "fast_leveled": {
+      "xy_length_m": 44.338958806381946,
+      "xy_end_displacement_m": 32.18539246386101,
+      "z_min_cm": -10.868359691866464,
+      "z_max_cm": 34.790362025822176,
+      "z_end_cm": -10.290752651384194,
+      "minus_ins_end_cm": -10.86256298346948,
+      "minus_ins_max_abs_cm": 21.36378757085614,
+      "minus_ins_rms_cm": 10.771379939437283,
+      "minus_ins_end_abs_cm_per_10m": 2.4498913091089487
+    },
+    "lego_online": {
+      "xy_length_m": 44.09046579531257,
+      "xy_end_displacement_m": 32.207073284206366,
+      "z_min_cm": -44.678966971991144,
+      "z_max_cm": 8.21266039867785,
+      "z_end_cm": -43.48874388397177,
+      "minus_ins_end_cm": -44.06055421605706,
+      "minus_ins_max_abs_cm": 46.086205656373146,
+      "minus_ins_rms_cm": 22.39636557293391,
+      "minus_ins_end_abs_cm_per_10m": 9.99321586226955
+    },
+    "ins": {
+      "xy_length_m": 44.39838429902988,
+      "xy_end_displacement_m": 32.113850516503064,
+      "z_min_cm": -0.8191122782439275,
+      "z_max_cm": 16.08281136271076,
+      "z_end_cm": 0.5718103320852874,
+      "minus_ins_end_cm": 0.0,
+      "minus_ins_max_abs_cm": 0.0,
+      "minus_ins_rms_cm": 0.0,
+      "minus_ins_end_abs_cm_per_10m": 0.0
+    }
+  },
+  "pcd": {
+    "fast": {
+      "points": 207258,
+      "corridor_cells": 1813,
+      "ground_relative_to_pose_m": -0.38435585328125044,
+      "height_filtered_cells": 455,
+      "multi_point_cells": 270,
+      "dz_cm": {
+        "p50": 7.623887997387579,
+        "p90": 23.82863538339734,
+        "p95": 30.30054271221161,
+        "p99": 49.54222190976144,
+        "p100": 55.45385032892227
+      },
+      "thresholds": {
+        "0.15": {
+          "corridor": {
+            "raw": 1411,
+            "connected": 1409
+          },
+          "height_filtered": {
+            "raw": 53,
+            "connected": 51
+          }
+        },
+        "0.20": {
+          "corridor": {
+            "raw": 1399,
+            "connected": 1398
+          },
+          "height_filtered": {
+            "raw": 42,
+            "connected": 41
+          }
+        }
+      }
+    },
+    "lego_w2_on": {
+      "points": 50913,
+      "corridor_cells": 1751,
+      "ground_relative_to_pose_m": 0.4201589896491956,
+      "height_filtered_cells": 1737,
+      "multi_point_cells": 523,
+      "dz_cm": {
+        "p50": 8.661472,
+        "p90": 28.97890748,
+        "p95": 31.902266959999995,
+        "p99": 39.10855604999996,
+        "p100": 41.7534143
+      },
+      "thresholds": {
+        "0.15": {
+          "corridor": {
+            "raw": 180,
+            "connected": 164
+          },
+          "height_filtered": {
+            "raw": 167,
+            "connected": 151
+          }
+        },
+        "0.20": {
+          "corridor": {
+            "raw": 148,
+            "connected": 130
+          },
+          "height_filtered": {
+            "raw": 136,
+            "connected": 118
+          }
+        }
+      }
+    },
+    "lego_dyn_off": {
+      "points": 64239,
+      "corridor_cells": 1800,
+      "ground_relative_to_pose_m": 0.4344369779587449,
+      "height_filtered_cells": 983,
+      "multi_point_cells": 355,
+      "dz_cm": {
+        "p50": 7.728860499999998,
+        "p90": 32.466030264000004,
+        "p95": 39.020390670000005,
+        "p99": 46.57202048999997,
+        "p100": 52.6688865
+      },
+      "thresholds": {
+        "0.15": {
+          "corridor": {
+            "raw": 902,
+            "connected": 901
+          },
+          "height_filtered": {
+            "raw": 96,
+            "connected": 96
+          }
+        },
+        "0.20": {
+          "corridor": {
+            "raw": 886,
+            "connected": 884
+          },
+          "height_filtered": {
+            "raw": 81,
+            "connected": 80
+          }
+        }
+      }
+    }
+  },
+  "baselines": {
+    "lego_w2_on": "/home/shelter/ros2_ws/src/map/2026-12-09_1607_online/2026-12-09_16-08-50.pcd",
+    "lego_dyn_off": "/home/shelter/.cache/scout-continuous-w2/nodyn-1609-test/full_reliable_1609_no_dyn.pcd"
+  },
+  "method": {
+    "playback_rate": 0.5,
+    "scan_time": "approximate: firing row × 0.1 s / frame row count; header is first-point stamp",
+    "frames": "FAST IMU origin; gravity leveling from static IMU only; no INS-derived tilt. XY plot uses yaw-only visual alignment.",
+    "voxel_m": 0.2,
+    "corridor_radius_m": 0.8,
+    "exclude_cell_top_above_ground_m": 0.5,
+    "baseline_roi": "Both LeGO PCDs are full-1609 historical exports evaluated along sliced online LeGO trajectory; OFF uses ON trajectory as corridor proxy. FAST uses own matching slice trajectory.",
+    "limits": "No surveyed Z truth; INS contributes to LeGO; bare FAST has no dynamic filter; thickness and connected cells are geometry proxies, not obstacle labels."
+  }
+}

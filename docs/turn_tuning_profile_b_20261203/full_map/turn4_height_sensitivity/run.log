@@ -1,0 +1,8 @@
+0.0s pose [-16.4    5.02   2.95] remaining 49.46 m TRACKING: 
+10.0s pose [-17.36  -1.46   0.02] remaining 45.98 m TRACKING: 
+20.0s pose [-5.11  2.72 -0.1 ] remaining 40.18 m TRACKING: 
+30.0s pose [ 5.34  0.48 -0.27] remaining 32.79 m TRACKING: 
+40.0s pose [13.07 -2.98 -0.48] remaining 26.93 m TRACKING: 
+50.0s pose [ 19.42 -14.09  -1.35] remaining 15.09 m TRACKING: 
+60.0s pose [ 19.68 -20.94  -1.6 ] remaining 8.24 m TRACKING: 
+reached_and_settled 67.00s 0.59m from goal

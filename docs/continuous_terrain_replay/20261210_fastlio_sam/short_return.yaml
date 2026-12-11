@@ -1,0 +1,19 @@
+fast_lio_sam_node:
+  ros__parameters:
+    basic.global_map_publish_keyframe_interval: 5
+    basic.loop_update_hz: 2.0
+    basic.map_frame: map
+    basic.publish_global_map: false
+    basic.vis_hz: 1.0
+    icp.icp_score_threshold: 0.2
+    icp.icp_voxel_resolution: 0.3
+    keyframe.keyframe_threshold: 1.5
+    keyframe.nusubmap_keyframes: 3
+    loop.enable: true
+    loop.loop_detection_radius: 5.0
+    loop.loop_detection_timediff_threshold: 20.0
+    result.save_in_kitti_format: false
+    result.save_map_bag: false
+    result.save_map_pcd: false
+    result.save_voxel_resolution: 0.3
+    result.seq_name: sequence

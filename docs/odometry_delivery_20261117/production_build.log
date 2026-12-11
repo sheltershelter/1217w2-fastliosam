@@ -1,0 +1,35 @@
+[0.288s] WARNING:colcon.colcon_ros.prefix_path.ament:The path '/home/shelter/ros2_ws/src/planning/grid_cost_map/../../../deps/grid_map_runtime/opt/ros/humble' in the environment variable AMENT_PREFIX_PATH doesn't contain any 'local_setup.*' files.
+[0.313s] WARNING:colcon.colcon_core.package_selection:Some selected packages are already built in one or more underlay workspaces:
+	'common' is in: /home/shelter/ros2_ws/install/common
+If a package in a merged underlay workspace is overridden and it installs headers, then all packages in the overlay must sort their include directories by workspace order. Failure to do so may result in build failures or undefined behavior at run time.
+If the overridden package is used by another package in any underlay, then the overriding package in the overlay must be API and ABI compatible or undefined behavior at run time may occur.
+
+If you understand the risks and want to override a package anyways, add the following to the command line:
+	--allow-overriding common
+
+This may be promoted to an error in a future release of colcon-override-check.
+Starting >>> common
+--- stderr: common
+CMake Warning (dev) at CMakeLists.txt:24 (find_package):
+  Policy CMP0074 is not set: find_package uses <PackageName>_ROOT variables.
+  Run "cmake --help-policy CMP0074" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+
+  CMake variable PCL_ROOT is set to:
+
+    /usr
+
+  For compatibility, CMake is ignoring the variable.
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+---
+Finished <<< common [2.02s]
+Starting >>> local_planning
+Starting >>> tracking
+Finished <<< tracking [14.5s]
+Finished <<< local_planning [16.3s]
+Starting >>> running
+Finished <<< running [0.08s]
+
+Summary: 4 packages finished [18.7s]
+  1 package had stderr output: common

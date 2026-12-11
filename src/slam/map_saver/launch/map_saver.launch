@@ -1,0 +1,10 @@
+<launch>
+
+<!-- 话题/laser_cloud_surround ：lego-loam中，maoOptmization.cpp中发布的所需的点云话题 -->
+    <arg name="point_cloud_topic" default="/laser_cloud_surround"/>
+
+    <node pkg="map_saver" type="map_saver" name="map_saver" output="screen">
+        <param name="point_cloud_topic" value="$(arg point_cloud_topic)" />
+    </node>
+
+</launch>

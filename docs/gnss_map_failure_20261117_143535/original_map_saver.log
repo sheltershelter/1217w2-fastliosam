@@ -1,0 +1,11 @@
+[INFO] [1794897335.004694021] [map_saver]: map_saver started.
+[INFO] [1794897335.009091671] [map_saver]: Saving map from /laser_cloud_surround into frame map (service-triggered)
+[INFO] [1794897335.361095260] [map_saver]: received GNSS map origin from /gnss_origin
+[WARN] [1794897335.562428678] [map_saver]: cannot map GNSS waypoint into map: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[WARN] [1794897335.713868850] [map_saver]: cannot map GNSS waypoint into map: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[WARN] [1794897335.865275414] [map_saver]: cannot map GNSS waypoint into map: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[INFO] [1794897339.415855496] [map_saver]: Recorded GNSS/map point at 0.50 m: map=(-0.095, -0.035, 0.001)
+[INFO] [1794897342.515986440] [map_saver]: Recorded GNSS/map point at 1.00 m: map=(-0.052, -0.009, 0.003)
+[INFO] [1794897346.616108337] [map_saver]: Recorded GNSS/map point at 1.50 m: map=(-0.070, -0.002, 0.002)
+[INFO] [1794897348.317381178] [map_saver]: Recorded GNSS/map point at 2.00 m: map=(0.222, 0.014, 0.003)
+[INFO] [1794897524.049397381] [map_saver]: point cloud map has saved to /home/shelter/ros2_ws/src/map/2026-11-17_14-32-40/2026-11-17_14-35-35.pcd

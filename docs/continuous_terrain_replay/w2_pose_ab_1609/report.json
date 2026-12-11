@@ -1,0 +1,221 @@
+{
+  "bags": {
+    "pose_slice": "/home/shelter/data/bags/mapping_2026-12-09_1609_bumpy_48s",
+    "w2_static_full": "/home/shelter/data/bags/mapping_2026-12-09_1609"
+  },
+  "fast_replay": {
+    "counts": {
+      "relay_scans": 476,
+      "relay_finite_points": 29778041,
+      "received_registered_scans": 473,
+      "frames": {
+        "fast": 473,
+        "ins": 4761,
+        "lego": 119
+      }
+    },
+    "level": {
+      "samples": 151,
+      "mean_acc_m_s2": [
+        0.16621736968984663,
+        -0.0556665519511463,
+        9.710112427086232
+      ],
+      "az_std_m_s2": 0.0019263336768040318,
+      "ins_stationary_speed_max_m_s": 0.02406834496666878,
+      "pitch_deg": -0.9806752845833941,
+      "roll_deg": -0.32846412134206865,
+      "level_angle_deg": 1.0342157207080722,
+      "rotation": [
+        [
+          0.999853523428776,
+          4.905531640212218e-05,
+          -0.01711517690933752
+        ],
+        [
+          4.905531640212218e-05,
+          0.9999835712698133,
+          0.005731909284537879
+        ],
+        [
+          0.01711517690933752,
+          -0.005731909284537879,
+          0.9998370946985893
+        ]
+      ]
+    },
+    "playback_rate": 0.5,
+    "point_time": "Estimated relative seconds = firing-row index × 0.1 s / frame row count. The recorded 48 s cloud has no native per-point timestamp.",
+    "scope": "Offline replay of the recorded scan and IMU stream; no live-rate or surveyed accuracy validation."
+  },
+  "pairing": {
+    "raw_clouds": 476,
+    "w2_static_in_slice": 476,
+    "ground_in_slice": 476,
+    "lego_backend_poses": 119,
+    "fast_matched_to_scan": 473,
+    "shared_frames": 470,
+    "backend_exact_shared_frames": 118,
+    "common_scans_from_slice_start_s": [
+      0.299496951,
+      47.585431951000004
+    ],
+    "fast_end_time_minus_nominal_ms_min_median_max": [
+      -0.07329,
+      -0.069476,
+      -0.06923699999999999
+    ],
+    "static_input_points_each": 13413547,
+    "ground_input_points_each": 707470
+  },
+  "transform": {
+    "lego": "recorded map <- vmap, backend vmap <- vveh, recorded vveh <- veh",
+    "fast": "static IMU gravity correction, original FAST IMU pose, recorded imu_link <- veh",
+    "fast_heading_adjustment_deg": -0.024676464580343112,
+    "translation": "each vehicle position sampled at the same first stationary scan is the origin; no later fit",
+    "timing": "W2 and backend paired by scan identity; backend header follows the first point but mapping uses features corrected to the scan end; FAST publication uses scan end stamp. Match FAST to raw start + 0.1s within 20ms. Linear XYZ and angular SLERP for non-backend frames."
+  },
+  "metric": {
+    "grid_m": 0.2,
+    "common_corridor_radius_m": 0.8,
+    "corridor": "mean XY path of the two aligned sources",
+    "ground": "same-scan W2 ground labels intersected with static cloud by position <=0.1 mm; per-cell P95–P05 before voxelization with at least 5 points from at least 3 scans, metric reported on cells valid in both maps",
+    "full": "accumulate identical points, take XYZ centroid per 0.2m 3D voxel, compare max-min Z in joint XY cells with at least 2 voxel centroids",
+    "shifted_grid": "repeat ground metric with XY grid shifted 0.1m in both directions",
+    "equal_pose_cadence": "retain only FAST poses from exact backend scans, then interpolate to the same static scans with the same method as LeGO; compare all three on common ground cells"
+  },
+  "trajectory": {
+    "LeGO-LOAM": {
+      "xy_length_m": 44.09563979224429,
+      "relative_end_z_cm": -43.380526390208054
+    },
+    "FAST-LIO2": {
+      "xy_length_m": 44.298515382511006,
+      "relative_end_z_cm": -10.78919905968182
+    }
+  },
+  "maps": {
+    "LeGO-LOAM": {
+      "file": "lego_w2_static.pcd",
+      "voxel_centroids": 95512
+    },
+    "FAST-LIO2": {
+      "file": "fastlio2_w2_static.pcd",
+      "voxel_centroids": 86821
+    }
+  },
+  "results": {
+    "ground_all": {
+      "eligible_cells": {
+        "LeGO-LOAM": 1757,
+        "FAST-LIO2": 1756
+      },
+      "common_cells": 1751,
+      "same_cells": {
+        "LeGO-LOAM": {
+          "median_cm": 15.846040099859238,
+          "p95_cm": 30.806881189346313,
+          "cells_ge_20cm": 470
+        },
+        "FAST-LIO2": {
+          "median_cm": 9.9772435054183,
+          "p95_cm": 21.01071476936339,
+          "cells_ge_20cm": 112
+        }
+      },
+      "fast_thinner_cells": 1504,
+      "median_paired_delta_cm": -5.422616004943831
+    },
+    "ground_exact_backend": {
+      "eligible_cells": {
+        "LeGO-LOAM": 1621,
+        "FAST-LIO2": 1621
+      },
+      "common_cells": 1574,
+      "same_cells": {
+        "LeGO-LOAM": {
+          "median_cm": 8.671229295432568,
+          "p95_cm": 24.144630357623086,
+          "cells_ge_20cm": 141
+        },
+        "FAST-LIO2": {
+          "median_cm": 8.932139697717503,
+          "p95_cm": 24.44974207691846,
+          "cells_ge_20cm": 144
+        }
+      },
+      "fast_thinner_cells": 812,
+      "median_paired_delta_cm": -0.1612396771088237
+    },
+    "ground_shifted_grid": {
+      "eligible_cells": {
+        "LeGO-LOAM": 1759,
+        "FAST-LIO2": 1760
+      },
+      "common_cells": 1751,
+      "same_cells": {
+        "LeGO-LOAM": {
+          "median_cm": 15.711526945233341,
+          "p95_cm": 31.053171381354332,
+          "cells_ge_20cm": 466
+        },
+        "FAST-LIO2": {
+          "median_cm": 10.11380113661289,
+          "p95_cm": 20.931130913086214,
+          "cells_ge_20cm": 107
+        }
+      },
+      "fast_thinner_cells": 1496,
+      "median_paired_delta_cm": -5.529847294092169
+    },
+    "full_voxel_corridor": {
+      "eligible_cells": {
+        "LeGO-LOAM": 1681,
+        "FAST-LIO2": 1516
+      },
+      "common_cells": 1454,
+      "same_cells": {
+        "LeGO-LOAM": {
+          "median_cm": 27.880214154720306,
+          "p95_cm": 62.54706919193267,
+          "cells_ge_20cm": 941
+        },
+        "FAST-LIO2": {
+          "median_cm": 9.778519719839096,
+          "p95_cm": 47.121382951736415,
+          "cells_ge_20cm": 469
+        }
+      },
+      "fast_thinner_cells": 1148,
+      "median_paired_delta_cm": -12.101700529456139
+    },
+    "ground_equal_pose_cadence": {
+      "eligible_cells": {
+        "LeGO-LOAM": 1757,
+        "FAST-LIO2": 1756
+      },
+      "common_cells": 1750,
+      "same_cells": {
+        "LeGO-LOAM": {
+          "median_cm": 15.843538641929628,
+          "p95_cm": 30.80728700757026,
+          "cells_ge_20cm": 470
+        },
+        "FAST-LIO2": {
+          "median_cm": 9.97938203625381,
+          "p95_cm": 21.013204336166368,
+          "cells_ge_20cm": 112
+        },
+        "FAST-LIO2 resampled": {
+          "median_cm": 16.233525238931193,
+          "p95_cm": 31.43042875733226,
+          "cells_ge_20cm": 531
+        }
+      },
+      "fast_thinner_cells": 1502,
+      "median_paired_delta_cm": -5.426309946924447,
+      "shared_frames": 469,
+      "fast_resampled_pose_anchors": 118
+    }
+  }
+}

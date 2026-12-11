@@ -1,0 +1,9 @@
+{
+  "domain": 96,
+  "localhost_only": true,
+  "scans_sent": 6,
+  "outputs_received": 6,
+  "all_outputs_match_serial_and_parallel_reference": true,
+  "source_timestamp_preserved_to_PCL_microsecond_precision": true,
+  "hardware_nodes_started": false
+}

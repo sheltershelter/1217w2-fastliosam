@@ -1,0 +1,163 @@
+{
+  "bag_start": "2026-11-17T13:47:01.470+08:00",
+  "bag_end": "2026-11-17T13:49:55.747+08:00",
+  "bag_duration_sec": 174.27732253074646,
+  "driving_start": "2026-11-17T13:47:30.466+08:00",
+  "driving_end": "2026-11-17T13:49:41.057+08:00",
+  "driving_duration_sec": 130.59042191505432,
+  "stop_episode_count": 47,
+  "stop_onset_causes": {
+    "Local map timeout": 42,
+    "Planner failed / blocked candidates": 2,
+    "TF timeout": 3
+  },
+  "blocked_duration_sec": 18.87852168083191,
+  "tracking_state_duration_sec": {
+    "WAITING: waiting for a stamped goal": 0,
+    "BLOCKED: trajectory missing or stale": 14.929224967956543,
+    "TRACKING: ": 111.71190023422241,
+    "BLOCKED: map -> veh TF is stale": 3.949296712875366,
+    "REACHED: goal reached; waiting for a new goal": 0
+  },
+  "driving_command_mean_mps": 0.1724262734584451,
+  "driving_feedback_mean_mps": 0.16927641653905054,
+  "driving_command_fraction_ge_0_45": 0.11872845653006511,
+  "driving_command_max_mps": 0.5,
+  "driver_status_counts_during_drive": {
+    "ACTIVE": 1085,
+    "PARKED": 189,
+    "WAITING_INPUTS": 30,
+    "STATUS_TIMEOUT": 2
+  },
+  "waiting_inputs_reset_reasons": {
+    "BRAKE_REQUESTED": 30
+  },
+  "driver_status_timeout_samples": [
+    {
+      "time": "2026-11-17T13:47:56.566+08:00",
+      "age": 0.35596224300002177,
+      "interval": 0.2197978700000931,
+      "max_interval": 0.4000102439999864
+    },
+    {
+      "time": "2026-11-17T13:47:57.768+08:00",
+      "age": 0.35682317599980706,
+      "interval": 0.19974877300001026,
+      "max_interval": 0.4000102439999864
+    }
+  ],
+  "driver_command_timeout_count": 0,
+  "driver_brake_timeout_count": 0,
+  "topic_timing": {
+    "/cmd_vel": {
+      "count": 3485,
+      "rate_hz": 19.99999933757412,
+      "median_gap_sec": 0.050002455711364746,
+      "p95_gap_sec": 0.05295295715332031,
+      "max_gap_sec": 0.08722567558288574,
+      "gaps_gt_1_sec": 0
+    },
+    "/brake": {
+      "count": 3485,
+      "rate_hz": 19.999999200709272,
+      "median_gap_sec": 0.050003767013549805,
+      "p95_gap_sec": 0.05306648015975952,
+      "max_gap_sec": 0.08722782135009766,
+      "gaps_gt_1_sec": 0
+    },
+    "/chassis/measured_twist": {
+      "count": 1732,
+      "rate_hz": 9.999981700615567,
+      "median_gap_sec": 0.10001277923583984,
+      "p95_gap_sec": 0.10301339626312256,
+      "max_gap_sec": 0.13557028770446777,
+      "gaps_gt_1_sec": 0,
+      "median_receive_age_sec": 0.00022935867309570312,
+      "p95_receive_age_sec": 0.0022115945816040014,
+      "max_receive_age_sec": 0.0361783504486084
+    },
+    "/rslidar_points_fairy": {
+      "count": 731,
+      "rate_hz": 4.220909531846596,
+      "median_gap_sec": 0.19763123989105225,
+      "p95_gap_sec": 0.6010801672935486,
+      "max_gap_sec": 1.6994378566741943,
+      "gaps_gt_1_sec": 4,
+      "median_receive_age_sec": 0.10250258445739746,
+      "p95_receive_age_sec": 0.10748445987701416,
+      "max_receive_age_sec": 0.1149911880493164
+    },
+    "/all_lidars_preprocessed_ros": {
+      "count": 490,
+      "rate_hz": 2.815410734433764,
+      "median_gap_sec": 0.27609777450561523,
+      "p95_gap_sec": 0.9824728965759271,
+      "max_gap_sec": 1.9360346794128418,
+      "gaps_gt_1_sec": 23,
+      "median_receive_age_sec": 0.27949845790863037,
+      "p95_receive_age_sec": 0.34016020298004146,
+      "max_receive_age_sec": 0.378068208694458
+    },
+    "/ndt_out/ndt_pose": {
+      "count": 472,
+      "rate_hz": 2.7111208262002635,
+      "median_gap_sec": 0.27399230003356934,
+      "p95_gap_sec": 1.0239958763122559,
+      "max_gap_sec": 2.2655415534973145,
+      "gaps_gt_1_sec": 28,
+      "median_receive_age_sec": 0.32901060581207275,
+      "p95_receive_age_sec": 0.43187943696975706,
+      "max_receive_age_sec": 0.5590517520904541
+    },
+    "/grid_cost_map/local_occupancy_grid_map": {
+      "count": 467,
+      "rate_hz": 2.696708713625685,
+      "median_gap_sec": 0.2782747745513916,
+      "p95_gap_sec": 1.0082852840423584,
+      "max_gap_sec": 1.9376142024993896,
+      "gaps_gt_1_sec": 25,
+      "median_receive_age_sec": 0.30561327934265137,
+      "p95_receive_age_sec": 0.3685298442840576,
+      "max_receive_age_sec": 0.40456366539001465
+    },
+    "/odom_by_imu_gnss": {
+      "count": 12612,
+      "rate_hz": 72.36169920767651,
+      "median_gap_sec": 0.012410640716552734,
+      "p95_gap_sec": 0.02498757839202881,
+      "max_gap_sec": 0.07170891761779785,
+      "gaps_gt_1_sec": 0,
+      "median_receive_age_sec": 0.0019394159317016602,
+      "p95_receive_age_sec": 0.006191992759704585,
+      "max_receive_age_sec": 0.0467226505279541
+    }
+  },
+  "matched_stage_delays": {
+    "/rslidar_points_fairy -> /all_lidars_preprocessed_ros": {
+      "matched": 225,
+      "downstream_count": 490,
+      "median_recorded_stage_delay_sec": 0.1664571762084961,
+      "p95_recorded_stage_delay_sec": 0.22970719337463377,
+      "max_recorded_stage_delay_sec": 0.26523542404174805
+    },
+    "/all_lidars_preprocessed_ros -> /ndt_out/ndt_pose": {
+      "matched": 450,
+      "downstream_count": 472,
+      "median_recorded_stage_delay_sec": 0.04195547103881836,
+      "p95_recorded_stage_delay_sec": 0.12104591131210327,
+      "max_recorded_stage_delay_sec": 0.24429774284362793
+    },
+    "/all_lidars_preprocessed_ros -> /grid_cost_map/local_occupancy_grid_map": {
+      "matched": 451,
+      "downstream_count": 467,
+      "median_recorded_stage_delay_sec": 0.02057051658630371,
+      "p95_recorded_stage_delay_sec": 0.03565824031829834,
+      "max_recorded_stage_delay_sec": 0.07156777381896973
+    }
+  },
+  "recording_limitations": [
+    "Raw cloud is recorded best-effort. Many preprocessed clouds have no matching raw cloud in bag; raw receive gaps do not establish physical LiDAR frame loss.",
+    "Times are recorder receipt times and message header times, not instrumented CPU execution intervals.",
+    "Planner failure establishes that no candidate passed its checks, not whether the physical obstacle was real."
+  ]
+}

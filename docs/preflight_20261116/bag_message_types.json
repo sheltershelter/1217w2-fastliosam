@@ -1,0 +1,47 @@
+[
+  {
+    "bag": "record_20261113_174623",
+    "raw_messages": 90498,
+    "messages_by_type": {
+      "MSG_RAW_SENSORS": 2932,
+      "MSG_NED_VEL": 9053,
+      "MSG_BODY_VEL": 8339,
+      "MSG_ACCELERATION": 7776,
+      "MSG_BODY_ACCELERATION": 6573,
+      "MSG_EULER_ORIEN": 2280,
+      "MSG_QUAT_ORIEN": 4819,
+      "MSG_AHRS": 10094,
+      "MSG_EULER_ORIEN_STD_DEV": 9975,
+      "MSG_QUAT_ORIEN_STD_DEV": 9338,
+      "MSG_DCM_ORIEN": 3405,
+      "MSG_LOCAL_MAG_FIELD": 3342,
+      "MSG_INS_GPS": 5005,
+      "MSG_SYS_STATE": 664,
+      "MSG_UNIX_TIME": 1005,
+      "MSG_STATUS": 973,
+      "MSG_MAG_FIELD2": 4917,
+      "MSG_AUTOMOTIVE": 8
+    }
+  },
+  {
+    "bag": "record_20261116_110053",
+    "raw_messages": 13312,
+    "messages_by_type": {
+      "MSG_NED_VEL": 1404,
+      "MSG_MAG_FIELD2": 507,
+      "MSG_AHRS": 3900,
+      "MSG_INS_GPS": 1891,
+      "MSG_ACCELERATION": 400,
+      "MSG_EULER_ORIEN_STD_DEV": 2437,
+      "MSG_BODY_ACCELERATION": 318,
+      "MSG_EULER_ORIEN": 477,
+      "MSG_BODY_VEL": 700,
+      "MSG_QUAT_ORIEN_STD_DEV": 719,
+      "MSG_QUAT_ORIEN": 236,
+      "MSG_UNIX_TIME": 184,
+      "MSG_STATUS": 132,
+      "MSG_LOCAL_MAG_FIELD": 3,
+      "MSG_AUTOMOTIVE": 4
+    }
+  }
+]

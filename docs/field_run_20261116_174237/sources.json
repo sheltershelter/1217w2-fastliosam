@@ -1,0 +1,27 @@
+[
+  {
+    "source": "/home/shelter/.ros/log/main_path_follow_19260_1794821990298.log",
+    "archive": "raw_logs/controller.log",
+    "sha256": "044c2576d6468bae204df0ca1873dc198267446cdbaaaf6b0c36591d880054f0"
+  },
+  {
+    "source": "/home/shelter/.ros/log/python3_19262_1794821990586.log",
+    "archive": "raw_logs/chassis.log",
+    "sha256": "fae3fb618c17c6732b00351326c20b5de6949922632f63c83f0d0fd363c6a656"
+  },
+  {
+    "source": "/home/shelter/.ros/log/local_planning_19258_1794821990299.log",
+    "archive": "raw_logs/local_planning.log",
+    "sha256": "f4ba6739c0546f4d9619e1807be8c1d068ad3e21e87c49651c9e893b9bd61251"
+  },
+  {
+    "source": "/home/shelter/.ros/log/ndt_localizer_core_19252_1794821990308.log",
+    "archive": "raw_logs/ndt_localizer.log",
+    "sha256": "48f3b5ea7f0c72f79d972924b35b28b4db1233f48b408e1d75a5f1896fbd01c7"
+  },
+  {
+    "source": "/home/shelter/.ros/log/2026-11-16-17-39-50-160777-shelter-Legion-Y7000P-IAH7-19233/launch.log",
+    "archive": "raw_logs/launch.log",
+    "sha256": "f14c24459b39879bd19cd2ef5a21afc198198a36481fa3e268c586a644416180"
+  }
+]

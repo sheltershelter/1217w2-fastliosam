@@ -1,0 +1,47 @@
+{
+  "label": "light_old_stamp",
+  "domain": 89,
+  "localhost_only": false,
+  "fault": "old_stamp",
+  "hardware_started": false,
+  "control_outputs_remapped": true,
+  "published": {
+    "odom": 1300,
+    "injected_old_stamp_messages": 80
+  },
+  "steady_tracking_states": {
+    "TRACKING: ": 179,
+    "BLOCKED: odometry is stale": 16,
+    "BLOCKED: trajectory missing or stale": 1
+  },
+  "consumer_freshness_warnings": [
+    {
+      "t": 1794900777.8603685,
+      "node": "local_planning",
+      "text": "[LocalPlanning]: stale input: map=0.017s odom=0.707s TF=0.017s"
+    }
+  ],
+  "max_command_mps": 0.5,
+  "empty_paths_after_warmup": 8,
+  "recorder_odom_max_age_sec": 0.7031126022338867,
+  "input_diagnostics": {
+    "local_planning": {
+      "count": 98,
+      "max_loop_gap_ms": 100.136329,
+      "max_work_ms": 0.599809,
+      "max_spin_ms": 0.460897,
+      "max_odom_entry_age_sec": 0.707180398,
+      "max_odom_since_callback_sec": 0.000532453,
+      "max_odom_accepted_age_sec": 0.707523488
+    },
+    "tracking": {
+      "count": 196,
+      "max_loop_gap_ms": 50.195229,
+      "max_work_ms": 0.370711,
+      "max_spin_ms": 0.167796,
+      "max_odom_entry_age_sec": 0.706460964,
+      "max_odom_since_callback_sec": 0.000267891,
+      "max_odom_accepted_age_sec": 0.706518411
+    }
+  }
+}

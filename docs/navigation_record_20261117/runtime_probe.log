@@ -1,0 +1,23 @@
+[INFO] [launch]: All log files can be found below /home/shelter/.ros/log/2026-11-17-11-58-16-607966-shelter-Legion-Y7000P-IAH7-9386
+[INFO] [launch]: Default logging verbosity is set to INFO
+Navigation bag: /tmp/navigation_record_probe_ytgrxfn7/bag
+Configuration/map snapshot: /tmp/navigation_record_probe_ytgrxfn7/bag_context
+[INFO] [ros2-1]: process started with pid [9387]
+[ros2-1] stdin is not a terminal device. Keyboard handling disabled.[INFO] [1794887896.814802627] [rosbag2_recorder]: Press SPACE for pausing/resuming
+[ros2-1] [INFO] [1794887896.815928899] [rosbag2_storage]: Opened database '/tmp/navigation_record_probe_ytgrxfn7/bag/bag_0.db3' for READ_WRITE.
+[ros2-1] [INFO] [1794887896.816797275] [rosbag2_recorder]: Listening for topics...
+[ros2-1] [INFO] [1794887896.816810450] [rosbag2_recorder]: Event publisher thread: Starting
+[ros2-1] [INFO] [1794887896.817359310] [rosbag2_recorder]: Overriding subscription profile for /tracking/state
+[ros2-1] [INFO] [1794887896.818321320] [rosbag2_recorder]: Subscribed to topic '/tracking/state'
+[ros2-1] [INFO] [1794887896.818464084] [rosbag2_recorder]: Overriding subscription profile for /tf_static
+[ros2-1] [INFO] [1794887896.820541510] [rosbag2_recorder]: Subscribed to topic '/tf_static'
+[ros2-1] [INFO] [1794887896.820959200] [rosbag2_recorder]: Subscribed to topic '/rosout'
+[ros2-1] [INFO] [1794887896.821220373] [rosbag2_recorder]: Subscribed to topic '/parameter_events'
+[ros2-1] [INFO] [1794887896.821774506] [rosbag2_recorder]: Subscribed to topic '/cmd_vel'
+[ros2-1] [INFO] [1794887896.821810943] [rosbag2_recorder]: Recording...
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [ros2-1]: sending signal 'SIGINT' to process[ros2-1]
+[ros2-1] [INFO] [1794887898.428470044] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[ros2-1] [INFO] [1794887898.429215177] [rosbag2_recorder]: Event publisher thread: Exiting
+[ros2-1] [INFO] [1794887898.429337063] [rosbag2_recorder]: Recording stopped
+[INFO] [ros2-1]: process has finished cleanly [pid 9387]

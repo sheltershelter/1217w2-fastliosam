@@ -1,0 +1,42 @@
+{
+  "bag": "/home/shelter/data/bags/stage4_w2_flat_20261209_1030",
+  "time_s": [
+    2,
+    57
+  ],
+  "corridor_only_same_recorded_maps": {
+    "old": {
+      "maps": 547,
+      "front_within_3m": 76,
+      "side_corridor_hit": 362,
+      "latch_active": 395,
+      "cap_at_or_below_0405": 395,
+      "cap_at_or_below_0405_pct": 72.21206581352834
+    },
+    "fit": {
+      "maps": 547,
+      "front_within_3m": 76,
+      "side_corridor_hit": 4,
+      "latch_active": 124,
+      "cap_at_or_below_0405": 124,
+      "cap_at_or_below_0405_pct": 22.6691042047532
+    }
+  },
+  "preview_wheel_at_odom_receive_time_proxy": {
+    "counts": {
+      "odom_messages": 5475,
+      "fresh_wheel": 5475,
+      "preview_eligible": 5456
+    },
+    "wheel_ins_abs_delta_p95_mps": 0.07857575817097572,
+    "observed_chassis_state_counts": {
+      "ACTIVE": 542,
+      "PARKED": 286
+    },
+    "status_max_interval_s": 0.400002078,
+    "reported_input_reset_reasons": {
+      "BRAKE_REQUESTED": 828
+    }
+  },
+  "limitations": "Observed status is sampled; missing transient watchdog states cannot be ruled out. Odometry receive-time audit is a proxy, not planner tick telemetry."
+}

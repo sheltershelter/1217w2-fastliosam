@@ -1,0 +1,46 @@
+{
+  "label": "light_pause",
+  "domain": 89,
+  "localhost_only": false,
+  "fault": "pause",
+  "hardware_started": false,
+  "control_outputs_remapped": true,
+  "published": {
+    "odom": 1220,
+    "injected_odom_pause_ticks": 80
+  },
+  "steady_tracking_states": {
+    "TRACKING: ": 185,
+    "BLOCKED: odometry is stale": 11
+  },
+  "consumer_freshness_warnings": [
+    {
+      "t": 1794900764.6766768,
+      "node": "local_planning",
+      "text": "[LocalPlanning]: stale input: map=0.013s odom=0.593s TF=0.513s"
+    }
+  ],
+  "max_command_mps": 0.5,
+  "empty_paths_after_warmup": 5,
+  "recorder_odom_max_age_sec": 0.004104137420654297,
+  "input_diagnostics": {
+    "local_planning": {
+      "count": 98,
+      "max_loop_gap_ms": 100.176717,
+      "max_work_ms": 0.724155,
+      "max_spin_ms": 0.597267,
+      "max_odom_entry_age_sec": 0.893118025,
+      "max_odom_since_callback_sec": 0.800209681,
+      "max_odom_accepted_age_sec": 0.893386333
+    },
+    "tracking": {
+      "count": 196,
+      "max_loop_gap_ms": 50.148135,
+      "max_work_ms": 0.497217,
+      "max_spin_ms": 0.181425,
+      "max_odom_entry_age_sec": 0.897368742,
+      "max_odom_since_callback_sec": 0.850275384,
+      "max_odom_accepted_age_sec": 0.947715807
+    }
+  }
+}

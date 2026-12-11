@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>terrain_mppi_replay</name>
+  <version>0.1.0</version>
+  <description>Offline Nav2 Humble traversability replay for SCOUT MINI.</description>
+  <maintainer email="navigation@example.invalid">Navigation workspace</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>rclcpp</depend>
+  <depend>rclcpp_lifecycle</depend>
+  <depend>nav2_costmap_2d</depend>
+  <depend>nav2_mppi_controller</depend>
+  <depend>nav_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>pluginlib</depend>
+  <depend>tf2_ros</depend>
+  <depend>opencv</depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

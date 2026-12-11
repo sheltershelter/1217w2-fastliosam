@@ -1,0 +1,58 @@
+{
+  "bag": "/home/shelter/data/bags/mapping_2026-12-09_1609",
+  "mode": "legacy_dynamic_filter (doMurgeTheGroundPoints=true, filter_ground_in_dynamic_cells=false)",
+  "pcd_path": "/home/shelter/.cache/scout-continuous-w2/legacydyn-1609-test/full_reliable_1609_legacy_dyn.pcd",
+  "map_topic": {
+    "count": 34,
+    "latest_points": 52466,
+    "latest_stamp_ns": 1796803974154024124
+  },
+  "matched_slam_poses": 401,
+  "slam_xy_length_m": 45.16201120739838,
+  "ins_xy_length_m": 44.624367150800566,
+  "slam_z_end_cm": -42.59475934104141,
+  "slam_minus_ins_end_cm": -42.24533252652718,
+  "slam_minus_ins_end_cm_per_10m": 9.35417431533842,
+  "dynamic_filter": {
+    "frames": 1610,
+    "moving_dyn_ratio_p50_pct": 36.847375251871775,
+    "moving_dyn_ratio_p95_pct": 67.31178466329457,
+    "moving_dyn_ratio_max_pct": 78.35862277562131,
+    "stationary_dyn_ratio_p50_pct": 0.08411929645679328
+  },
+  "pcd_legacy_dyn": {
+    "points": 52466,
+    "corridor_cells": 1482,
+    "road_cells": 1211,
+    "road_multi_cells": 547,
+    "road_multi_dz_cm": {
+      "n": 547,
+      "min": 0.008090080255485077,
+      "max": 39.487510968884045,
+      "p50": 3.8696204467550177,
+      "p90": 22.09909725302662,
+      "p95": 27.927600085167803,
+      "p99": 34.45259253320149
+    },
+    "thresholds": {
+      "0.15": {
+        "raw_corridor_raw": 232,
+        "raw_corridor_confirmed": 159,
+        "road_raw": 67,
+        "road_confirmed": 55
+      },
+      "0.20": {
+        "raw_corridor_raw": 199,
+        "raw_corridor_confirmed": 124,
+        "road_raw": 62,
+        "road_confirmed": 47
+      }
+    },
+    "corridor_box_z_bands": {
+      "total": 21281,
+      "lt_0p6": 10936,
+      "0p6_to_1p8": 4348,
+      "ge_1p8": 5997
+    }
+  }
+}

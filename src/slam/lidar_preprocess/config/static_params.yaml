@@ -1,0 +1,88 @@
+#所有节点的数据都需要写到这个文件中
+#点云预处理节点
+# veh 原点为车体几何中心，离地 0.1225 m；X 向前、Y 向左、Z 向上。
+
+ground_remove_and_point_concat:
+  min_dist: 0.2 #过近点滤除阈值
+  leaf_size: 0.2 #降采样参数
+  ground_voxel_leaf_size: 0.6 # 已分类地面点云，试验配置可覆写
+  cell_size: 0.10 #栅格尺寸，越小则栅格数量越多，精准但耗算力//0.22
+  # z_threshold: -0.2 #点云高度上限，滤除过高点阈值## 特别提醒！XG需求才负数，消除过低树枝影响。如果过洞穴桥梁，务必为正数！！
+  z_threshold: 10.0 #点云高度上限，滤除过高点阈值## 特别提醒！XG需求才负数，消除过低树枝影响。如果过洞穴桥梁，务必为正数！！
+  y_threshold: 0.29000 # 车宽 0.580 m 的半宽
+  x_threshold: 0.34783 # 车长 0.69566 m 的半长
+  lidar2veh_x: 0.0 # 点云已由 T_middle2veh 转至 veh，滤除中心无需再次偏移
+  lidar2veh_y: 0.0
+  ground_remove_threshold: 0.2 #同一xy处z的跳变阈值，小于此则为地面点
+  ground_z: -0.1225 # 地面在 veh 坐标系中的高度
+  ground_beyond_threshold: 0.35 #这个值+地面大概高度(即“人为设定的地面点最大高度”)以上的点肯定被考虑为非地面点
+  use_autoware_scan_ground_filter: false # 普通启动沿用车端已安装的分类，连续地形配置可显式开启
+  autoware_scan_ground_filter:
+    # 以 ground_z 为地面零点，关闭 elevation grid 和前轮虚拟地面点。
+    global_slope_max_angle_deg: 10.0
+    local_slope_max_angle_deg: 10.0
+    radial_divider_angle_deg: 1.0
+    split_points_distance_tolerance: 0.2 # m
+    split_height_distance: 0.02 # m
+
+  middle_lidar_sub_topic: /rslidar_points_fairy
+  front_lidar_sub_topic: /rslidar_points_16A
+  left_lidar_sub_topic: /rslidar_points_16B
+  right_lidar_sub_topic: /rslidar_points_16C
+
+  T_middle2veh:  # Fairy 雷达原点 -> veh：X=-0.003 m，Z=0.675-0.1225 m
+    [ 1,          0,        0,        -0.003,
+    0,       1,      0,         0,
+    0,       0,      1,         0.5525,
+    0.,         0.,         0.,         1.  ]
+#16A: deg-> X0 Y-45 Z-180
+  # T_front2middle:  #16A
+  # [    1,       0,      0,       2.6500,
+  #       0,       0.99965732,      0.02617695,      0.000000,
+  #       0,       -0.02617695,      0.99965732,       -0.95000,
+  #       0.000000,       0.000000,       0.000000,       1.000000]
+
+  T_front2middle:  #16A -- 20251215change
+    [    1,       0,      0,       2.7000,
+        0,       1,     0,      0.000000,
+        0,       0,     1,       -0.77000,
+        0.000000,       0.000000,       0.000000,       1.000000]
+
+#16B: deg-> X-45 Y0 Z-90   X轴正方向为车头方向（雷达左侧）
+  T_left2middle:  #16B  225
+    [     0.000000,       1.000000,       0.000000,       1.4250000,
+        -0.707107,      0.000000,       0.707107,       1.00000,
+        0.707107,       -0.000000,      0.707107,       -0.500000,
+        0.000000,       0.000000,       0.000000,       1.000000]
+#16C: deg-> X45 Y0 Z90   X轴正方向为车头方向（雷达左侧）
+  T_right2middle:  #16C
+    [     0.000000,       -1.000000,      0.000000,       1.4250000,
+        0.707107,       0.000000,       -0.707107,      -1.000000,
+        0.707107,       0.000000,       0.707107,       -0.500000,
+        0.000000,       0.000000,       0.000000,       1.000000]
+
+#  T_不变:
+#  [    1,          0,      0,          0,
+#   0,          1.,         0.,         0,
+#   0,          0.,         1.,         0,
+#   0.,         0.,         0.,         1.  ]
+
+
+#  RVIZ:X是红色轴（激光雷达正前方为正），Y是绿色轴（激光雷达侧方，右手坐标系），Z是蓝色轴（激光雷达向上为正，右手坐标系）
+#  T_沿X旋转x°，沿Y旋转y，沿Z旋转z，沿X平移a，沿Y平移b，沿Z平移c，总体缩放k:
+#  [    k*cosy*cosz,                -k*cosy*sinz,               k*siny,         a,
+#   k*(sinx*siny*cosz+cosx*sinz),       k*(cosx*cosz-sinx*siny*sinz),       -k*sinx*cosy,       b,
+#   k*(sinx*sinz-cosx*siny*cosz),       k(cosx*siny*sinz+sinx*cosz),        k*cosx*cosy,        c,
+#   0.,                     0.,                     0.,             1.  ]
+
+
+#  上述变换矩阵T确定方式：
+#  找到父坐标系（目标坐标系）记作F，找到子坐标系（原始坐标系）记作C，例如 rightLiDAR->middleLiDAR ： C->F。
+#  旋转角度及坐标轴确定：C沿着F的哪个轴旋转可与F重合，就调整转换矩阵T的哪个轴的旋转参数；
+#           C沿着这个轴旋转多少度，就取相反数作为旋转的数值；
+#  平移角度及坐标轴确定：C沿着F的哪个轴平移可与F重合，就调整转换矩阵T的哪个轴的平移参数；
+#           C沿着这个轴平移多少米，就取相反数作为平移的数值。
+
+#  将角度/距离数据送入现有cpp程序包calculate即可计算得到T，也可手算T。
+
+

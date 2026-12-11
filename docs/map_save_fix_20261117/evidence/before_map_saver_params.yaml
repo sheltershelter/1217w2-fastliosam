@@ -1,0 +1,12 @@
+/**:
+  ros__parameters:
+    gnss_origin_topic: /gnss_origin
+    gnss_topic: /gnss
+    map_dir: /home/shelter/ros2_ws/src/map/2026-11-17_10-57-28
+    point_cloud_topic: /rslidar_points_fairy
+    require_gnss: true
+    save_timeout_sec: 3600.0
+    target_frame: map
+    track_distance_m: 2.0
+    track_point_count: 4
+    wait_for_save_trigger: true

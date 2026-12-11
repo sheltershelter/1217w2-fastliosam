@@ -1,0 +1,194 @@
+{
+  "raw_message_counts": {
+    "MSG_SYS_STATE": 16562,
+    "MSG_STATUS": 28396,
+    "MSG_EULER_ORIEN_STD_DEV": 23586,
+    "MSG_QUAT_ORIEN_STD_DEV": 16146,
+    "MSG_ACCELERATION": 2413,
+    "MSG_AHRS": 29317,
+    "MSG_INS_GPS": 29316,
+    "MSG_NED_VEL": 11568,
+    "MSG_EULER_ORIEN": 4380,
+    "MSG_MAG_FIELD2": 6551,
+    "MSG_BODY_VEL": 3525,
+    "MSG_QUAT_ORIEN": 1418,
+    "MSG_UNIX_TIME": 2869,
+    "MSG_BODY_ACCELERATION": 1225,
+    "MSG_RAW_SENSORS": 288,
+    "MSG_AUTOMOTIVE": 54,
+    "MSG_LOCAL_MAG_FIELD": 1
+  },
+  "counts": {
+    "unknown_initial_status": 1,
+    "pass": 16124,
+    "heading_uninitialized": 437
+  },
+  "bit2_changes": [
+    {
+      "t": 1794896753.2186327,
+      "ready": true,
+      "filter": 1903
+    },
+    {
+      "t": 1794896813.3266277,
+      "ready": false,
+      "filter": 1899
+    },
+    {
+      "t": 1794896813.6241438,
+      "ready": true,
+      "filter": 1903
+    },
+    {
+      "t": 1794896813.7326772,
+      "ready": false,
+      "filter": 1899
+    },
+    {
+      "t": 1794896814.532551,
+      "ready": true,
+      "filter": 1903
+    },
+    {
+      "t": 1794896816.431964,
+      "ready": false,
+      "filter": 1899
+    },
+    {
+      "t": 1794896817.4207757,
+      "ready": true,
+      "filter": 1903
+    },
+    {
+      "t": 1794896819.5376155,
+      "ready": false,
+      "filter": 1899
+    },
+    {
+      "t": 1794896819.6214309,
+      "ready": true,
+      "filter": 1903
+    },
+    {
+      "t": 1794896820.2299144,
+      "ready": false,
+      "filter": 1899
+    },
+    {
+      "t": 1794896820.7196102,
+      "ready": true,
+      "filter": 1903
+    },
+    {
+      "t": 1794896824.7329967,
+      "ready": false,
+      "filter": 1899
+    },
+    {
+      "t": 1794896824.9382632,
+      "ready": true,
+      "filter": 1903
+    },
+    {
+      "t": 1794896825.1245866,
+      "ready": false,
+      "filter": 1899
+    },
+    {
+      "t": 1794896825.9191577,
+      "ready": true,
+      "filter": 1903
+    },
+    {
+      "t": 1794896828.8281405,
+      "ready": false,
+      "filter": 1899
+    },
+    {
+      "t": 1794896829.223767,
+      "ready": true,
+      "filter": 1903
+    },
+    {
+      "t": 1794896831.1219664,
+      "ready": false,
+      "filter": 1899
+    },
+    {
+      "t": 1794896831.530411,
+      "ready": true,
+      "filter": 1903
+    },
+    {
+      "t": 1794896835.4211829,
+      "ready": false,
+      "filter": 1899
+    },
+    {
+      "t": 1794896835.9224265,
+      "ready": true,
+      "filter": 1903
+    },
+    {
+      "t": 1794896838.1193619,
+      "ready": false,
+      "filter": 1899
+    },
+    {
+      "t": 1794896838.7189026,
+      "ready": true,
+      "filter": 1903
+    },
+    {
+      "t": 1794896838.8365767,
+      "ready": false,
+      "filter": 1899
+    },
+    {
+      "t": 1794896839.330116,
+      "ready": true,
+      "filter": 1903
+    },
+    {
+      "t": 1794896841.7214684,
+      "ready": false,
+      "filter": 1899
+    },
+    {
+      "t": 1794896842.134195,
+      "ready": true,
+      "filter": 1903
+    },
+    {
+      "t": 1794896842.2213652,
+      "ready": false,
+      "filter": 1899
+    },
+    {
+      "t": 1794896842.7245727,
+      "ready": true,
+      "filter": 1903
+    },
+    {
+      "t": 1794896845.5311096,
+      "ready": false,
+      "filter": 1899
+    },
+    {
+      "t": 1794896846.526296,
+      "ready": true,
+      "filter": 1903
+    },
+    {
+      "t": 1794896850.5332332,
+      "ready": false,
+      "filter": 1899
+    },
+    {
+      "t": 1794896851.026595,
+      "ready": true,
+      "filter": 1903
+    }
+  ],
+  "limitation": "Reconstructed from recorder ordering, not the actual postprocessor callback ordering."
+}

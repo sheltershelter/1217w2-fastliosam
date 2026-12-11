@@ -1,0 +1,180 @@
+{
+  "bollard": {
+    "paired_frames": 137,
+    "roi": [
+      1,
+      2.6,
+      -0.5,
+      0.5
+    ],
+    "shared_baseline_hard_frames_lost": 0,
+    "shared_baseline_positive_frames_lost": 0,
+    "baseline": {
+      "hard_frames": 137,
+      "hard_fraction_pct_mean": 73.35766423357664,
+      "unknown_fraction_pct_mean": 15.602189781021897,
+      "soft_fraction_pct_mean": 3.102189781021898,
+      "max_cost_p50_p90_max": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "shutdown": -11,
+      "in_run_exit": false,
+      "sync_cloud_frames": 137,
+      "map_args": [
+        "/home/shelter/.cache/scout-lattice-fix/install/grid_cost_map/lib/grid_cost_map/build_cost_map",
+        "--ros-args",
+        "--params-file",
+        "/home/shelter/.cache/scout-continuous-w2/install/grid_cost_map/share/grid_cost_map/config/legacy_terrain_filters.yaml",
+        "--params-file",
+        "/home/shelter/ros2_ws/src/common/config/scout_mini_continuous_trial.yaml",
+        "-p",
+        "use_sim_time:=true",
+        "-p",
+        "terrain_height_dead_m:=0.03",
+        "-p",
+        "enable_temporal_ground_prior:=true",
+        "-p",
+        "temporal_ground_window_sec:=15.0",
+        "-p",
+        "temporal_ground_max_age_sec:=0.50",
+        "-p",
+        "terrain_prior_tf_max_staleness_sec:=0.25",
+        "-p",
+        "temporal_hard_window_sec:=2.0",
+        "-p",
+        "global_prior_allow_single_return:=true"
+      ]
+    },
+    "candidate": {
+      "hard_frames": 137,
+      "hard_fraction_pct_mean": 69.57116788321169,
+      "unknown_fraction_pct_mean": 18.385036496350367,
+      "soft_fraction_pct_mean": 8.074817518248176,
+      "max_cost_p50_p90_max": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "shutdown": 0,
+      "in_run_exit": false,
+      "sync_cloud_frames": 138,
+      "map_args": [
+        "/home/shelter/.cache/scout-lattice-fix/install/grid_cost_map/lib/grid_cost_map/build_cost_map",
+        "--ros-args",
+        "--params-file",
+        "/home/shelter/.cache/scout-continuous-w2/install/grid_cost_map/share/grid_cost_map/config/legacy_terrain_filters.yaml",
+        "--params-file",
+        "/home/shelter/ros2_ws/src/common/config/scout_mini_continuous_trial.yaml",
+        "-p",
+        "use_sim_time:=true",
+        "-p",
+        "terrain_height_dead_m:=0.03",
+        "-p",
+        "enable_temporal_ground_prior:=true",
+        "-p",
+        "temporal_ground_window_sec:=15.0",
+        "-p",
+        "temporal_ground_max_age_sec:=0.50",
+        "-p",
+        "terrain_prior_tf_max_staleness_sec:=0.25",
+        "-p",
+        "temporal_hard_window_sec:=2.0",
+        "-p",
+        "global_prior_allow_single_return:=true",
+        "-p",
+        "local_map_res_:=0.20"
+      ]
+    }
+  },
+  "curb": {
+    "paired_frames": 142,
+    "roi": [
+      3.78,
+      4.24,
+      0.1,
+      0.9
+    ],
+    "shared_baseline_hard_frames_lost": 0,
+    "shared_baseline_positive_frames_lost": 0,
+    "baseline": {
+      "hard_frames": 142,
+      "hard_fraction_pct_mean": 86.15023474178405,
+      "unknown_fraction_pct_mean": 0.0,
+      "soft_fraction_pct_mean": 13.84976525821596,
+      "max_cost_p50_p90_max": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "shutdown": -11,
+      "in_run_exit": false,
+      "sync_cloud_frames": 142,
+      "map_args": [
+        "/home/shelter/.cache/scout-lattice-fix/install/grid_cost_map/lib/grid_cost_map/build_cost_map",
+        "--ros-args",
+        "--params-file",
+        "/home/shelter/.cache/scout-continuous-w2/install/grid_cost_map/share/grid_cost_map/config/legacy_terrain_filters.yaml",
+        "--params-file",
+        "/home/shelter/ros2_ws/src/common/config/scout_mini_continuous_trial.yaml",
+        "-p",
+        "use_sim_time:=true",
+        "-p",
+        "terrain_height_dead_m:=0.03",
+        "-p",
+        "enable_temporal_ground_prior:=true",
+        "-p",
+        "temporal_ground_window_sec:=15.0",
+        "-p",
+        "temporal_ground_max_age_sec:=0.50",
+        "-p",
+        "terrain_prior_tf_max_staleness_sec:=0.25",
+        "-p",
+        "temporal_hard_window_sec:=2.0",
+        "-p",
+        "global_prior_allow_single_return:=true"
+      ]
+    },
+    "candidate": {
+      "hard_frames": 142,
+      "hard_fraction_pct_mean": 49.5774647887324,
+      "unknown_fraction_pct_mean": 9.01408450704225,
+      "soft_fraction_pct_mean": 41.19718309859154,
+      "max_cost_p50_p90_max": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "shutdown": -11,
+      "in_run_exit": false,
+      "sync_cloud_frames": 143,
+      "map_args": [
+        "/home/shelter/.cache/scout-lattice-fix/install/grid_cost_map/lib/grid_cost_map/build_cost_map",
+        "--ros-args",
+        "--params-file",
+        "/home/shelter/.cache/scout-continuous-w2/install/grid_cost_map/share/grid_cost_map/config/legacy_terrain_filters.yaml",
+        "--params-file",
+        "/home/shelter/ros2_ws/src/common/config/scout_mini_continuous_trial.yaml",
+        "-p",
+        "use_sim_time:=true",
+        "-p",
+        "terrain_height_dead_m:=0.03",
+        "-p",
+        "enable_temporal_ground_prior:=true",
+        "-p",
+        "temporal_ground_window_sec:=15.0",
+        "-p",
+        "temporal_ground_max_age_sec:=0.50",
+        "-p",
+        "terrain_prior_tf_max_staleness_sec:=0.25",
+        "-p",
+        "temporal_hard_window_sec:=2.0",
+        "-p",
+        "global_prior_allow_single_return:=true",
+        "-p",
+        "local_map_res_:=0.20"
+      ]
+    }
+  }
+}
