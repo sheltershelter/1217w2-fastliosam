@@ -1,0 +1,9 @@
+/build/
+/install/
+/log/
+/runs/
+/.deps/
+/bags
+/.session-*
+*.db3
+*.mcap

@@ -1,0 +1,29 @@
+# DETA100 惯导节点参数
+# 用法: ros2 run deta100_ins deta100_ins_node --ros-args --params-file <本文件>
+deta100_ins:
+  ros__parameters:
+    # ---- 网关连接 ----
+    host: "192.168.1.10"        # GCAN-212 的 IP
+    port: 4001                  # CAN1 通道的 TCP 数据端口
+    mode: "fdilink"             # fdilink / fdi_can / auto
+    endian: "little"            # fdi_can 模式下的字节序
+    reconnect_interval: 2.0     # 断线重连间隔(秒)
+
+    # ---- 话题 ----
+    topic_prefix: "/ins"
+    publish_bytes: true         # 原始 FDILink 帧(std_msgs/UInt8MultiArray)
+    publish_raw: true           # 全字段 JSON(std_msgs/String)
+    publish_imu: true           # sensor_msgs/Imu
+    publish_odometry: true      # nav_msgs/Odometry
+    publish_pose: true          # geometry_msgs/PoseStamped
+    log_gps_heading: false      # true: 在终端打印 MSG_SYS_STATE 的经纬度、高度和航向
+
+    # ---- 坐标系 ----
+    device_body_frame: "frd"    # 设备原始轴向: frd=前右下 / flu=前左上；需核对外壳轴向
+    frame_id: "imu_link"        # 输出机体系 FLU（前左上）
+    child_frame_id: "imu_link"
+    world_frame_id: "map"       # ENU 世界系
+
+    # ---- QoS ----
+    qos_depth: 200
+    qos_reliability: "reliable" # reliable / best_effort

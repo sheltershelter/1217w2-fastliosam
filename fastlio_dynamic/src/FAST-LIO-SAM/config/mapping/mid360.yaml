@@ -1,0 +1,127 @@
+common:
+    lid_topic:  "/livox/lidar"
+    imu_topic:  "/livox/imu"
+    map_frame: "map"
+    odom_frame: "odom"
+    base_frame: "base_link"
+    high_freq_base_frame: "base_link_hf"
+    mode: 1                     # 1: online / 2: prior / 3: online+prior
+    time_sync_en: false         # ONLY turn on when external time synchronization is really not possible
+    time_offset_lidar_to_imu: 0.0 # Time offset between lidar and IMU calibrated by other algorithms, e.g. LI-Init (can be found in README).
+                                # This param will take effect no matter what time_sync_en is. So if the time offset is not known exactly, please set as 0.0
+
+    grav_align: true            # Whether to use gravity alignment for initial roll/pitch estimation.
+
+gnss:
+    topic: "/handsfree/rtk/gnss"
+    heading_topic: "/handsfree/rtk/heading"
+    gnssPathVis: true
+    gnssEnableFlag: true
+    gpsFactorMinDis: 5.0
+    gnss_dt: 0.2
+    extrinsic_T: [0.0, 0.165, 0.0]
+    extrinsic_R: [1.0, 0.0, 0.0,
+                  0.0, 1.0, 0.0,
+                  0.0, 0.0, 1.0]
+    heading_offset_deg: 180.0
+    useYawFactor: false
+    posXYVar: 1.0
+    posZVar: 100000.0
+    yawVar: 0.01
+    useGnssElevation: false
+
+preprocess:
+    lidar_type: 8               # 1 for Livox serials LiDAR, 2 for Velodyne LiDAR, 3 for ouster LiDAR,
+    scan_line: 4
+    blind: 0.5
+
+mapping:
+    point2point: false
+    acc_cov: 0.1
+    gyr_cov: 0.1
+    b_acc_cov: 0.0001
+    b_gyr_cov: 0.0001
+    imu_dt: 0.005
+    timeRepair: true
+    fov_degree:    360.0
+    det_range:     100.0
+    extrinsic_R: [0.999996, -0.00129,  -0.00230,
+                0.00129,   0.999999, -0.00130,
+                0.00230,   0.00130,   0.999996]
+
+    extrinsic_T: [-0.009673, -0.037003, 0.047590]
+
+geo_map:
+    enable: false
+    debug: true
+    support: 0.15
+    plane_dist: 0.05
+
+s-graph:
+    sceneEnableFlag: true
+
+lio_sam:
+
+    # CPU Params
+    numberOfCores: 8                              # number of cores for mapping optimization
+
+    # Surrounding map
+    surroundingkeyframeAddingDistThreshold: 1.0   # meters, regulate keyframe adding threshold
+    surroundingKeyframeDensity: 2.0               # meters, downsample surrounding keyframe poses   
+    surroundingKeyframeSearchRadius: 50.0         # meters, within n meters scan-to-map optimization (when loop closure disabled)
+
+    # Loop closure
+    loopClosureEnableFlag: false
+    scanContextEnableFlag: true
+    historyKeyframeSearchRadius: 15.0             # meters, key frame that is within n meters from current pose will be considerd for loop closure
+    historyKeyframeSearchTimeDiff: 30.0           # seconds, key frame that is n seconds older will be considered for loop closure
+    loopTargetKeyframeSearchNum: 25                  # target frames on each side of the candidate
+    historyKeyframeFitnessScore: 0.2              # icp threshold, the smaller the better alignment
+    icpMaxCorrDistance: 10.0                       # meters, loop-closure ICP max correspondence distance
+    priorRotVar: 1.0e-4
+    priorPosVar: 1.0e-4
+    odomRotVar: 1.0e-6
+    odomPosVar: 1.0e-4
+    loopRotVar: 1.0e-4
+    loopPosVar: 1.0e-3
+    loopSourceBatchSize: 5  # keyframes per loop ICP source batch
+    mappingICPSize: 0.1                            # meters, loop-closure ICP voxel size
+
+    # Visualization
+    globalMapVisualizationSearchRadius: 1000.0    # meters, global map visualization radius
+    globalMapVisualizationLeafSize: 0.05           # meters, global map visualization cloud density
+
+    keyframe_export_en: false                      # export each keyframe as a full-resolution PCD
+    keyframe_global_pcd_en: false                  # stitch exported keyframes into one global PCD
+
+publish:
+    path_en:  true
+    scan_publish_en:  true       # false: close all the point cloud output
+    dense_publish_en: true       # false: low down the points number in a global-frame point clouds scan.
+    scan_bodyframe_pub_en: true  # true: output the point cloud scans in IMU-body-frame
+    online_tree_pub_en: true
+    ba_tree_pub_en: false
+
+result_save:
+    feat_accum_save_en: false     # save accumulated world-frame undistorted feature scans as PCD
+    interval: -1                 # how many LiDAR frames to accumulate before writing one PCD; -1 saves only once at shutdown
+    imu_state_save_en: false       # save each IMU state to ROOT_DIR/IMU_STATES/imu_states.txt
+    scan_frame_save_en: false    # save each undistorted scan in LiDAR body frame and pose to ROOT_DIR/SCAN_FRAMES/
+                                # -1 : all frames will be saved in ONE pcd file, may lead to memory crash when having too much frames.
+    ikdtree_output_save_en: false  # true: save the ikdtree point cloud to ROOT_DIR/TREE_CLOUDS/
+
+lidar_ba:
+    enable: true
+    feedback_to_ekf: true
+    imu_enable: false
+    window_size: 10
+    max_iterations: 5
+    voxel_size: 1.0
+    point_leaf_size: 0.2
+    max_layer: 2
+    min_points: 20
+    thread_num: 2
+    min_eigen_value: 0.0025
+    max_fixed_points: 100
+    plane_eigenvalue_threshold: [0.25, 0.25, 0.25]
+    min_layer_points: [5.0, 5.0, 5.0]
