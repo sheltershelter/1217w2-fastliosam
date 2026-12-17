@@ -1,0 +1,9 @@
+[INFO] [launch]: All log files can be found below /home/shelter/.ros/log/2026-12-17-12-19-39-126469-shelter-Legion-Y7000P-IAH7-28931
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [map_loader-1]: process started with pid [28932]
+[map_loader-1] [INFO] [1797481179.195706292] [map_loader]: ----> Map Loader Started.
+[map_loader-1] [INFO] [1797481179.236786739] [map_loader]: have load map and publish successfully: /home/shelter/ros2_ws/docs/rough_check_20261217_100027/height_abcd/B/global.pcd
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [map_loader-1]: sending signal 'SIGINT' to process[map_loader-1]
+[map_loader-1] [INFO] [1797481228.247557022] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ERROR] [map_loader-1]: process has died [pid 28932, exit code -2, cmd '/home/shelter/ros2_ws/install/ndt_localizer/lib/ndt_localizer/map_loader --ros-args -r __node:=map_loader --params-file /tmp/launch_params_k4z52ycv'].

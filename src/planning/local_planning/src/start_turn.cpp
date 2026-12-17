@@ -1,4 +1,5 @@
 #include "lattice_planner/lattice_planner.h"
+#include "lattice_planner/alignment_probe.hpp"
 #include "global_planning/curve/dubins.h"
 
 #include <algorithm>
@@ -220,5 +221,214 @@ bool Lattice::KeepStartTurn()
         return false;
     }
     start_turn_progress_ = std::max(start_turn_progress_, nearest);
+    return true;
+}
+
+bool Lattice::StartAlignmentSweepClear(bool * missing_coverage) const
+{
+    if (terrain_grid_.empty() || map_res <= 0) return false;
+    try {
+        // Reproject the fixed pivot to the actual grid timestamp, never use a
+        // latest TF for a grid taken while the vehicle was rotating.
+        const auto tf = buffer_.lookupTransform("map", "veh", rclcpp::Time(map_stamp_));
+        const auto & p = tf.transform.translation;
+        const double yaw = tf2::getYaw(tf.transform.rotation);
+        const auto & center = alignment_target_.pose.position;
+        const double dx = center.x - p.x, dy = center.y - p.y;
+        const double x = std::cos(yaw) * dx + std::sin(yaw) * dy;
+        const double y = -std::sin(yaw) * dx + std::cos(yaw) * dy;
+        const double vx = state_now.x - p.x, vy = state_now.y - p.y;
+        const double now_x = std::cos(yaw) * vx + std::sin(yaw) * vy;
+        const double now_y = -std::sin(yaw) * vx + std::cos(yaw) * vy;
+        // Preserve the legacy map extent check independently of the W2 cost radius.
+        const double r = OBS_DIS + std::max(collision_circle_spacing, rear_collision_circle_spacing) +
+            front_obstacle_tracking_margin_m_ + 0.10;
+        scout_hardware::SweepDiagnostics report;
+        scout_hardware::AlignmentProbe probe;
+        const bool clear = scout_hardware::alignmentClear(terrain_grid_, map_rows, map_cols,
+            map_o_x, map_o_y, map_res, x, y, AngleDifference(state_now.yaw, yaw),
+            AngleDifference(tf2::getYaw(alignment_target_.pose.orientation), state_now.yaw),
+            r, alignment_four_disks_, report, probe, alignment_high_cost_radius_m_,
+            alignment_max_drift_m_, now_x, now_y, alignment_allow_partial_unknown_, alignment_skip_unknown_ratio_);
+        if (missing_coverage)
+            *missing_coverage = !clear && report.valid && !report.high_cost && probe.missing_coverage;
+        if (clear && probe.touched_unknown) {
+            RCLCPP_WARN_THROTTLE(node_->get_logger(), *node_->get_clock(), 2000,
+                "Alignment sweep accepted with partial unknown coverage, pivot_offset=%.3f m",
+                std::hypot(x, y));
+        }
+        if (!clear) {
+            RCLCPP_WARN_THROTTLE(node_->get_logger(), *node_->get_clock(), 2000,
+                "Alignment sweep blocked four_disks=%d high_cost_radius=%.3f valid_grid_and_bounds=%d "
+                "outer_unknown=%d outer_high_cost=%d pivot_offset=%.3f first_outer_veh=(%.2f,%.2f)",
+                int(alignment_four_disks_), alignment_four_disks_ ? alignment_high_cost_radius_m_ : r,
+                int(report.valid), report.unknown, report.high_cost,
+                std::hypot(x, y), report.first_x, report.first_y);
+        }
+        return clear;
+    } catch (const tf2::TransformException &) {
+        return false;
+    }
+}
+
+bool Lattice::AlignmentStopped()
+{
+    if (!alignment_recovery_) return std::abs(chassis_yaw_rate_) <= .05;
+    const auto & pose = fallback_ndt_;
+    const auto stamp = rclcpp::Time(pose.header.stamp).nanoseconds();
+    if (!scout_hardware::stationaryWheel(chassis_speed_, chassis_yaw_rate_) ||
+        (alignment_paused_ && stamp <= alignment_pause_stamp_)) {
+        alignment_stationary_.clear();
+        return false;
+    }
+    if (!alignment_stationary_.empty()) {
+        const auto dt = stamp - rclcpp::Time(alignment_stationary_.back().header.stamp).nanoseconds();
+        if (dt < 0 || dt > 250000000) alignment_stationary_.clear();
+        else if (dt == 0) return false;
+    }
+    alignment_stationary_.push_back(pose);
+    if (alignment_stationary_.size() > 3) alignment_stationary_.pop_front();
+    if (alignment_stationary_.size() < 3) return false;
+    // Three distinct poses. Pairwise comparison also rejects out-and-back motion.
+    for (const auto & a : alignment_stationary_) {
+        for (const auto & b : alignment_stationary_) {
+            if (!scout_hardware::stationaryDisplacement(a.pose.position.x-b.pose.position.x,
+                                                        a.pose.position.y-b.pose.position.y) ||
+                std::abs(AngleDifference(tf2::getYaw(a.pose.orientation),tf2::getYaw(b.pose.orientation))) > .02)
+                return false;
+        }
+    }
+    return true;
+}
+
+bool Lattice::HandleStartAlignment()
+{
+    if (!enable_start_alignment_ || !UseFrenetTerrainMode()) return false;
+    if (alignment_state_ == AlignmentState::Done) return false;
+    if (alignment_state_ == AlignmentState::Aborted) {
+        PublishNavigationMode(NavigationFallback::BLOCKED);
+        return true;
+    }
+    constexpr double enter = 35.0 * M_PI / 180.0, exit = 15.0 * M_PI / 180.0;
+    const auto now = std::chrono::steady_clock::now();
+    const bool wheel_fresh = start_turn_wheel_valid_ &&
+        InputTimeRemaining(chassis_speed_stamp_, chassis_speed_received_, 0.25) > 0;
+    const auto age_ok = [&](const auto & stamp, const auto & received, double limit) {
+        const double age = (node_->now() - rclcpp::Time(stamp)).seconds();
+        return age >= -.10 && age <= limit && std::chrono::duration<double>(now-received).count() <= limit;
+    };
+    const bool map_ok = map_flag && age_ok(map_stamp_, map_received_, alignment_map_age_);
+    const bool ndt_ok = continuous_ndt_count_ == 3 &&
+        age_ok(fallback_ndt_.header.stamp, fallback_ndt_received_, alignment_ndt_age_) &&
+        age_ok(tf_stamp_, odom_received_, alignment_ndt_age_);
+    const bool feedback = !ins_gap_ && front_obstacle_rearm_after_.nanoseconds() == 0 &&
+        wheel_fresh && chassis_speed_ <= (alignment_recovery_ ? scout_hardware::alignment_speed_limit : .03f);
+    const bool inputs = feedback && map_ok && ndt_ok && InputsStillFresh();
+    if (!inputs) alignment_stationary_.clear();
+    if (alignment_state_ == AlignmentState::Idle) {
+        if ((have_normal_path_ && normal_goal_stamp_ == source_path_stamp_) || path_ref.size() < 3 ||
+            path_local.size() < 2 || near_index_ref_path > 1) return false;
+        const auto & a = path_local[0];
+        const auto & b = path_local[1];
+        const double yaw = std::atan2(b.y-a.y, b.x-a.x);
+        if (!std::isfinite(yaw) || std::abs(AngleDifference(yaw, state_now.yaw)) <= enter) return false;
+        // Near-goal standstill is not an authorization to rotate.
+        if (std::hypot(path_ref.back().x-state_now.x, path_ref.back().y-state_now.y) <= 1.0) return false;
+        alignment_target_.header.frame_id = "map";
+        alignment_target_.pose.position.x = state_now.x;
+        alignment_target_.pose.position.y = state_now.y;
+        tf2::Quaternion q;
+        q.setRPY(0, 0, yaw);
+        alignment_target_.pose.orientation = tf2::toMsg(q);
+        if (!inputs || !AlignmentStopped() || !StartAlignmentSweepClear()) {
+            RCLCPP_WARN_THROTTLE(node_->get_logger(), *node_->get_clock(), 2000,
+                "Start alignment withheld map_ok=%d ndt_ok=%d feedback=%d stationary_samples=%zu",
+                int(map_ok), int(ndt_ok), int(feedback), alignment_stationary_.size());
+            InvalidateTrajectory();
+            return true;
+        }
+        InvalidateTrajectory();
+        alignment_state_ = AlignmentState::Turning;
+        alignment_started_ = now;
+        RCLCPP_INFO(node_->get_logger(), "Start alignment authorized with zero linear speed");
+    } else {
+        const double drift = std::hypot(state_now.x - alignment_target_.pose.position.x,
+                                        state_now.y - alignment_target_.pose.position.y);
+        const char * reason = nullptr;
+        bool missing_coverage = false;
+        if (now - alignment_started_ > std::chrono::seconds(32)) reason = "timeout";
+        else if (!(drift <= alignment_max_drift_m_)) reason = "pivot drift";
+        else if (!feedback) reason = "wheel, INS or obstacle interlock";
+        else if (alignment_paused_ && (now-alignment_pause_time_ >= std::chrono::seconds(10) ||
+                 now-alignment_last_good_ >= std::chrono::seconds(3)))
+            reason = "input recovery timeout";
+        else if (!inputs && (!alignment_recovery_ || (map_ok && ndt_ok))) reason = "inputs";
+        else if (inputs && !StartAlignmentSweepClear(&missing_coverage) &&
+                 !(alignment_recovery_ && missing_coverage)) reason = "map sweep or TF";
+        else if (!inputs || missing_coverage) {
+            // Remain in Turning/Settling so route invalidation still latches Aborted.
+            // No trajectory exists during alignment. Revoke the lease immediately.
+            if (!alignment_paused_ && alignment_retries_ >= 2) reason = "retry limit";
+            else {
+                if (!alignment_paused_) {
+                    alignment_paused_ = true;
+                    alignment_pause_time_ = alignment_last_good_ = now;
+                    alignment_pause_stamp_ = node_->now().nanoseconds();
+                    ++alignment_retries_;
+                    RCLCPP_WARN(node_->get_logger(),
+                        "Alignment paused attempt=%u map_ok=%d ndt_ok=%d missing_coverage=%d",
+                        alignment_retries_, int(map_ok), int(ndt_ok), int(missing_coverage));
+                }
+                alignment_stationary_.clear();
+                alignment_clear_frames_ = 0;
+                alignment_last_clear_ = rclcpp::Time(map_stamp_).nanoseconds();
+                PublishNavigationMode(NavigationFallback::BLOCKED);
+                return true;
+            }
+        } else if (alignment_paused_) {
+            const auto stamp = rclcpp::Time(map_stamp_).nanoseconds();
+            if (stamp > alignment_pause_stamp_ && stamp > alignment_last_clear_) {
+                if (stamp-alignment_last_clear_ > 250000000) alignment_clear_frames_ = 0;
+                if (!alignment_clear_frames_) alignment_first_clear_ = stamp;
+                alignment_last_good_ = now;
+                alignment_last_clear_ = stamp;
+                ++alignment_clear_frames_;
+            }
+            // Require sustained coverage, not a single good scan between TF outages.
+            if (!AlignmentStopped() || alignment_clear_frames_ < 3 ||
+                alignment_last_clear_ - alignment_first_clear_ < 1500000000 ||
+                stamp != alignment_last_clear_) {
+                PublishNavigationMode(NavigationFallback::BLOCKED);
+                return true;
+            }
+            alignment_paused_ = false;
+            alignment_state_ = AlignmentState::Turning;
+            RCLCPP_INFO(node_->get_logger(), "Alignment resumed after stationary confirmation and resweep");
+        }
+        if (reason) {
+            RCLCPP_WARN(node_->get_logger(),
+                "Start alignment aborted: %s, drift=%.4f m limit=%.3f m; check clearance and localization before new goal",
+                reason, drift, alignment_max_drift_m_);
+            InvalidateTrajectory();
+            return true;
+        }
+    }
+    const auto error = std::abs(AngleDifference(tf2::getYaw(alignment_target_.pose.orientation), state_now.yaw));
+    if (alignment_state_ == AlignmentState::Turning && error <= exit) {
+        alignment_state_ = AlignmentState::Settling;
+        alignment_settling_ = now;
+        alignment_stationary_.clear();
+    }
+    if (alignment_state_ == AlignmentState::Settling) {
+        if (!AlignmentStopped() || now - alignment_settling_ < std::chrono::milliseconds(200)) {
+            PublishNavigationMode(NavigationFallback::BLOCKED);
+            return true;
+        }
+        alignment_state_ = AlignmentState::Done;
+        RCLCPP_INFO(node_->get_logger(), "Start alignment finished; replanning from the current pose");
+        return false;
+    }
+    alignment_target_.header.stamp = map_stamp_;
+    PublishNavigationMode(NavigationFallback::START_ALIGNMENT);
     return true;
 }

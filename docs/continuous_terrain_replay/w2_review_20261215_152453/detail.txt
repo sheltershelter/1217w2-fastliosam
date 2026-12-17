@@ -1,0 +1,47 @@
+goal 4 15:27:33.022 15:27:37.657 51.66 37.09 end err 14.56 maxdrift 0.064 maxW 0.191
+goal 5 15:28:26.577 15:28:45.976 178.95 164.97 end err 13.98 maxdrift 0.093 maxW 0.211
+15:28:31.699 odom 0.081 ages ms [ 22.9 205.1 205.1 205.1] gaps [0.066 0.   ]
+15:28:31.749 odom 0.082 ages ms [ 72.8 255.  154.4 154.4] gaps [0.078 0.013]
+15:28:34.149 odom 0.086 ages ms [ 72.9 256.3 151.1 151.1] gaps [0.059 0.005]
+15:28:34.199 odom 0.085 ages ms [ 23.1 201.2 201.2 201.2] gaps [0.059 0.   ]
+15:28:39.949 odom 0.083 ages ms [ 73.  287.9 192.4 192.4] gaps [0.055 0.005]
+15:28:39.999 odom 0.081 ages ms [ 23.  242.4 146.7 146.7] gaps [0.047 0.009]
+15:28:41.749 odom 0.082 ages ms [ 73.1 259.1 162.  162. ] gaps [0.055 0.012]
+15:28:41.799 odom 0.086 ages ms [ 23.1 212.  212.  212. ] gaps [0.055 0.   ]
+15:28:41.849 odom 0.081 ages ms [ 73.1 262.  165.5 165.5] gaps [0.041 0.017]
+goal 6 15:29:30.577 15:29:48.177 167.15 152.17 end err 14.98 maxdrift 0.111 maxW 0.201
+15:29:35.749 odom 0.081 ages ms [ 72.7 297.6 197.  197. ] gaps [0.011 0.006]
+15:29:35.799 odom 0.086 ages ms [ 22.8 247.1 143.  143. ] gaps [0.019 0.022]
+15:29:35.849 odom 0.081 ages ms [ 72.8 297.  192.9 192.9] gaps [0.019 0.022]
+15:29:37.549 odom 0.084 ages ms [ 72.6 296.7 196.9 196.9] gaps [0.037 0.011]
+15:29:37.599 odom 0.087 ages ms [ 22.6 246.9 146.8 146.8] gaps [0.029 0.009]
+15:29:37.649 odom 0.081 ages ms [ 72.6 296.9 196.7 196.7] gaps [0.029 0.009]
+15:29:43.949 odom 0.046 ages ms [ 72.9 292.1 196.  196. ] gaps [0.074 0.051]
+goal 7 15:30:32.376 15:30:43.676 127.22 112.79 end err 14.43 maxdrift 0.04 maxW 0.201
+goal 8 15:32:24.577 15:32:24.677 178.49 0.0 end err 178.49 maxdrift 0.001 maxW 0.0
+15:32:24.599 odom 0.088 ages ms [ 22.3 273.2 273.2 273.2] gaps [0. 0.]
+15:32:24.649 odom 0.086 ages ms [ 72.2 323.1 323.1 323.1] gaps [0. 0.]
+goal 9 15:32:50.877 15:33:03.677 165.6 118.17 end err 47.42 maxdrift 0.085 maxW 0.201
+15:32:55.599 odom 0.082 ages ms [ 22.7 180.9 180.9 180.9] gaps [0.06 0.  ]
+15:33:03.651 odom 0.086 ages ms [ 74.3 332.3 332.3 332.3] gaps [0.062 0.   ]
+goal 10 15:33:36.277 15:33:39.676 40.26 25.9 end err 14.36 maxdrift 0.06 maxW 0.191
+chassis Counter({('ACTIVE', True, 0, False): 3849, ('PARKED', True, 0, False): 1833, ('WAITING_INPUTS', True, 0, False): 4})
+map rx ages and gaps p50,95,99,max [147.98688889 203.81855965 254.15949821 620.83745003] [ 99.97451305 140.03554583 158.25953245 570.3189373 ]
+ndt rx ages and gaps p50,95,99,max [137.414217   188.87889385 240.71531296 613.02947998] [100.00789165 140.40228128 158.36752653 574.18656349]
+tf rx ages and gaps p50,95,99,max [137.41254807 189.16444778 244.01755333 685.72974205] [100.00729561 140.40142298 158.38259459 574.17654991]
+tracking loop_gap_ms [50.   50.4  51.54 81.19] 15:32:14.481
+tracking spin_ms [ 0.11  0.17  0.22 11.33] 15:31:49.911
+tracking compute_ms [ 0.14  0.32  2.33 17.56] 15:31:16.967
+tracking work_ms [ 0.24  0.51  2.59 17.71] 15:31:16.967
+local_planning loop_gap_ms [100.   100.88 102.6  107.13] 15:32:10.385
+local_planning spin_ms [ 0.46  0.82  1.16 11.74] 15:30:58.496
+local_planning compute_ms [ 0.5  12.98 19.08 36.13] 15:31:52.813
+local_planning work_ms [ 1.13 13.93 20.12 36.88] 15:31:52.813
+slow Counter({(False, True): 3834, (False, False): 577})
+1 1114 [('terrain_preview', 1076), ('linear_acceleration', 263), ('angular_acceleration', 254), ('obstacle_approach', 128), ('steering_attenuation', 115), ('angular_max', 104)] err [0.06  0.118 0.137] dist 26.36
+3 541 [('terrain_preview', 519), ('obstacle_approach', 153), ('angular_acceleration', 121), ('linear_acceleration', 117), ('steering_attenuation', 30), ('linear_deceleration', 17)] err [0.034 0.197 0.234] dist 13.35
+4 643 [('terrain_preview', 601), ('angular_acceleration', 148), ('linear_acceleration', 84), ('obstacle_approach', 54), ('steering_attenuation', 42), ('angular_max', 28)] err [0.062 0.114 0.16 ] dist 17.8
+5 698 [('terrain_preview', 698), ('linear_acceleration', 120), ('angular_acceleration', 98), ('linear_deceleration', 31), ('steering_attenuation', 28), ('angular_max', 12)] err [0.039 0.082 0.098] dist 16.32
+6 698 [('terrain_preview', 698), ('angular_acceleration', 130), ('linear_acceleration', 109), ('linear_deceleration', 39), ('steering_attenuation', 18), ('angular_max', 8)] err [0.046 0.106 0.123] dist 16.74
+7 1841 [('terrain_preview', 1649), ('angular_acceleration', 666), ('linear_acceleration', 355), ('obstacle_approach', 331), ('steering_attenuation', 200), ('angular_max', 135)] err [0.046 0.145 0.218] dist 43.51
+10 806 [('terrain_preview', 772), ('angular_acceleration', 197), ('linear_acceleration', 123), ('obstacle_approach', 67), ('steering_attenuation', 48), ('angular_max', 28)] err [0.042 0.122 0.219] dist 20.02

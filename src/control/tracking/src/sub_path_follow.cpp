@@ -9,6 +9,18 @@ PathFollow::PathFollow(const rclcpp::Node::SharedPtr & node)
 : node_(node), buffer_(node_->get_clock()), listener_(buffer_, node_)
 {
   GetParams();
+  if (enable_start_alignment_ && alignment_wheel_feedback_) {
+    alignment_wheel_sub_ = node_->create_subscription<geometry_msgs::msg::TwistStamped>(
+      "/chassis/measured_twist", rclcpp::QoS(1), [this](const geometry_msgs::msg::TwistStamped & m) {
+        alignment_wheel_valid_ = m.header.frame_id == "base_link" && m.header.stamp.sec >= 0 &&
+          m.header.stamp.nanosec < 1000000000 && std::isfinite(m.twist.linear.x) &&
+          std::isfinite(m.twist.angular.z) && std::abs(m.twist.angular.z) <= 3.0;
+        if (!alignment_wheel_valid_) return;
+        alignment_wheel_speed_ = std::abs(m.twist.linear.x);
+        alignment_wheel_stamp_ = m.header.stamp;
+        alignment_wheel_received_ = std::chrono::steady_clock::now();
+      });
+  }
   input_timing_ = std::make_unique<navigation_diagnostics::InputTiming>(
     node_, "/tracking/input_timing");
   if (enable_ins_gap_fallback_) {
@@ -49,10 +61,15 @@ PathFollow::PathFollow(const rclcpp::Node::SharedPtr & node)
     global_path_sub_ = node_->create_subscription<nav_msgs::msg::Path>(
       global_path_topic_, global_route_qos, [this](const nav_msgs::msg::Path & msg) {
         const auto & stamp = msg.header.stamp;
-        if (msg.header.frame_id != "map" || msg.poses.size() < 3 || stamp.sec < 0 ||
+        if (msg.header.frame_id != "map" || stamp.sec < 0 ||
             stamp.nanosec >= 1000000000 || (!stamp.sec && !stamp.nanosec)) return;
         const auto goal = rclcpp::Time(stamp);
         if (goal < last_global_path_goal_) return;
+        if (msg.poses.size() < 3) {
+          if (stamp == goal_stamp_ || goal == last_global_path_goal_) alignment_global_route_valid_ = false;
+          return;
+        }
+        alignment_global_route_valid_ = true;
         if (goal == last_global_path_goal_ && stamp == goal_stamp_)
           replan_steering_until_ = node_->now() + rclcpp::Duration::from_seconds(1.0);
         last_global_path_goal_ = goal;
@@ -64,7 +81,13 @@ PathFollow::PathFollow(const rclcpp::Node::SharedPtr & node)
     [this](nav_msgs::msg::Odometry::ConstSharedPtr msg) {
       OdomCallback(msg);
     });
-  if (enable_terrain_speed_profile_) {
+  if (enable_curve_command_limits_) {
+    curve_trajectory_sub_ = node_->create_subscription<CurvePath>(
+      "/local_planning/curve_profiled_path", rclcpp::QoS(1), [this](const CurvePath & curve) {
+        const auto & msg = curve.trajectory;
+        AcceptTerrainTrajectory(msg.path, msg.map_stamp, msg.target_speed_mps, &msg, &curve);
+      });
+  } else if (enable_terrain_speed_profile_) {
     terrain_profiled_trajectory_sub_ = node_->create_subscription<common::msg::SpeedProfiledPath>(
       "/local_planning/speed_profiled_path", rclcpp::QoS(1),
       [this](const common::msg::SpeedProfiledPath & msg) {
@@ -100,10 +123,11 @@ PathFollow::PathFollow(const rclcpp::Node::SharedPtr & node)
 
 void PathFollow::AcceptTerrainTrajectory(const nav_msgs::msg::Path & path,
   const builtin_interfaces::msg::Time & map_stamp, double target_speed,
-  const common::msg::SpeedProfiledPath * profile)
+  const common::msg::SpeedProfiledPath * profile, const CurvePath * curve)
 {
   if (path.header.stamp != goal_stamp_) return;
   if (path.poses.empty()) {
+    curve_ = {};
     terrain_profile_s_.clear();
     terrain_profile_speeds_.clear();
     if (enable_terrain_speed_profile_) active_terrain_target_speed_mps_ = 0.0;
@@ -121,6 +145,24 @@ void PathFollow::AcceptTerrainTrajectory(const nav_msgs::msg::Path & path,
       rclcpp::Time(map_stamp) < rclcpp::Time(terrain_map_stamp_)) return;
   const bool has_samples = profile && (!profile->profile_s.empty() || !profile->profile_speeds_mps.empty() ||
                                       !profile->profile_curvatures.empty());
+  CurveLimits caps{};
+  if (curve && curve->slow_curve) {
+    caps = {true, curve->speed_cap_mps, curve->acceleration_cap_mps2,
+            curve->yaw_rate_cap_radps, curve->yaw_acceleration_cap_radps2};
+    if (!has_samples || !(caps.speed > 0 && caps.speed <= 0.30 && target_speed <= caps.speed + 1e-6 &&
+        caps.acceleration > 0 && std::isfinite(caps.acceleration) &&
+        caps.yaw_rate > 0 && caps.yaw_rate <= 0.30 + 1e-6 &&
+        caps.yaw_acceleration > 0 && caps.yaw_acceleration <= 0.30)) {
+      path_flag = false;
+      SetStopState(ControlState::Blocked, "invalid slow curve command limits");
+      return;
+    }
+  } else if (curve && (curve->speed_cap_mps != 0 || curve->acceleration_cap_mps2 != 0 ||
+                       curve->yaw_rate_cap_radps != 0 || curve->yaw_acceleration_cap_radps2 != 0)) {
+    path_flag = false;
+    SetStopState(ControlState::Blocked, "unexpected limits on normal path");
+    return;
+  }
   if (has_samples) {
     const auto & s = profile->profile_s;
     const auto & speeds = profile->profile_speeds_mps;
@@ -130,6 +172,10 @@ void PathFollow::AcceptTerrainTrajectory(const nav_msgs::msg::Path & path,
     for (std::size_t i = 0; valid && i < s.size(); ++i) {
       valid = std::isfinite(s[i]) && (i == 0 || s[i] >= s[i - 1]) && std::isfinite(speeds[i]) &&
         speeds[i] > 0.0f && std::isfinite(curvature[i]);
+      if (caps.active)
+        valid = valid && speeds[i] <= caps.speed + 1e-6 &&
+          caps.speed * std::abs(curvature[i]) <= caps.yaw_rate + 1e-5 &&
+          caps.acceleration * std::abs(curvature[i]) <= 0.5 * caps.yaw_acceleration + 1e-5;
     }
     if (!valid) {
       path_flag = false;
@@ -151,6 +197,7 @@ void PathFollow::AcceptTerrainTrajectory(const nav_msgs::msg::Path & path,
     terrain_profile_s_.clear();
     terrain_profile_speeds_.clear();
   }
+  curve_ = caps;
   terrain_map_stamp_ = map_stamp;
   terrain_target_speed_mps_ = target_speed;
   active_terrain_target_speed_mps_ = target_speed;
@@ -181,6 +228,7 @@ void PathFollow::AcceptObstacleSpeedLimit(const geometry_msgs::msg::TwistStamped
     obstacle_speed_target_mps_ = obstacle_speed_limit_mps_;
   }
   obstacle_speed_limit_stamp_ = map_time;
+  obstacle_speed_received_ = std::chrono::steady_clock::now();
   if (limit <= obstacle_speed_target_mps_) {
     obstacle_speed_target_mps_ = limit;
     obstacle_speed_limit_mps_ = std::min(obstacle_speed_limit_mps_, limit);
@@ -203,7 +251,11 @@ void PathFollow::UpdateObstacleSpeedLimit()
   obstacle_speed_updated_at_ = now;
   const double age = (now - obstacle_speed_limit_stamp_).seconds();
   const double target = std::min(obstacle_speed_target_mps_, UsingParams.Linear_max);
-  if (age < -0.1 || age > 0.25) return;
+  const double receipt_age = std::chrono::duration<double>(
+    std::chrono::steady_clock::now() - obstacle_speed_received_).count();
+  // The sensor stamp includes scan + map processing latency. Do not confuse
+  // that budget with the inter-message freshness needed to keep releasing.
+  if (age < -0.1 || age > obstacle_speed_release_map_age_sec_ || receipt_age > 0.25) return;
   if (obstacle_speed_limit_mps_ < target)
     obstacle_speed_limit_mps_ = std::min(target, obstacle_speed_limit_mps_ + 0.4 * dt);
   if (obstacle_speed_limit_mps_ >= UsingParams.Linear_max &&
@@ -257,13 +309,35 @@ void PathFollow::GetParams()
   enable_curve_speed_preview_ = parameter_policy::startup<bool>(node_, "enable_curve_speed_preview", false);
   enable_terrain_trajectory_ = parameter_policy::startup<bool>(node_, "enable_terrain_trajectory", false);
   enable_terrain_speed_profile_ = parameter_policy::startup<bool>(node_, "enable_terrain_speed_profile", false);
+  enable_curve_command_limits_ = parameter_policy::startup<bool>(node_, "enable_curve_command_limits", false);
+  if (enable_curve_command_limits_ && !enable_terrain_speed_profile_)
+    throw std::runtime_error("Curve command limits require enable_terrain_speed_profile");
   if (enable_terrain_speed_profile_ && !enable_terrain_trajectory_)
     throw std::runtime_error("Terrain speed profile requires enable_terrain_trajectory");
   terrain_map_timeout_sec_ = parameter_policy::startup<double>(node_, "terrain_map_timeout_sec", 0.5);
+  obstacle_speed_release_map_age_sec_ = parameter_policy::startup<double>(
+    node_, "obstacle_speed_release_map_age_sec", 0.25);
+  if (obstacle_speed_release_map_age_sec_ < 0.25 || obstacle_speed_release_map_age_sec_ > 0.50)
+    throw std::runtime_error("obstacle_speed_release_map_age_sec must be in [0.25, 0.50]");
   terrain_decel_limit_mps2_ = parameter_policy::startup<double>(node_, "terrain_decel_limit_mps2", 1.2);
   if (!std::isfinite(terrain_map_timeout_sec_) || terrain_map_timeout_sec_ <= 0.0 ||
       !std::isfinite(terrain_decel_limit_mps2_) || terrain_decel_limit_mps2_ <= 0.0)
     throw std::runtime_error("Terrain map timeout and deceleration must be positive and finite");
+  enable_start_alignment_ = parameter_policy::startup<bool>(node_, "enable_start_alignment", false);
+  alignment_max_drift_m_ = parameter_policy::startup<double>(node_, "alignment_max_drift_m", 0.10);
+  if (alignment_max_drift_m_ <= 0.0 || alignment_max_drift_m_ > 0.50)
+    throw std::runtime_error("alignment_max_drift_m must be in (0, 0.50]");
+  alignment_max_odom_speed_mps_ = parameter_policy::startup<double>(
+    node_, "alignment_max_odom_speed_mps", 0.05);
+  alignment_max_map_age_sec_ = parameter_policy::startup<double>(
+    node_, "alignment_max_map_age_sec", 0.35);
+  if (alignment_max_odom_speed_mps_ <= 0 || alignment_max_odom_speed_mps_ > 0.08)
+    throw std::runtime_error("alignment_max_odom_speed_mps must be in (0, 0.08]");
+  alignment_wheel_feedback_ = parameter_policy::startup<bool>(node_, "alignment_wheel_feedback", false);
+  alignment_max_ndt_age_sec_ = parameter_policy::startup<double>(node_, "alignment_max_ndt_age_sec", .35);
+  if (!(alignment_max_map_age_sec_ > 0 && alignment_max_map_age_sec_ <= .50 &&
+        alignment_max_ndt_age_sec_ > 0 && alignment_max_ndt_age_sec_ <= .50))
+    throw std::runtime_error("alignment map and NDT age must be in (0, 0.50]");
   const bool explicit_recovery = parameter_policy::startup<bool>(node_, "enable_navigation_recovery", false);
   enable_navigation_recovery_ = enable_terrain_trajectory_ || explicit_recovery;
   if (enable_terrain_trajectory_ && !isMapPath_flag)
@@ -489,6 +563,7 @@ void PathFollow::DesPointCallback(const geometry_msgs::msg::PoseStamped::ConstSh
     return;
   }
   if (rclcpp::Time(msgPtr->header.stamp) <= rclcpp::Time(goal_stamp_)) return;
+  curve_ = {};
   terrain_map_stamp_ = builtin_interfaces::msg::Time();
   terrain_profile_s_.clear();
   terrain_profile_speeds_.clear();

@@ -42,6 +42,8 @@ add_executable(build_cost_map
   node/build_cost_map_node.cpp
   src/build_cost_map_core.cpp
   src/temporal_ground_prior.cpp
+  src/obstacle_memory.cpp
+  src/rear_history_review.cpp
   src/global_obstacle_candidates.cpp)
 
 ament_target_dependencies(build_cost_map
@@ -73,6 +75,15 @@ install(DIRECTORY
 
 if(BUILD_TESTING)
   enable_testing()
+  add_executable(test_rear_history test/rear_history.cpp src/rear_history_review.cpp src/obstacle_memory.cpp)
+  ament_target_dependencies(test_rear_history tf2)
+  add_test(NAME rear_history COMMAND test_rear_history)
+  add_executable(test_startup_history test/startup_history.cpp)
+  add_test(NAME startup_history COMMAND test_startup_history)
+  add_executable(test_obstacle_memory test/obstacle_memory.cpp src/obstacle_memory.cpp)
+  add_test(NAME obstacle_memory COMMAND test_obstacle_memory)
+  add_executable(test_temporal_obstacle_review test/temporal_obstacle_review.cpp)
+  add_test(NAME temporal_obstacle_review COMMAND test_temporal_obstacle_review)
   add_executable(test_front_obstacle_layer test/front_obstacle_layer.cpp)
   add_test(NAME front_obstacle_layer COMMAND test_front_obstacle_layer)
   add_executable(test_local_terrain_geometry test/local_terrain_geometry.cpp)

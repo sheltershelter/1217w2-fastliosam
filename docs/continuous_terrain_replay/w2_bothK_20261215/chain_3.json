@@ -1,0 +1,14 @@
+{
+  "case": 5157,
+  "stationary_synthetic_feedback": true,
+  "nonempty_slow_profiles": 15,
+  "positive_commands": 27,
+  "peak_command_mps": 0.1942867487668991,
+  "profile_cap_mps": 0.1942867520943467,
+  "acceleration_cap_mps2": 0.16886528125398412,
+  "max_positive_command_step_mps2": 0.16886528125398426,
+  "max_abs_yaw_command_step_radps2": 0.05342342131705192,
+  "hard_obstacle_blocked": true,
+  "final_six_zero_and_braking": true,
+  "offline_namespace": "/offline_w2_chain_13461"
+}

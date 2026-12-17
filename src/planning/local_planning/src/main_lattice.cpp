@@ -28,6 +28,11 @@ int main(int argc, char *argv[])
 
         if (lattice.LatticeFlag() && lattice.GetLocalPath())
         {
+            if (lattice.HandleStartAlignment()) {
+                lattice.PublishInputTiming();
+                loop_rate.sleep();
+                continue;
+            }
             const bool replanned = lattice.WhetherReplan();
             if (replanned)//检测是否需要重新规划
             {
@@ -39,7 +44,7 @@ int main(int argc, char *argv[])
                 if (lattice.UseFrenetTerrainMode()) lattice.PubLocalPathCluster();
             }
 
-            if (replanned && !lattice.LatticeFlag()) {
+            if (replanned && !lattice.InputsStillFresh()) {
                 lattice.InvalidateTrajectory();
                 lattice.PublishInputTiming();
                 loop_rate.sleep();

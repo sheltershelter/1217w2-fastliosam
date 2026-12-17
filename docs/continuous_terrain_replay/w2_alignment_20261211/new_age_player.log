@@ -1,0 +1,8 @@
+stdin is not a terminal device. Keyboard handling disabled.[INFO] [1796975033.848026650] [rosbag2_storage]: Opened database '/home/shelter/data/bags/w2_p1_20261211_1513/w2_p1_20261211_1513_0.db3' for READ_ONLY.
+[INFO] [1796975033.848078880] [rosbag2_player]: Set rate to 1
+[INFO] [1796975033.854738870] [rosbag2_player]: Adding keyboard callbacks.
+[INFO] [1796975033.854766965] [rosbag2_player]: Press SPACE for Pause/Resume
+[INFO] [1796975033.854774183] [rosbag2_player]: Press CURSOR_RIGHT for Play Next Message
+[INFO] [1796975033.854780405] [rosbag2_player]: Press CURSOR_UP for Increase Rate 10%
+[INFO] [1796975033.854786543] [rosbag2_player]: Press CURSOR_DOWN for Decrease Rate 10%
+[INFO] [1796975033.855084910] [rosbag2_storage]: Opened database '/home/shelter/data/bags/w2_p1_20261211_1513/w2_p1_20261211_1513_0.db3' for READ_ONLY.

@@ -1,0 +1,7 @@
+install/fast_lio_sam/lib/fast_lio_sam/fastlio_mapping: 成功
+src/FAST-LIO-SAM/src/laserMapping.cpp: 成功
+src/FAST-LIO-SAM/src/IMU_Processing.hpp: 成功
+config/fairy_slam.yaml: 成功
+/home/shelter/ros2_ws/docs/rough_check_20261217_100027/height_abcd/../offline/global.pcd: 成功
+live-map-20261217-100032-hurzlqoo/RESULTS/KEY_FRAMES
+prior-20261216-151325-o9i887ob

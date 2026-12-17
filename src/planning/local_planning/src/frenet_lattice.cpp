@@ -24,6 +24,18 @@ bool goodGeometry(const PlanConfig& c) {
 }
 }
 
+CurveLimits SlowCurveLimits(double peak_k, double peak_dk_ds, double max_speed,
+                            double yaw_rate, double yaw_acceleration) {
+    if (!finite({peak_k, peak_dk_ds, max_speed, yaw_rate, yaw_acceleration}) ||
+        peak_k < 0 || peak_dk_ds < 0 || max_speed <= 0 || yaw_rate <= 0 || yaw_acceleration <= 0)
+        return {};
+    // |d(v*k)/dt| <= |a*k| + v^2*|dk/ds|. Reserve half the budget for each term.
+    const double k = std::max(peak_k, 1e-6);
+    return {std::min({max_speed, yaw_rate/k,
+                      std::sqrt(0.5*yaw_acceleration/std::max(peak_dk_ds, 1e-6))}),
+            0.5*yaw_acceleration/k};
+}
+
 struct ReferenceLine::Data {
     Curve::CubicSpline sx, sy;
     // Spline knots are parameterized by chord length u. The true arc length s is

@@ -1,0 +1,16 @@
+frames 4768 1192 removed 60185 cells 13665
+removed source, released, old unknown now free 565 574 0
+s 0.01 14 0.5656854249492381
+s 45.00999999999999 16 5.440588203494178
+audit_pos lost inflated 0
+audit_neg lost inflated 1
+raw_pos lost inflated 0
+raw_neg lost inflated 1
+[INFO] [launch]: All log files can be found below /home/shelter/.ros/log/2026-12-17-22-15-16-877162-shelter-Legion-Y7000P-IAH7-45245
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [global_planning-1]: process started with pid [45246]
+changed: 0
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [global_planning-1]: sending signal 'SIGINT' to process[global_planning-1]
+[global_planning-1] [INFO] [1797516917.121970715] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [global_planning-1]: process has finished cleanly [pid 45246]

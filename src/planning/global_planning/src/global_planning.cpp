@@ -104,6 +104,9 @@ GlobalPlanning::GlobalPlanning(const rclcpp::Node::SharedPtr & node)
     {
         TSHAstar::TSHAstarParams p;
         p.map.continuous_terrain = enable_continuous_terrain_;
+        p.map.retry_corridors = parameter_policy::startup<bool>(node_, "enable_corridor_retry", false);
+        p.map.soft_curvature = parameter_policy::startup<bool>(node_, "enable_soft_curvature_retry", false);
+        p.map.recovery_max_curvature = parameter_policy::startup<double>(node_, "recovery_max_curvature", 1.2);
         p.map.KERNEL_SIZE                               = parameter_policy::startup<int>(node_, "TSHAstar/map/KERNEL_SIZE", 15);
         p.map.EXPANDED_K                                = parameter_policy::startup<double>(node_, "TSHAstar/map/EXPANDED_K", 1.3);
         p.map.EXPANDED_MIN_THRESHOLD                    = parameter_policy::startup<int>(node_, "TSHAstar/map/EXPANDED_MIN_THRESHOLD", 0);
@@ -393,18 +396,18 @@ bool GlobalPlanning::plan_to_goal(const geometry_msgs::msg::PoseStamped & reques
         if (
             !std::isfinite(q.x + q.y + q.z + q.w) ||
             q.x*q.x + q.y*q.y + q.z*q.z + q.w*q.w < 1e-6) return false;
-        if (!planner_->setStartPoint(tfs.transform.translation.x, tfs.transform.translation.y)) {
-            RCLCPP_WARN(node_->get_logger(),
-                "Start rejected at (%.3f, %.3f): check map bounds, occupancy and required obstacle clearance",
-                tfs.transform.translation.x, tfs.transform.translation.y);
-            return false;
-        }
-        if (!planner_->setEndPoint(goal.pose.position.x, goal.pose.position.y)) {
-            RCLCPP_WARN(node_->get_logger(),
-                "Goal rejected at (%.3f, %.3f): check map bounds, occupancy and required obstacle clearance",
-                goal.pose.position.x, goal.pose.position.y);
-            return false;
-        }
+        const double sx = tfs.transform.translation.x, sy = tfs.transform.translation.y;
+        const double gx = goal.pose.position.x, gy = goal.pose.position.y;
+        const auto * tsh = dynamic_cast<const TSHAstar *>(planner_);
+        const bool start_ok = planner_->setStartPoint(sx, sy);
+        const bool goal_ok = planner_->setEndPoint(gx, gy);
+        if (!start_ok)
+            RCLCPP_WARN(node_->get_logger(), "Start rejected at (%.3f, %.3f): %s", sx, sy,
+                tsh ? tsh->rejectionReason(sx, sy).c_str() : "check map bounds and occupancy");
+        if (!goal_ok)
+            RCLCPP_WARN(node_->get_logger(), "Goal rejected at (%.3f, %.3f): %s", gx, gy,
+                tsh ? tsh->rejectionReason(gx, gy).c_str() : "check map bounds and occupancy");
+        if (!start_ok || !goal_ok) return false;
         goal_flag = planner_name_ != "TSHAstar" ||
             (planner_->setStartPointYaw(tf2::getYaw(tfs.transform.rotation)) &&
              planner_->setEndPointYaw(tf2::getYaw(goal.pose.orientation)));

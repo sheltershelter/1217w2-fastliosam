@@ -1,0 +1,8 @@
+[INFO] [launch]: All log files can be found below /home/shelter/.ros/log/2026-12-17-15-45-45-855820-shelter-Legion-Y7000P-IAH7-8902
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [global_planning-1]: process started with pid [8903]
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [global_planning-1]: sending signal 'SIGINT' to process[global_planning-1]
+[global_planning-1] [INFO] [1797493546.153348287] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [global_planning-1]: process has finished cleanly [pid 8903]
+changed: 0

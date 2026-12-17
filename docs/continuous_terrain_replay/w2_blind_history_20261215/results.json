@@ -1,0 +1,114 @@
+{
+  "next_cell": {
+    "direct": 20,
+    "within3cm": 79,
+    "multiple10cm": 160
+  },
+  "strict": {
+    "restored": 161,
+    "frames": 159,
+    "b_frames": 15,
+    "b_runs": 3,
+    "b_singletons": 2,
+    "b_longest": 13,
+    "b_contact_times": 0,
+    "b_paths": 0,
+    "by_goal": {},
+    "old_first_unknown_remaining": 59,
+    "planner": {
+      "normal": 190,
+      "failed": 215
+    },
+    "score_delta": 0,
+    "speed_delta": 0
+  },
+  "fresh": {
+    "restored": 203,
+    "frames": 201,
+    "b_frames": 51,
+    "b_runs": 9,
+    "b_singletons": 4,
+    "b_longest": 13,
+    "b_contact_times": 10,
+    "b_paths": 34,
+    "by_goal": {
+      "2": 34
+    },
+    "old_first_unknown_remaining": 57,
+    "planner": {
+      "normal": 190,
+      "failed": 215
+    },
+    "score_delta": 7,
+    "speed_delta": 0
+  },
+  "remembered": {
+    "restored": 476,
+    "frames": 358,
+    "b_frames": 324,
+    "b_runs": 17,
+    "b_singletons": 4,
+    "b_longest": 90,
+    "b_contact_times": 29,
+    "b_paths": 88,
+    "by_goal": {
+      "2": 49,
+      "4": 26,
+      "6": 13
+    },
+    "old_first_unknown_remaining": 31,
+    "planner": {
+      "normal": 190,
+      "failed": 215
+    },
+    "score_delta": 18,
+    "speed_delta": 0
+  },
+  "stable": {
+    "restored": 306,
+    "frames": 277,
+    "b_frames": 269,
+    "b_runs": 11,
+    "b_singletons": 1,
+    "b_longest": 86,
+    "b_contact_times": 27,
+    "b_paths": 81,
+    "by_goal": {
+      "2": 44,
+      "4": 26,
+      "6": 11
+    },
+    "old_first_unknown_remaining": 34,
+    "planner": {
+      "normal": 190,
+      "failed": 215
+    },
+    "score_delta": 18,
+    "speed_delta": 0
+  },
+  "followup": {
+    "samples": 476,
+    "complete_5s": 474,
+    "within_10cm": 1,
+    "within_2s": 0,
+    "min_m": 0.09083
+  },
+  "main": {
+    "candidates": 1083,
+    "status": {
+      "anchor_incomplete": 160,
+      "review": 476,
+      "source_unverified": 375,
+      "direct_or_close": 68,
+      "dense_edge": 4
+    }
+  },
+  "old": {
+    "candidates": 305,
+    "status": {
+      "source_unverified": 301,
+      "dense_edge": 3,
+      "direct_or_close": 1
+    }
+  }
+}

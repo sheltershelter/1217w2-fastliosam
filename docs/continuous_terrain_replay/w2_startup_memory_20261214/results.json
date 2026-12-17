@@ -1,0 +1,143 @@
+{
+  "recorded_installed": {
+    "frames": 636,
+    "changes": 6702,
+    "startup": 5524,
+    "after": 1178,
+    "high_changed": 7,
+    "hard_mask_changes": 32
+  },
+  "installed_source": {
+    "frames": 636,
+    "changes": 0,
+    "startup": 0,
+    "after": 0,
+    "high_changed": 0,
+    "hard_mask_changes": 0
+  },
+  "source_gated": {
+    "frames": 636,
+    "changes": 24141,
+    "startup": 16608,
+    "after": 7533,
+    "high_changed": 0,
+    "hard_mask_changes": 0
+  },
+  "raw_source_gated": {
+    "frames": 636,
+    "changes": 25301,
+    "startup": 17555,
+    "after": 7746,
+    "high_changed": 0,
+    "hard_mask_changes": 0
+  },
+  "installed": {
+    "final_pending": 2354,
+    "moving": 129,
+    "early": 1,
+    "reobserved": 15,
+    "sparse": 0
+  },
+  "source": {
+    "final_pending": 2343,
+    "moving": 129,
+    "early": 12,
+    "reobserved": 19,
+    "sparse": 28
+  },
+  "gated": {
+    "final_pending": 2153,
+    "moving": 129,
+    "early": 12,
+    "reobserved": 17,
+    "sparse": 26
+  },
+  "startup": [
+    "[WARN] [1797265070.686427146] [startup_gated]: Startup pose changed, discarding 581 tentative obstacle keys",
+    "[INFO] [1797265070.745219382] [startup_gated]: Startup history confirmed at 1797228898.465668"
+  ],
+  "empty_ground": {
+    "frames": 28,
+    "hard_mask_changes": 0,
+    "events": [
+      "[WARN] [1797265067.054807563] [startup_gated]: Startup pose changed, discarding 581 tentative obstacle keys",
+      "[INFO] [1797265067.173964983] [startup_gated]: Startup history confirmed at 1797228898.666554"
+    ]
+  },
+  "history": {
+    "frames": 1441,
+    "changed_frames": 523,
+    "changed_nearby": 0,
+    "changed_after_first_two": 4731,
+    "previous_totals": [
+      5,
+      31,
+      0
+    ],
+    "motion_totals": [
+      66,
+      108,
+      163
+    ],
+    "motion_metrics": {
+      "hard": 4823213,
+      "restored": 4731,
+      "held": 0,
+      "moving": 667,
+      "early": 66,
+      "reobserved": 108
+    }
+  },
+  "history_gate": {
+    "frames": 1441,
+    "changed_frames": 2,
+    "changed_nearby": 48,
+    "changed_after_first_two": 0,
+    "previous_totals": [
+      66,
+      108,
+      163
+    ],
+    "motion_totals": [
+      66,
+      108,
+      163
+    ],
+    "motion_metrics": {
+      "hard": 4823213,
+      "restored": 0,
+      "held": 6917,
+      "moving": 667,
+      "early": 66,
+      "reobserved": 108
+    },
+    "events": [
+      "[INFO] [1797265074.640618533] [history_motion]: Startup history confirmed at 1796976517.694854"
+    ]
+  },
+  "unknown": {
+    "frozen_paths": 160,
+    "first_still_unknown": 59,
+    "B_paths": 160,
+    "raw_restored": 65
+  },
+  "native": {
+    "count": 636,
+    "cap_changed": 0,
+    "original_040": 55
+  },
+  "scenes": {
+    "count": 405,
+    "cap_changed": 128,
+    "original_040": 374
+  },
+  "solved": {
+    "count": 190,
+    "cap_changed": 8,
+    "original_040": 159,
+    "score_changed": 20,
+    "score_path_changed": 3,
+    "gate_path_changed": 3,
+    "first_speed_capped_diff": 0
+  }
+}

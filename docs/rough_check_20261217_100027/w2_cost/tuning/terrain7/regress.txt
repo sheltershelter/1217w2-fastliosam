@@ -1,0 +1,21 @@
+unchanged terrain fields
+pos_obs lost/gained 0 126
+neg_obs lost/gained 0 0
+hard lost/gained 0 14
+wall sources 938 926 927
+common audit_pos n 431 miss old/new 12 7
+common audit_neg n 598 miss old/new 12 12
+common raw_pos n 477 miss old/new 53 48
+common raw_neg n 598 miss old/new 12 12
+held 16-22 proxy 110 14 49
+base hard losses 0 unknown->soft 0
+routes 12 success 6 lost []
+one hard losses 0 unknown->soft 0
+routes 12 success 7 lost []
+trial hard losses 0 unknown->soft 0
+routes 12 success 9 lost []
+proxy: pos, hard, inflated 14 100 107
+proxy: pos, hard, inflated 49 101 107
+fixed reference union raw 782 65 60
+fixed reference union audit 738 24 19
+new hard overlap raw heldout 5

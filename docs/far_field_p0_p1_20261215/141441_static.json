@@ -1,0 +1,499 @@
+{
+  "3342": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 2.953,
+    "hits": 0,
+    "observations": 141
+  },
+  "3343": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 2.088,
+    "hits": 0,
+    "observations": 141
+  },
+  "3423": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 4.308,
+    "hits": 0,
+    "observations": 141
+  },
+  "3424": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 3.4,
+    "hits": 0,
+    "observations": 141
+  },
+  "3425": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 2.561,
+    "hits": 0,
+    "observations": 141
+  },
+  "3426": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 1.649,
+    "hits": 0,
+    "observations": 141
+  },
+  "3504": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 4.741,
+    "hits": 0,
+    "observations": 141
+  },
+  "3505": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 4.771,
+    "hits": 0,
+    "observations": 141
+  },
+  "3506": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 3.863,
+    "hits": 0,
+    "observations": 141
+  },
+  "3507": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 2.953,
+    "hits": 0,
+    "observations": 141
+  },
+  "3508": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 2.126,
+    "hits": 0,
+    "observations": 141
+  },
+  "3586": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 4.617,
+    "hits": 0,
+    "observations": 141
+  },
+  "3587": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 5.188,
+    "hits": 0,
+    "observations": 141
+  },
+  "3588": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 4.327,
+    "hits": 0,
+    "observations": 141
+  },
+  "3589": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 3.538,
+    "hits": 0,
+    "observations": 141
+  },
+  "3668": {
+    "known": 25,
+    "max_cost": 0,
+    "nearest_hard_center_m": 4.418,
+    "hits": 0,
+    "observations": 141
+  },
+  "3669": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 5.415,
+    "hits": 0,
+    "observations": 141
+  },
+  "3670": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 4.952,
+    "hits": 0,
+    "observations": 141
+  },
+  "3671": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 4.243,
+    "hits": 0,
+    "observations": 141
+  },
+  "3749": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 3.4,
+    "hits": 0,
+    "observations": 141
+  },
+  "3750": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 4.4,
+    "hits": 0,
+    "observations": 141
+  },
+  "3751": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 5.385,
+    "hits": 0,
+    "observations": 141
+  },
+  "3752": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 4.561,
+    "hits": 0,
+    "observations": 141
+  },
+  "3831": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 3.544,
+    "hits": 0,
+    "observations": 141
+  },
+  "3832": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 4.512,
+    "hits": 0,
+    "observations": 141
+  },
+  "3833": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 4.94,
+    "hits": 0,
+    "observations": 228
+  },
+  "3834": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 4.025,
+    "hits": 0,
+    "observations": 141
+  },
+  "3912": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 3.124,
+    "hits": 0,
+    "observations": 141
+  },
+  "3913": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 3.945,
+    "hits": 0,
+    "observations": 141
+  },
+  "3914": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 4.833,
+    "hits": 0,
+    "observations": 228
+  },
+  "3915": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 4.669,
+    "hits": 0,
+    "observations": 228
+  },
+  "3916": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 3.688,
+    "hits": 0,
+    "observations": 228
+  },
+  "5279": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 6.003,
+    "hits": 0,
+    "observations": 75
+  },
+  "5280": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 6.053,
+    "hits": 0,
+    "observations": 75
+  },
+  "5281": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 6.229,
+    "hits": 0,
+    "observations": 75
+  },
+  "5282": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 6.403,
+    "hits": 0,
+    "observations": 75
+  },
+  "5283": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 6.723,
+    "hits": 0,
+    "observations": 75
+  },
+  "5284": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 6.708,
+    "hits": 0,
+    "observations": 75
+  },
+  "5285": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 5.886,
+    "hits": 0,
+    "observations": 75
+  },
+  "5286": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 4.903,
+    "hits": 0,
+    "observations": 75
+  },
+  "5361": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 7.003,
+    "hits": 0,
+    "observations": 75
+  },
+  "5362": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 7.003,
+    "hits": 0,
+    "observations": 75
+  },
+  "5363": {
+    "known": 25,
+    "max_cost": 3,
+    "nearest_hard_center_m": 7.011,
+    "hits": 0,
+    "observations": 75
+  },
+  "5364": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 7.139,
+    "hits": 0,
+    "observations": 166
+  },
+  "5365": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 7.2,
+    "hits": 0,
+    "observations": 166
+  },
+  "5366": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 7.088,
+    "hits": 0,
+    "observations": 166
+  },
+  "5367": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 6.135,
+    "hits": 0,
+    "observations": 166
+  },
+  "5368": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 5.2,
+    "hits": 0,
+    "observations": 166
+  },
+  "5443": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 6.119,
+    "hits": 0,
+    "observations": 75
+  },
+  "5444": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 6.003,
+    "hits": 0,
+    "observations": 75
+  },
+  "5445": {
+    "known": 25,
+    "max_cost": 47,
+    "nearest_hard_center_m": 6.013,
+    "hits": 0,
+    "observations": 166
+  },
+  "5446": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 6.161,
+    "hits": 0,
+    "observations": 166
+  },
+  "5447": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 6.2,
+    "hits": 0,
+    "observations": 166
+  },
+  "5448": {
+    "known": 25,
+    "max_cost": 4,
+    "nearest_hard_center_m": 6.2,
+    "hits": 0,
+    "observations": 166
+  },
+  "5449": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 6.203,
+    "hits": 0,
+    "observations": 166
+  },
+  "5450": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 5.66,
+    "hits": 0,
+    "observations": 166
+  },
+  "5525": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 5.142,
+    "hits": 0,
+    "observations": 75
+  },
+  "5526": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 5.004,
+    "hits": 0,
+    "observations": 75
+  },
+  "5527": {
+    "known": 25,
+    "max_cost": 49,
+    "nearest_hard_center_m": 5.016,
+    "hits": 0,
+    "observations": 75
+  },
+  "5528": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 5.192,
+    "hits": 0,
+    "observations": 166
+  },
+  "5529": {
+    "known": 25,
+    "max_cost": 39,
+    "nearest_hard_center_m": 5.2,
+    "hits": 0,
+    "observations": 166
+  },
+  "5530": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 5.2,
+    "hits": 0,
+    "observations": 166
+  },
+  "5531": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 5.204,
+    "hits": 0,
+    "observations": 166
+  },
+  "5532": {
+    "known": 25,
+    "max_cost": 46,
+    "nearest_hard_center_m": 5.2,
+    "hits": 0,
+    "observations": 260
+  },
+  "5611": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 4.2,
+    "hits": 0,
+    "observations": 91
+  },
+  "5612": {
+    "known": 25,
+    "max_cost": 60,
+    "nearest_hard_center_m": 4.2,
+    "hits": 0,
+    "observations": 91
+  },
+  "5613": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 4.205,
+    "hits": 0,
+    "observations": 91
+  },
+  "5614": {
+    "known": 25,
+    "max_cost": 30,
+    "nearest_hard_center_m": 4.2,
+    "hits": 0,
+    "observations": 185
+  },
+  "5696": {
+    "known": 25,
+    "max_cost": 57,
+    "nearest_hard_center_m": 3.2,
+    "hits": 0,
+    "observations": 94
+  },
+  "5697": {
+    "known": 25,
+    "max_cost": 33,
+    "nearest_hard_center_m": 3.2,
+    "hits": 0,
+    "observations": 9
+  },
+  "5779": {
+    "known": 25,
+    "max_cost": 37,
+    "nearest_hard_center_m": 2.2,
+    "hits": 0,
+    "observations": 12
+  }
+}

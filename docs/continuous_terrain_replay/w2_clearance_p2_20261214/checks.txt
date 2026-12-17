@@ -1,0 +1,10 @@
+PASS 15 cm layer
+PASS cell edge, not center
+PASS corner, Euclidean
+PASS clearance cost cap
+PASS inside hard cell
+PASS exact native guard
+PASS separation retained
+PASS transform to unrotated frame
+PASS missing layer falls back
+PASS P1 control bypasses P2 layer

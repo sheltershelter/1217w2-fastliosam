@@ -1,0 +1,19 @@
+PASS 405 outcomes, original grid gaps, unknown flags
+PASS 3134 stock binary statuses before and after instrumentation
+PASS original 19 bypass IDs
+PASS w2_align_20261211_1608_0
+PASS w2_p1_20261211_1513_0
+PASS stage4_w2_flat_20261209_1030_0
+PASS navigation_20261207_145847_046028_0
+PASS navigation_20261207_152150_866460_0
+PASS mode 1 identical 180 degree sweep
+PASS mode 2 identical 180 degree sweep
+control 0 1 comparable 50
+control 1 2 comparable 53
+field 0 1 comparable 190
+field 1 2 comparable 190
+history 0 1 comparable 2074
+history 1 2 comparable 2074
+short 0 1 comparable 28
+short 0 1 different 4
+short 1 2 comparable 55

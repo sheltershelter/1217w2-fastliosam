@@ -1,0 +1,300 @@
+[INFO] [1796974922.184898170] [local_planning]: [LocalPlanning]: map_flag = 0, path_flag = 0, odom_flag = 0
+[ERROR] [1796974922.285108803] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974922.385041356] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974922.484960256] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974922.584923223] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974922.684919331] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974922.784998754] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974922.884912316] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974922.985043281] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974923.085064021] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974923.184910765] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[INFO] [1796974923.185103767] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 0, odom_flag = 0
+[ERROR] [1796974923.285045945] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974923.385046485] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974923.484912856] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974923.584918798] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974923.684922803] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974923.784946871] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974923.885052194] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974923.984924456] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974924.084932073] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974924.184932273] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[INFO] [1796974924.185143721] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 0, odom_flag = 0
+[ERROR] [1796974924.284928836] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974924.384943011] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974924.485032951] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974924.584918252] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974924.684954930] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974924.784917162] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974924.884927066] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974924.984919541] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974925.085044651] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974925.185035136] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[INFO] [1796974925.185261101] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 0, odom_flag = 0
+[ERROR] [1796974925.285022212] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974925.384911533] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974925.484954085] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974925.584963356] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974925.684925573] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974925.784926729] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974925.884971751] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974925.984924950] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974926.085041942] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974926.185040715] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[INFO] [1796974926.185251805] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 0, odom_flag = 0
+[ERROR] [1796974926.285032886] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974926.385032780] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974926.485027119] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974926.585100411] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974926.685033841] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974926.784955132] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974926.884949699] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974926.985037090] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974927.084960130] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974927.185003080] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[INFO] [1796974927.185241562] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 0, odom_flag = 0
+[ERROR] [1796974927.284984398] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974927.385000315] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974927.485071162] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974927.585089587] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974927.684934110] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974927.784995881] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974927.884973779] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974927.984944976] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974928.084962577] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974928.184957121] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[INFO] [1796974928.185217790] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 0, odom_flag = 0
+[ERROR] [1796974928.284971441] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974928.385026000] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974928.484964029] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974928.584926938] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974928.684938299] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974928.785058028] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974928.884928377] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974928.984970937] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974929.084931974] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974929.185028434] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[INFO] [1796974929.185324311] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 0, odom_flag = 0
+[ERROR] [1796974929.284939104] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974929.384941473] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974929.484936873] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974929.584957638] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974929.685069397] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974929.785061089] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974929.885068868] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974929.984953205] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974930.084927339] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974930.184959875] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[INFO] [1796974930.185205880] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 0, odom_flag = 0
+[ERROR] [1796974930.284945626] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974930.384945893] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974930.484962063] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974930.584940563] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974930.684926341] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974930.784944155] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974930.884954567] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974930.984922080] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974931.084933639] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974931.185043217] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[INFO] [1796974931.185322925] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 0, odom_flag = 0
+[ERROR] [1796974931.285043657] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974931.384960989] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974931.484931456] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974931.585069510] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974931.685068857] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974931.785032946] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974931.884987378] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974931.984967597] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974932.084980532] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974932.185039011] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[INFO] [1796974932.185305252] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 0, odom_flag = 0
+[ERROR] [1796974932.284927001] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974932.384958998] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974932.484918792] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[ERROR] [1796974932.584998428] [local_planning]: Could not find a connection between 'map' and 'veh' because they are not part of the same tree.Tf has two or more unconnected trees.
+[INFO] [1796974933.285276938] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 0, odom_flag = 1
+[INFO] [1796974934.285066417] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 0, odom_flag = 1
+[INFO] [1796974935.285273188] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 0, odom_flag = 1
+[INFO] [1796974936.285161664] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 0, odom_flag = 1
+[INFO] [1796974937.285161845] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 0, odom_flag = 1
+[INFO] [1796974938.285171822] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 0, odom_flag = 1
+[INFO] [1796974939.285181600] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 0, odom_flag = 1
+[INFO] [1796974939.870669436] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 0, odom_flag = 1
+[INFO] [1796974940.874441870] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 0, odom_flag = 1
+[INFO] [1796974941.877779444] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 0, odom_flag = 1
+[WARN] [1796974942.379411671] [local_planning]: [LocalPlanning]: replan: path_pdt is empty
+[WARN] [1796974942.379616982] [local_planning]: Frenet rejected: geometry=7 map=10 final=0 stitched=0
+[WARN] [1796974942.379625948] [local_planning]: [LocalPlanning]: no valid terrain trajectory
+[WARN] [1796974942.379631670] [local_planning]: [LocalPlanning]: path_local is too short!
+[WARN] [1796974942.582672074] [local_planning]: [LocalPlanning]: replan: new global path
+[INFO] [1796974942.891194892] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796974942.993851155] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1796974943.909469182] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796974944.012060824] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1796974944.934854887] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796974945.966766829] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796974946.482809994] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1796974946.996344111] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796974947.716072917] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1796974948.022639646] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796974949.050574846] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796974950.082808846] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796974950.082853853] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1796974951.115369869] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796974951.530568881] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1796974952.147978431] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796974953.179054414] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796974953.696513541] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1796974954.207874499] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796974955.029964133] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1796974955.234248939] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796974956.060514151] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1796974956.265501505] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796974957.084973943] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1796974957.285183143] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796974958.285096532] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796974959.084947189] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1796974959.285163889] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796974960.085040270] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1796974960.285098380] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796974961.285080253] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796974962.285139668] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796974963.285140184] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796974963.885054221] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1796974964.285085827] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796974965.385078589] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796974965.884968600] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1796974966.385112730] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796974967.385186798] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[WARN] [1796974967.684958476] [local_planning]: [LocalPlanning]: replan: path_pdt should be updated
+[INFO] [1796974968.384928929] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796974968.384982689] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1796974969.385107099] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796974969.784928204] [local_planning]: [LocalPlanning]: Do not need to replan
+[WARN] [1796974969.984979175] [local_planning]: [LocalPlanning]: replan: path_pdt should be updated
+[INFO] [1796974970.385097057] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796974970.784913230] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1796974971.385029665] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796974972.084896718] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1796974972.385127064] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796974973.284991254] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1796974973.385000401] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796974974.485280266] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[WARN] [1796974974.985025831] [local_planning]: [LocalPlanning]: replan: path_pdt should be updated
+[INFO] [1796974975.184992973] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1796974975.485166052] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796974976.585100544] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796974976.884960551] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1796974977.685098012] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796974978.085024935] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1796974978.685144153] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[WARN] [1796974979.085751050] [local_planning]: Frenet rejected: geometry=0 map=34 final=0 stitched=1
+[WARN] [1796974979.085790951] [local_planning]: [LocalPlanning]: no valid terrain trajectory
+[WARN] [1796974979.085800866] [local_planning]: [LocalPlanning]: path_local is too short!
+[WARN] [1796974979.185554048] [local_planning]: [LocalPlanning]: replan: path_pdt is empty
+[INFO] [1796974979.785136512] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796974980.785159722] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796974980.885086212] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1796974981.785141126] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796974982.085891053] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1796974982.885189326] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796974983.284950698] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1796974983.985181211] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796974984.584914790] [local_planning]: [LocalPlanning]: Do not need to replan
+[WARN] [1796974984.985478583] [local_planning]: Frenet rejected: geometry=0 map=34 final=0 stitched=1
+[WARN] [1796974984.985510801] [local_planning]: [LocalPlanning]: no valid terrain trajectory
+[WARN] [1796974984.985519460] [local_planning]: [LocalPlanning]: path_local is too short!
+[INFO] [1796974985.085160527] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[WARN] [1796974985.085205947] [local_planning]: [LocalPlanning]: replan: path_pdt is empty
+[INFO] [1796974985.884961281] [local_planning]: [LocalPlanning]: Do not need to replan
+[WARN] [1796974986.085472920] [local_planning]: Frenet rejected: geometry=0 map=34 final=0 stitched=1
+[WARN] [1796974986.085509151] [local_planning]: [LocalPlanning]: no valid terrain trajectory
+[WARN] [1796974986.085518666] [local_planning]: [LocalPlanning]: path_local is too short!
+[INFO] [1796974986.185066240] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[WARN] [1796974986.185109436] [local_planning]: [LocalPlanning]: replan: path_pdt is empty
+[INFO] [1796974987.185150701] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[WARN] [1796974987.185203034] [local_planning]: [LocalPlanning]: replan: path_pdt is empty
+[WARN] [1796974987.185421399] [local_planning]: Frenet rejected: geometry=0 map=17 final=0 stitched=0
+[WARN] [1796974987.185432635] [local_planning]: [LocalPlanning]: no valid terrain trajectory
+[WARN] [1796974987.185443679] [local_planning]: [LocalPlanning]: path_local is too short!
+[INFO] [1796974988.285196687] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796974988.384998392] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1796974989.285124132] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796974989.485039317] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1796974990.285086905] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796974991.385108877] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796974991.484945295] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1796974992.385088855] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796974992.484947057] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1796974993.385137956] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796974993.584902396] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1796974994.484934880] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796974995.184954850] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1796974995.485111492] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796974996.384921553] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1796974996.485061616] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796974997.485080723] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796974998.184980777] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1796974998.485122088] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796974999.285022388] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1796974999.585136469] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[WARN] [1796975000.485201561] [local_planning]: Frenet rejected: geometry=0 map=17 final=0 stitched=0
+[WARN] [1796975000.485230764] [local_planning]: [LocalPlanning]: no valid terrain trajectory
+[WARN] [1796975000.485247011] [local_planning]: [LocalPlanning]: path_local is too short!
+[INFO] [1796975000.585066661] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[WARN] [1796975000.585084082] [local_planning]: [LocalPlanning]: replan: path_pdt is empty
+[INFO] [1796975000.785019177] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1796975001.585070824] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[WARN] [1796975001.585171332] [local_planning]: Frenet rejected: geometry=0 map=17 final=0 stitched=0
+[WARN] [1796975001.585178627] [local_planning]: [LocalPlanning]: no valid terrain trajectory
+[WARN] [1796975001.585185879] [local_planning]: [LocalPlanning]: path_local is too short!
+[WARN] [1796975001.685162307] [local_planning]: [LocalPlanning]: replan: path_pdt is empty
+[INFO] [1796975002.085057952] [local_planning]: [LocalPlanning]: Do not need to replan
+[INFO] [1796975002.585145442] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[WARN] [1796975002.585237759] [local_planning]: Frenet rejected: geometry=0 map=17 final=0 stitched=0
+[WARN] [1796975002.585244326] [local_planning]: [LocalPlanning]: no valid terrain trajectory
+[WARN] [1796975002.585251035] [local_planning]: [LocalPlanning]: path_local is too short!
+[WARN] [1796975002.685072909] [local_planning]: [LocalPlanning]: replan: path_pdt is empty
+[INFO] [1796975003.585027241] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796975003.585074100] [local_planning]: [LocalPlanning]: Do not need to replan
+[WARN] [1796975003.885111429] [local_planning]: Start alignment withheld: stationary feedback, fresh localization or full sweep not verified
+[INFO] [1796975004.585235136] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796975005.684938742] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[WARN] [1796975005.885071132] [local_planning]: Start alignment withheld: stationary feedback, fresh localization or full sweep not verified
+[INFO] [1796975006.785034921] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796975007.785072431] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[WARN] [1796975007.885050463] [local_planning]: Start alignment withheld: stationary feedback, fresh localization or full sweep not verified
+[INFO] [1796975008.885049693] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796975009.885100765] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[WARN] [1796975009.985065669] [local_planning]: Start alignment withheld: stationary feedback, fresh localization or full sweep not verified
+[INFO] [1796975010.885117568] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796975011.985068148] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[WARN] [1796975012.085000441] [local_planning]: Start alignment withheld: stationary feedback, fresh localization or full sweep not verified
+[INFO] [1796975012.985088024] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796975014.085105648] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[WARN] [1796975014.085150159] [local_planning]: Start alignment withheld: stationary feedback, fresh localization or full sweep not verified
+[INFO] [1796975015.085045150] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[WARN] [1796975016.085137789] [local_planning]: Start alignment withheld: stationary feedback, fresh localization or full sweep not verified
+[INFO] [1796975016.185133704] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796975017.284996671] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[WARN] [1796975018.185082301] [local_planning]: Start alignment withheld: stationary feedback, fresh localization or full sweep not verified
+[INFO] [1796975018.285170300] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796975019.385102760] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[WARN] [1796975020.285062712] [local_planning]: Start alignment withheld: stationary feedback, fresh localization or full sweep not verified
+[INFO] [1796975020.485127432] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796975021.585063130] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[WARN] [1796975022.385044846] [local_planning]: Start alignment withheld: stationary feedback, fresh localization or full sweep not verified
+[INFO] [1796975022.685146717] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796975023.685154196] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[WARN] [1796975024.385115067] [local_planning]: Start alignment withheld: stationary feedback, fresh localization or full sweep not verified
+[INFO] [1796975024.785086573] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796975025.885173057] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[WARN] [1796975026.485136355] [local_planning]: Start alignment withheld: stationary feedback, fresh localization or full sweep not verified
+[INFO] [1796975026.985078498] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796975028.085105633] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[WARN] [1796975028.585222034] [local_planning]: Start alignment withheld: stationary feedback, fresh localization or full sweep not verified
+[INFO] [1796975029.185102128] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796975030.284932299] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[WARN] [1796975030.685068838] [local_planning]: Start alignment withheld: stationary feedback, fresh localization or full sweep not verified
+[INFO] [1796975031.492064834] [rclcpp]: signal_handler(SIGINT/SIGTERM)

@@ -277,6 +277,23 @@ void offCenter()
         require(b.y <= a.y + 1e-8 && b.y >= -1e-8, "monotone recovery without overshoot");
     }
 }
+void slowLimits()
+{
+    const auto straight_limit = SlowCurveLimits(0,0,.2,.3,.3);
+    near(straight_limit.speed,.20,1e-10,"recovery speed cap");
+    near(SlowCurveLimits(2,0,.2,.3,.3).speed,.15,1e-10,"yaw rate cap");
+    for (double k : {.1,1.2,1.8,2.0}) {
+        for (double dk : {0.,4.,8.}) {
+            const auto limits = SlowCurveLimits(k,dk,.2,.3,.3);
+            const double v=limits.speed;
+            require(v>0 && v<=.2 && v*k<=.3+1e-9, "recovery yaw rate");
+            require(k*limits.acceleration + v*v*dk <= .3+1e-9, "recovery yaw acceleration");
+        }
+    }
+    require(SlowCurveLimits(NAN,1,.2,.3,.3).speed==0, "invalid curvature");
+    require(SlowCurveLimits(2,-1,.2,.3,.3).speed==0, "invalid derivative");
+    require(SlowCurveLimits(2,1,.2,0,.3).speed==0, "invalid yaw cap");
+}
 } // namespace
 
 int main()
@@ -285,7 +302,7 @@ int main()
         {"coordinate round trips", conversion}, {"quintic continuity", continuity},
         {"center obstacle", obstacle}, {"1.10 m synthetic gap", narrowGap},
         {"folding guard", folding}, {"short reference", shortReference},
-        {"off-center recovery", offCenter}};
+        {"off-center recovery", offCenter}, {"slow curve limits",slowLimits}};
     int failures = 0;
     for (const auto &g : groups) {
         try { g.run(); std::cout << "PASS: " << g.name << '\n'; }

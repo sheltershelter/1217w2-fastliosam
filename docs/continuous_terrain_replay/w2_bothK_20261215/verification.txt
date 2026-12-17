@@ -1,0 +1,3 @@
+main.out 3099 non-timing mismatches 0 []
+slopes.out 72 non-timing mismatches 0 []
+reroute.out 270 non-timing mismatches 0 []

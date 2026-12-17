@@ -1,0 +1,12 @@
+field_20261217_113352_0.db3 Counter({'/ins/raw': 18310, '/imu/raw_data': 4888, '/odom_by_imu_gnss': 758, '/gnss': 757, '/rslidar_points_fairy': 590, '/gnss_origin': 1})
+field_20261217_113352_1.db3 Counter({'/ins/raw': 36692, '/imu/raw_data': 7597, '/rslidar_points_fairy': 1182, '/odom_by_imu_gnss': 758, '/gnss': 757, '/gnss_origin': 1})
+field_20261217_113352_2.db3 Counter({'/ins/raw': 55085, '/imu/raw_data': 7597, '/rslidar_points_fairy': 1775, '/odom_by_imu_gnss': 758, '/gnss': 757, '/gnss_origin': 1})
+field_20261217_113352_3.db3 Counter({'/ins/raw': 73501, '/imu/raw_data': 7597, '/rslidar_points_fairy': 2368, '/odom_by_imu_gnss': 758, '/gnss': 757, '/gnss_origin': 1})
+field_20261217_113352_4.db3 Counter({'/ins/raw': 91911, '/imu/raw_data': 7597, '/rslidar_points_fairy': 2961, '/odom_by_imu_gnss': 758, '/gnss': 757, '/gnss_origin': 1})
+field_20261217_113352_5.db3 Counter({'/ins/raw': 110324, '/imu/raw_data': 7597, '/rslidar_points_fairy': 3554, '/odom_by_imu_gnss': 758, '/gnss': 757, '/gnss_origin': 1})
+field_20261217_113352_6.db3 Counter({'/ins/raw': 128736, '/imu/raw_data': 7597, '/rslidar_points_fairy': 4147, '/odom_by_imu_gnss': 758, '/gnss': 757, '/gnss_origin': 1})
+field_20261217_113352_7.db3 Counter({'/ins/raw': 147121, '/imu/raw_data': 9848, '/rslidar_points_fairy': 4739, '/odom_by_imu_gnss': 758, '/gnss': 757, '/gnss_origin': 1})
+field_20261217_113352_8.db3 Counter({'/ins/raw': 165502, '/imu/raw_data': 12929, '/rslidar_points_fairy': 5331, '/odom_by_imu_gnss': 758, '/gnss': 757, '/gnss_origin': 1})
+field_20261217_113352_9.db3 Counter({'/ins/raw': 183841, '/imu/raw_data': 18697, '/rslidar_points_fairy': 5922, '/odom_by_imu_gnss': 758, '/gnss': 757, '/gnss_origin': 1})
+field_20261217_113352_10.db3 Counter({'/ins/raw': 185207, '/imu/raw_data': 19137, '/rslidar_points_fairy': 5966, '/odom_by_imu_gnss': 758, '/gnss': 757, '/gnss_origin': 1})
+metadata OK []

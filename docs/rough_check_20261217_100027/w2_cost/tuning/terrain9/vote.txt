@@ -1,0 +1,7 @@
+removed source, released, old unknown now free 214 274 0
+s 0.01 100 0.0
+s 45.00999999999999 13 0.800000011920929
+audit_pos lost inflated 0
+audit_neg lost inflated 0
+raw_pos lost inflated 0
+raw_neg lost inflated 0

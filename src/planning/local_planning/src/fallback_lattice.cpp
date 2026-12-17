@@ -58,6 +58,15 @@ void Lattice::FallbackNdtCallback(const geometry_msgs::msg::PoseStamped & msg)
             YawDifference(tf2::getYaw(q), tf2::getYaw(prev.orientation)) <=
                 std::abs(chassis_yaw_rate_) * dt + kYawSlack;
         if (!continuous) {
+            // A pose jump is not a timing dropout. Never retry on a new reference.
+            if (alignment_recovery_ &&
+                (alignment_state_ == AlignmentState::Turning || alignment_state_ == AlignmentState::Settling) &&
+                (std::hypot(p.x-prev.position.x,p.y-prev.position.y) > chassis_speed_*dt + kPositionSlack ||
+                 YawDifference(tf2::getYaw(q),tf2::getYaw(prev.orientation)) >
+                     std::abs(chassis_yaw_rate_)*dt + kYawSlack)) {
+                RCLCPP_WARN(node_->get_logger(), "Start alignment aborted: NDT pose jump");
+                InvalidateTrajectory();
+            }
             continuous_ndt_count_ = 0;
             ins_gap_failed_ |= ins_gap_;
             return;
@@ -138,7 +147,8 @@ void Lattice::PublishNavigationMode(uint8_t mode)
 {
     if (!fallback_pub_) return;
     const auto now = node_->now();
-    const double fallback_remaining = mode == NavigationFallback::BLOCKED ? 0.0 :
+    const double fallback_remaining = (mode == NavigationFallback::BLOCKED ||
+        mode == NavigationFallback::START_ALIGNMENT) ? 0.0 :
         std::min(kModeLease, FallbackTimeRemaining());
     if (mode == NavigationFallback::INS_GAP && fallback_remaining <= 0.0)
         mode = NavigationFallback::BLOCKED;
@@ -151,6 +161,7 @@ void Lattice::PublishNavigationMode(uint8_t mode)
         msg.fallback_valid_until = now + rclcpp::Duration::from_seconds(fallback_remaining);
         msg.ndt_pose = fallback_ndt_;
     }
+    if (mode == NavigationFallback::START_ALIGNMENT) msg.ndt_pose = alignment_target_;
     if (mode == NavigationFallback::BLOCKED) ins_gap_failed_ |= ins_gap_;
     fallback_pub_->publish(msg);
 }

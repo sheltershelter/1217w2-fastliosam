@@ -9,6 +9,7 @@ void PathFollow::BeginCycle()
 {
   input_timing_->begin_cycle();
   tracking_sample_ = TrackingSample{};
+  heading_alignment_cycle_ = false;
   UpdateObstacleSpeedLimit();
 }
 
@@ -33,6 +34,8 @@ void PathFollow::PubCmd(bool mustDoStop)
 {
   if (!mustDoStop && !stop_flag && using_ins_gap_fallback_ && !FallbackPermissionFresh())
     SetStopState(ControlState::Blocked, "INS gap fallback expired before command publish");
+  if (!mustDoStop && start_alignment_cycle_ && !StartAlignmentInputsFresh())
+    SetStopState(ControlState::Blocked, "start alignment expired before command publish");
   if (!std::isfinite(cmd.linear.x) || !std::isfinite(cmd.angular.z))
     SetStopState(ControlState::Blocked, "non-finite command");
   if (stop_flag || mustDoStop || control_state_ != ControlState::Tracking)
@@ -46,37 +49,50 @@ void PathFollow::PubCmd(bool mustDoStop)
   }
   else
   {
+    const bool slow = curve_.active && !start_alignment_cycle_;
+    const double yaw_limit = slow ? std::min(UsingParams.Angular_max, curve_.yaw_rate) : UsingParams.Angular_max;
     cmd.angular.z = RecordLimit(Limit::AngularMax, cmd.angular.z,
-      std::max(-UsingParams.Angular_max,std::min(cmd.angular.z,UsingParams.Angular_max)));
+      std::clamp(cmd.angular.z, -yaw_limit, yaw_limit));
     const bool replan_transition = node_->now() < replan_steering_until_;
     const double angular_acceleration = replan_transition ?
       std::min(0.30, UsingParams.max_angular_acceleration) : UsingParams.max_angular_acceleration;
-    const double dw = angular_acceleration / RATE;
+    const double dw = (slow ? std::min(angular_acceleration, curve_.yaw_acceleration) :
+                             angular_acceleration) / RATE;
     cmd.angular.z = RecordLimit(Limit::AngularAcceleration, cmd.angular.z,
       std::max(last_published_angular_-dw,std::min(cmd.angular.z,last_published_angular_+dw)));
     // New hard limits take priority over the normal ramp.
     cmd.angular.z = RecordLimit(Limit::AngularMax, cmd.angular.z,
-      std::max(-UsingParams.Angular_max,std::min(cmd.angular.z,UsingParams.Angular_max)));
-    SteeringLinearAttenuation();
-    const double lower=std::max(0.0,last_published_linear_-UsingParams.max_deceleration/RATE);
-    const double upper=last_published_linear_+UsingParams.max_acceleration/RATE;
-    cmd.linear.x = RecordLimit(Limit::LinearAcceleration, cmd.linear.x,
-      std::min(cmd.linear.x, upper));
-    cmd.linear.x = RecordLimit(Limit::LinearDeceleration, cmd.linear.x,
-      std::max(lower, cmd.linear.x));
-    cmd.linear.x = RecordLimit(Limit::SteeringHardCap, cmd.linear.x,
-      std::min(cmd.linear.x, steering_linear_ceiling_));
-    if (enable_navigation_recovery_ && replan_speed_limit_.header.stamp == goal_stamp_)
-      cmd.linear.x = RecordLimit(Limit::ReplanHold, cmd.linear.x,
-        std::min(cmd.linear.x, std::max(lower, replan_speed_limit_.twist.linear.x)));
-    cmd.linear.x = RecordLimit(Limit::ObstacleApproach, cmd.linear.x,
-      std::min(cmd.linear.x, obstacle_speed_limit_mps_));
-    if (enable_terrain_trajectory_)
-      cmd.linear.x = RecordLimit(Limit::TerrainPreview, cmd.linear.x,
-        std::min(cmd.linear.x, TerrainSpeedCeiling()));
-    if (using_ins_gap_fallback_)
-      cmd.linear.x = RecordLimit(Limit::InsGapSpeedCap, cmd.linear.x,
-        std::min(cmd.linear.x, ins_gap_speed_limit_));
+      std::clamp(cmd.angular.z, -yaw_limit, yaw_limit));
+    if (start_alignment_cycle_) {
+      cmd.linear.x = 0.0;
+      cmd.angular.z = std::clamp(cmd.angular.z, -0.18, 0.18);
+    } else {
+      SteeringLinearAttenuation();
+      // Command slew is subordinate to braking, obstacle and hard speed limits.
+      const double normal_lower = std::max(0.0, last_published_linear_ - UsingParams.max_deceleration/RATE);
+      // A large heading error requests a stop before alignment. Keep the
+      // normal braking capability while preserving angular rate and slew caps.
+      const double lower = slow && !heading_alignment_cycle_ ?
+        std::max(normal_lower, last_published_linear_ - curve_.acceleration/RATE) : normal_lower;
+      const double upper = LinearRampUpper();
+      cmd.linear.x = RecordLimit(Limit::LinearAcceleration, cmd.linear.x,
+        std::min(cmd.linear.x, upper));
+      cmd.linear.x = RecordLimit(Limit::LinearDeceleration, cmd.linear.x,
+        std::max(lower, cmd.linear.x));
+      cmd.linear.x = RecordLimit(Limit::SteeringHardCap, cmd.linear.x,
+        std::min(cmd.linear.x, steering_linear_ceiling_));
+      if (enable_navigation_recovery_ && replan_speed_limit_.header.stamp == goal_stamp_)
+        cmd.linear.x = RecordLimit(Limit::ReplanHold, cmd.linear.x,
+          std::min(cmd.linear.x, std::max(normal_lower, replan_speed_limit_.twist.linear.x)));
+      cmd.linear.x = RecordLimit(Limit::ObstacleApproach, cmd.linear.x,
+        std::min(cmd.linear.x, obstacle_speed_limit_mps_));
+      if (enable_terrain_trajectory_)
+        cmd.linear.x = RecordLimit(Limit::TerrainPreview, cmd.linear.x,
+          std::min(cmd.linear.x, TerrainSpeedCeiling()));
+      if (using_ins_gap_fallback_)
+        cmd.linear.x = RecordLimit(Limit::InsGapSpeedCap, cmd.linear.x,
+          std::min(cmd.linear.x, ins_gap_speed_limit_));
+    }
     brake.data = false;
   }
 
@@ -87,6 +103,7 @@ void PathFollow::PubCmd(bool mustDoStop)
   std_msgs::msg::String status;
   status.data = std::string(ControlStateName()) + ": " + stop_reason_;
   if (!brake.data && using_ins_gap_fallback_) status.data += "INS gap fallback";
+  if (!brake.data && start_alignment_cycle_) status.data += "start alignment";
   StatusPub->publish(status);
   CmdPub->publish(cmd);
   last_published_linear_ = cmd.linear.x;
@@ -116,6 +133,7 @@ void PathFollow::PublishTrackingMetrics()
        << ",\"stop_reason\":" << std::quoted(stop_reason_)
        << ",\"brake\":" << brake.data
        << ",\"ins_gap_fallback\":" << (!brake.data && using_ins_gap_fallback_)
+       << ",\"start_alignment\":" << (!brake.data && start_alignment_cycle_)
        << ",\"trajectory_accepted\":" << path_flag
        << ",\"trajectory_point_count\":" << (path_flag ? path_ref.size() : 0)
        << ",\"trajectory_revision\":" << trajectory_revision_

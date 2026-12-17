@@ -1,0 +1,18 @@
+<launch>
+
+    <!-- [0] 加载 车辆模型 -->
+    <include file="$(find common)/launch/veh_model.launch" />
+
+    <!-- [1] 启动 SLAM基础静态坐标变换 程序 -->
+    <include file="$(find lidar_preprocess)/launch/static_tf_pub.launch" />
+
+    <!-- [2] 启动 雷达解包 程序 -->
+    <include file="$(find rslidar_sdk)/launch/multi_lidar_start.launch" />
+
+    <!-- [3] 启动 点云预处理 程序 -->
+    <include file="$(find lidar_preprocess)/launch/multi_lidar_preprocess.launch" />
+
+    <!-- [4] 启动 rviz -->
+    <node pkg="rviz" name="rviz" type="rviz" args="-d $(find common)/rviz/multi_lidar_calibration.rviz" />
+
+</launch>

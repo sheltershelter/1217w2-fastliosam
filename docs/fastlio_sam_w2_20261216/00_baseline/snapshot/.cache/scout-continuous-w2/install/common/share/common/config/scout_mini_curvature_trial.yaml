@@ -1,0 +1,17 @@
+# Optional second --params-file after scout_mini_continuous_trial.yaml.
+# For isolated W2 curve trials with matching common, planners and tracking.
+/global_planning:
+  ros__parameters:
+    enable_corridor_retry: true
+    enable_soft_curvature_retry: true
+    recovery_max_curvature: 1.2
+/local_planning:
+  ros__parameters:
+    enable_slow_curve_retry: true
+    slow_curve_max_curvature: 2.0
+    slow_curve_max_dkappa_ds: 8.0
+    slow_curve_speed_mps: 0.20
+    slow_curve_yaw_accel_radps2: 0.30
+/path_follow:
+  ros__parameters:
+    enable_curve_command_limits: true

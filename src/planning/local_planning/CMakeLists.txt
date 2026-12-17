@@ -30,16 +30,16 @@ include_directories(
 add_library(frenet_lattice STATIC src/frenet_lattice.cpp)
 target_link_libraries(frenet_lattice PUBLIC global_planning::global_planning_curves ${OpenCV_LIBRARIES})
 
-add_executable(local_planning
+set(LATTICE_SOURCES
   src/pub_lattice.cpp
   src/core_lattice.cpp
   src/fallback_lattice.cpp
   src/start_turn.cpp
   src/terrain_trajectory.cpp
-  src/sub_lattice.cpp
-  src/main_lattice.cpp)
+  src/sub_lattice.cpp)
+add_executable(local_planning src/main_lattice.cpp ${LATTICE_SOURCES})
 
-ament_target_dependencies(local_planning
+set(LATTICE_DEPENDENCIES
   common
   rclcpp
   nav_msgs
@@ -51,7 +51,9 @@ ament_target_dependencies(local_planning
   tf2_ros
   tf2_geometry_msgs)
 
-target_link_libraries(local_planning frenet_lattice global_planning::global_planning_dubins ${OpenCV_LIBRARIES})
+set(LATTICE_LIBRARIES frenet_lattice global_planning::global_planning_dubins ${OpenCV_LIBRARIES})
+ament_target_dependencies(local_planning ${LATTICE_DEPENDENCIES})
+target_link_libraries(local_planning ${LATTICE_LIBRARIES})
 
 install(TARGETS local_planning
   DESTINATION lib/${PROJECT_NAME})
@@ -62,6 +64,11 @@ install(DIRECTORY
 
 if(BUILD_TESTING)
   enable_testing()
+  add_executable(test_terrain_speed test/terrain_speed.cpp)
+  add_test(NAME terrain_speed COMMAND test_terrain_speed)
+  add_executable(curve_replay EXCLUDE_FROM_ALL test/curve_replay.cpp ${LATTICE_SOURCES})
+  ament_target_dependencies(curve_replay ${LATTICE_DEPENDENCIES})
+  target_link_libraries(curve_replay ${LATTICE_LIBRARIES})
   add_executable(test_frenet_lattice test/frenet_lattice.cpp)
   target_link_libraries(test_frenet_lattice frenet_lattice)
   add_test(NAME frenet_lattice COMMAND test_frenet_lattice)

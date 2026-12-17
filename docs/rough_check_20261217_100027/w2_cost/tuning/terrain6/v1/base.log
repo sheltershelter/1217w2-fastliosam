@@ -1,0 +1,484 @@
+[INFO] [launch]: All log files can be found below /home/shelter/.ros/log/2026-12-17-16-24-31-250800-shelter-Legion-Y7000P-IAH7-16517
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [global_planning-1]: process started with pid [16521]
+changed: 0
+[global_planning-1] [WARN] [1797495872.396944596] [global_planning]: Start rejected at (0.132, -0.004): cell=[605, 428] cost=100 nearest=hard distance_m=0 required_m=0.65
+[global_planning-1] [WARN] [1797495872.397026212] [global_planning]: Goal rejected at (33.889, 5.850): cell=[774, 457] cost=14 nearest=hard distance_m=0.632456 required_m=0.65
+ROUTE 0 279 FAIL
+[global_planning-1] [WARN] [1797495874.983941321] [global_planning]: Start rejected at (0.132, -0.004): cell=[605, 428] cost=100 nearest=hard distance_m=0 required_m=0.65
+[global_planning-1] [WARN] [1797495874.983973727] [global_planning]: Goal rejected at (43.912, 6.678): cell=[824, 461] cost=12 nearest=hard distance_m=0.4 required_m=0.65
+ROUTE 0 45 FAIL
+[global_planning-1] [WARN] [1797495877.156102967] [global_planning]: Goal rejected at (43.912, 6.678): cell=[824, 461] cost=12 nearest=hard distance_m=0.4 required_m=0.65
+ROUTE 5 45 FAIL
+[global_planning-1] [WARN] [1797495879.331022235] [global_planning]: Start rejected at (43.912, 6.678): cell=[824, 461] cost=12 nearest=hard distance_m=0.4 required_m=0.65
+ROUTE 45 100 FAIL
+[global_planning-1] Jerk QP status: -3
+ROUTE 100 145 OK 35.71 0.66 1.3 0
+[global_planning-1] 路径QP失败！
+[global_planning-1] Corridor recovered weight=4 buffer_cells=0.707107
+[global_planning-1] --------------- [TSHAstar Info] ---------------
+[global_planning-1] Daytime: 2026-12-17 16:24:41	Author: BruceSun
+[global_planning-1] 
+[global_planning-1] [Params Info]:
+[global_planning-1] TSHAstar_params:
+[global_planning-1]   map:
+[global_planning-1]     continuous_terrain: 1
+[global_planning-1]     retry_corridors: 1
+[global_planning-1]     soft_curvature: 1
+[global_planning-1]     recovery_max_curvature: 1.2
+[global_planning-1]     KERNEL_SIZE: 15
+[global_planning-1]     EXPANDED_K: 1.3
+[global_planning-1]     EXPANDED_MIN_THRESHOLD: 0
+[global_planning-1]     EXPANDED_MAX_THRESHOLD: 100
+[global_planning-1]     COST_THRESHOLD: 0
+[global_planning-1]     OBSTACLE_THRESHOLD: 99
+[global_planning-1]   search:
+[global_planning-1]     path_search:
+[global_planning-1]       NEIGHBOR_TYPE: NeighborType::FiveConnected
+[global_planning-1]       HEURISTICS_TYPE: HeuristicsType::Euclidean
+[global_planning-1]       TRAV_COST_K: 2
+[global_planning-1]       TURN_COST_STRAIGHT: 1
+[global_planning-1]       TURN_COST_SLANT: 1.4
+[global_planning-1]       TURN_COST_VERTICAL: 2
+[global_planning-1]       TURN_COST_REVERSE_SLANT: 3
+[global_planning-1]     path_simplification:
+[global_planning-1]       PATH_SIMPLIFICATION_TYPE: PathSimplificationType::DPPlus
+[global_planning-1]       DISTANCE_THRESHOLD: 1.5
+[global_planning-1]       ANGLE_THRESHOLD: 0.17
+[global_planning-1]       OBSTACLE_THRESHOLD: 99
+[global_planning-1]       LINE_WIDTH: 1
+[global_planning-1]       MAX_INTAVAL: 8
+[global_planning-1]     path_smooth:
+[global_planning-1]       PATH_SMOOTH_TYPE: PathSmoothType::BSpline
+[global_planning-1]       T_STEP: 0.0005
+[global_planning-1]     path_optimization:
+[global_planning-1]       S_INTERVAL: 4
+[global_planning-1]       REF_WEIGTH_SMOOTH: 100
+[global_planning-1]       REF_WEIGTH_LENGTH: 1
+[global_planning-1]       REF_WEIGTH_DEVIATION: 50
+[global_planning-1]       REF_BUFFER_DISTANCE: 1
+[global_planning-1]   sample:
+[global_planning-1]     path_sample:
+[global_planning-1]       LONGITUDIAL_SAMPLE_SPACING: 0.5
+[global_planning-1]       LATERAL_SAMPLE_SPACING: 0.5
+[global_planning-1]       LATERAL_SAMPLE_RANGE: 10
+[global_planning-1]     path_dp:
+[global_planning-1]       COLLISION_DISTANCE: 0.65
+[global_planning-1]       WARNING_DISTANCE: 5
+[global_planning-1]       BOUND_CHECK_INTERVAL: 0.3
+[global_planning-1]       WEIGHT_OFFSET: 50
+[global_planning-1]       WEIGHT_OBSTACLE: 100
+[global_planning-1]       WEIGHT_ANGLE_CHANGE: 1000
+[global_planning-1]       WEIGHT_ANGLE_DIFF: 1
+[global_planning-1]     path_qp:
+[global_planning-1]       WEIGHT_L: 1
+[global_planning-1]       WEIGHT_DL: 100
+[global_planning-1]       WEIGHT_DDL: 1000
+[global_planning-1]       WEIGHT_DDDL: 7000
+[global_planning-1]       WEIGHT_CENTER: 0.6
+[global_planning-1]       WEIGHT_END_STATE_L: 10
+[global_planning-1]       WEIGHT_END_STATE_DL: 50
+[global_planning-1]       WEIGHT_END_STATE_DDL: 500
+[global_planning-1]       DL_LIMIT: 2
+[global_planning-1]       VEHICLE_KAPPA_MAX: 0.5
+[global_planning-1]       CENTER_DEVIATION_THRESHOLD: 2.2
+[global_planning-1]       CENTER_BOUNDS_THRESHOLD: 3.2
+[global_planning-1]       CENTER_OBS_COEFFICIENT: 10
+[global_planning-1] 
+[global_planning-1] [Map Info]:
+[global_planning-1]   rows: 1489
+[global_planning-1]   cols: 1836
+[global_planning-1]   resolution: 0.2
+[global_planning-1]   start point: [1084.9, 508.284]
+[global_planning-1]   end point:   [1178.84, 633.203]
+[global_planning-1] 
+[global_planning-1] [Result Info]:
+[global_planning-1] search:
+[global_planning-1]   path_search:
+[global_planning-1]     raw_node_nums: 13033
+[global_planning-1]     raw_node_counter: 45274
+[global_planning-1]     raw_path_size: 162
+[global_planning-1]     cost_time: 1.94605
+[global_planning-1]   path_simplification:
+[global_planning-1]     reduced_path_size: 8
+[global_planning-1]     cost_time: 1.0604
+[global_planning-1]   path_smooth:
+[global_planning-1]     smooth_path_size: 2001
+[global_planning-1]     cost_time: 0.127701
+[global_planning-1]   path_optimization:
+[global_planning-1]     sample_path_size: 11
+[global_planning-1]     sample_path_length: 184.42
+[global_planning-1]     optimized_path_size: 11
+[global_planning-1]     optimized_path_length: 178.302
+[global_planning-1]     cost_time: 16.095
+[global_planning-1] sample:
+[global_planning-1]   path_sample:
+[global_planning-1]     lon_points_size: 72
+[global_planning-1]     lat_points_size: 1
+[global_planning-1]     cost_time: 0.149006
+[global_planning-1]   path_dp:
+[global_planning-1]     dp_cost_time: 1.09395
+[global_planning-1]     bound_cost_time: 0.164071
+[global_planning-1]     total_cost_time: 1.25802
+[global_planning-1]   path_qp:
+[global_planning-1]     path_size: 72
+[global_planning-1]     cost_time: 0.3909
+[global_planning-1] --------------- [TSHAstar Info] ---------------
+[global_planning-1] 
+[global_planning-1] [WARN] [1797495882.033226743] [global_planning]: Global planner produced no valid route from (114.843, 41.016) to (71.152, 63.109)
+ROUTE 145 195 FAIL
+[global_planning-1] 路径QP失败！
+[global_planning-1] 路径DP失败！
+[global_planning-1] 路径DP失败！
+[global_planning-1] 路径DP失败！
+[global_planning-1] Soft QP path failed clearance check
+[global_planning-1] 路径QP失败！
+[global_planning-1] 路径DP失败！
+[global_planning-1] Jerk QP status: -3
+[global_planning-1] 路径QP失败！
+[global_planning-1] 路径DP失败！
+[global_planning-1] 路径DP失败！
+[global_planning-1] 路径DP失败！
+[global_planning-1] Jerk QP status: -3
+[global_planning-1] [WARN] [1797495884.207760044] [global_planning]: Global planner produced no valid route from (71.152, 63.109) to (40.335, 54.192)
+ROUTE 195 228 FAIL
+ROUTE 228 233 OK 4.97 0.5 2.406 0
+[global_planning-1] 路径QP失败！
+[global_planning-1] 路径DP失败！
+[global_planning-1] --------------- [TSHAstar Info] ---------------
+[global_planning-1] Daytime: 2026-12-17 16:24:46	Author: BruceSun
+[global_planning-1] 
+[global_planning-1] [Params Info]:
+[global_planning-1] TSHAstar_params:
+[global_planning-1]   map:
+[global_planning-1]     continuous_terrain: 1
+[global_planning-1]     retry_corridors: 1
+[global_planning-1]     soft_curvature: 1
+[global_planning-1]     recovery_max_curvature: 1.2
+[global_planning-1]     KERNEL_SIZE: 15
+[global_planning-1]     EXPANDED_K: 1.3
+[global_planning-1]     EXPANDED_MIN_THRESHOLD: 0
+[global_planning-1]     EXPANDED_MAX_THRESHOLD: 100
+[global_planning-1]     COST_THRESHOLD: 0
+[global_planning-1]     OBSTACLE_THRESHOLD: 99
+[global_planning-1]   search:
+[global_planning-1]     path_search:
+[global_planning-1]       NEIGHBOR_TYPE: NeighborType::FiveConnected
+[global_planning-1]       HEURISTICS_TYPE: HeuristicsType::Euclidean
+[global_planning-1]       TRAV_COST_K: 2
+[global_planning-1]       TURN_COST_STRAIGHT: 1
+[global_planning-1]       TURN_COST_SLANT: 1.4
+[global_planning-1]       TURN_COST_VERTICAL: 2
+[global_planning-1]       TURN_COST_REVERSE_SLANT: 3
+[global_planning-1]     path_simplification:
+[global_planning-1]       PATH_SIMPLIFICATION_TYPE: PathSimplificationType::DPPlus
+[global_planning-1]       DISTANCE_THRESHOLD: 1.5
+[global_planning-1]       ANGLE_THRESHOLD: 0.17
+[global_planning-1]       OBSTACLE_THRESHOLD: 99
+[global_planning-1]       LINE_WIDTH: 1
+[global_planning-1]       MAX_INTAVAL: 8
+[global_planning-1]     path_smooth:
+[global_planning-1]       PATH_SMOOTH_TYPE: PathSmoothType::BSpline
+[global_planning-1]       T_STEP: 0.0005
+[global_planning-1]     path_optimization:
+[global_planning-1]       S_INTERVAL: 4
+[global_planning-1]       REF_WEIGTH_SMOOTH: 100
+[global_planning-1]       REF_WEIGTH_LENGTH: 1
+[global_planning-1]       REF_WEIGTH_DEVIATION: 50
+[global_planning-1]       REF_BUFFER_DISTANCE: 1
+[global_planning-1]   sample:
+[global_planning-1]     path_sample:
+[global_planning-1]       LONGITUDIAL_SAMPLE_SPACING: 0.5
+[global_planning-1]       LATERAL_SAMPLE_SPACING: 0.5
+[global_planning-1]       LATERAL_SAMPLE_RANGE: 10
+[global_planning-1]     path_dp:
+[global_planning-1]       COLLISION_DISTANCE: 0.65
+[global_planning-1]       WARNING_DISTANCE: 5
+[global_planning-1]       BOUND_CHECK_INTERVAL: 0.3
+[global_planning-1]       WEIGHT_OFFSET: 50
+[global_planning-1]       WEIGHT_OBSTACLE: 100
+[global_planning-1]       WEIGHT_ANGLE_CHANGE: 1000
+[global_planning-1]       WEIGHT_ANGLE_DIFF: 1
+[global_planning-1]     path_qp:
+[global_planning-1]       WEIGHT_L: 1
+[global_planning-1]       WEIGHT_DL: 100
+[global_planning-1]       WEIGHT_DDL: 1000
+[global_planning-1]       WEIGHT_DDDL: 7000
+[global_planning-1]       WEIGHT_CENTER: 0.6
+[global_planning-1]       WEIGHT_END_STATE_L: 10
+[global_planning-1]       WEIGHT_END_STATE_DL: 50
+[global_planning-1]       WEIGHT_END_STATE_DDL: 500
+[global_planning-1]       DL_LIMIT: 2
+[global_planning-1]       VEHICLE_KAPPA_MAX: 0.5
+[global_planning-1]       CENTER_DEVIATION_THRESHOLD: 2.2
+[global_planning-1]       CENTER_BOUNDS_THRESHOLD: 3.2
+[global_planning-1]       CENTER_OBS_COEFFICIENT: 10
+[global_planning-1] 
+[global_planning-1] [Map Info]:
+[global_planning-1]   rows: 1489
+[global_planning-1]   cols: 1836
+[global_planning-1]   resolution: 0.2
+[global_planning-1]   start point: [806.297, 699.084]
+[global_planning-1]   end point:   [786.277, 684.365]
+[global_planning-1] 
+[global_planning-1] [Result Info]:
+[global_planning-1] search:
+[global_planning-1]   path_search:
+[global_planning-1]     raw_node_nums: 609
+[global_planning-1]     raw_node_counter: 1922
+[global_planning-1]     raw_path_size: 21
+[global_planning-1]     cost_time: 0.069872
+[global_planning-1]   path_simplification:
+[global_planning-1]     reduced_path_size: 2
+[global_planning-1]     cost_time: 0.853176
+[global_planning-1]   path_smooth:
+[global_planning-1]     smooth_path_size: 2001
+[global_planning-1]     cost_time: 0.063926
+[global_planning-1]   path_optimization:
+[global_planning-1]     sample_path_size: 11
+[global_planning-1]     sample_path_length: 25.6989
+[global_planning-1]     optimized_path_size: 11
+[global_planning-1]     optimized_path_length: 24.8518
+[global_planning-1]     cost_time: 17.3486
+[global_planning-1] sample:
+[global_planning-1]   path_sample:
+[global_planning-1]     lon_points_size: 11
+[global_planning-1]     lat_points_size: 1
+[global_planning-1]     cost_time: 0.030157
+[global_planning-1]   path_dp:
+[global_planning-1]     dp_cost_time: 0.056072
+[global_planning-1]     bound_cost_time: 0.020496
+[global_planning-1]     total_cost_time: 0.076568
+[global_planning-1]   path_qp:
+[global_planning-1]     path_size: 11
+[global_planning-1]     cost_time: 0.07259
+[global_planning-1] --------------- [TSHAstar Info] ---------------
+[global_planning-1] 
+[global_planning-1] --------------- [TSHAstar Info] ---------------
+[global_planning-1] Daytime: 2026-12-17 16:24:46	Author: BruceSun
+[global_planning-1] 
+[global_planning-1] [Params Info]:
+[global_planning-1] TSHAstar_params:
+[global_planning-1]   map:
+[global_planning-1]     continuous_terrain: 1
+[global_planning-1]     retry_corridors: 1
+[global_planning-1]     soft_curvature: 1
+[global_planning-1]     recovery_max_curvature: 1.2
+[global_planning-1]     KERNEL_SIZE: 15
+[global_planning-1]     EXPANDED_K: 1.3
+[global_planning-1]     EXPANDED_MIN_THRESHOLD: 0
+[global_planning-1]     EXPANDED_MAX_THRESHOLD: 100
+[global_planning-1]     COST_THRESHOLD: 0
+[global_planning-1]     OBSTACLE_THRESHOLD: 99
+[global_planning-1]   search:
+[global_planning-1]     path_search:
+[global_planning-1]       NEIGHBOR_TYPE: NeighborType::FiveConnected
+[global_planning-1]       HEURISTICS_TYPE: HeuristicsType::Euclidean
+[global_planning-1]       TRAV_COST_K: 2
+[global_planning-1]       TURN_COST_STRAIGHT: 1
+[global_planning-1]       TURN_COST_SLANT: 1.4
+[global_planning-1]       TURN_COST_VERTICAL: 2
+[global_planning-1]       TURN_COST_REVERSE_SLANT: 3
+[global_planning-1]     path_simplification:
+[global_planning-1]       PATH_SIMPLIFICATION_TYPE: PathSimplificationType::DPPlus
+[global_planning-1]       DISTANCE_THRESHOLD: 1.5
+[global_planning-1]       ANGLE_THRESHOLD: 0.17
+[global_planning-1]       OBSTACLE_THRESHOLD: 99
+[global_planning-1]       LINE_WIDTH: 1
+[global_planning-1]       MAX_INTAVAL: 8
+[global_planning-1]     path_smooth:
+[global_planning-1]       PATH_SMOOTH_TYPE: PathSmoothType::BSpline
+[global_planning-1]       T_STEP: 0.0005
+[global_planning-1]     path_optimization:
+[global_planning-1]       S_INTERVAL: 4
+[global_planning-1]       REF_WEIGTH_SMOOTH: 100
+[global_planning-1]       REF_WEIGTH_LENGTH: 1
+[global_planning-1]       REF_WEIGTH_DEVIATION: 50
+[global_planning-1]       REF_BUFFER_DISTANCE: 1
+[global_planning-1]   sample:
+[global_planning-1]     path_sample:
+[global_planning-1]       LONGITUDIAL_SAMPLE_SPACING: 0.5
+[global_planning-1]       LATERAL_SAMPLE_SPACING: 0.5
+[global_planning-1]       LATERAL_SAMPLE_RANGE: 10
+[global_planning-1]     path_dp:
+[global_planning-1]       COLLISION_DISTANCE: 0.65
+[global_planning-1]       WARNING_DISTANCE: 5
+[global_planning-1]       BOUND_CHECK_INTERVAL: 0.3
+[global_planning-1]       WEIGHT_OFFSET: 50
+ROUTE 233 242 OK 9.55 0.584 1.917 0
+ROUTE 242 255 OK 13.18 0.681 3.181 0
+[global_planning-1]       WEIGHT_OBSTACLE: 100
+[global_planning-1]       WEIGHT_ANGLE_CHANGE: 1000
+[global_planning-1]       WEIGHT_ANGLE_DIFF: 1
+[global_planning-1]     path_qp:
+[global_planning-1]       WEIGHT_L: 1
+[global_planning-1]       WEIGHT_DL: 100
+[global_planning-1]       WEIGHT_DDL: 1000
+[global_planning-1]       WEIGHT_DDDL: 7000
+[global_planning-1]       WEIGHT_CENTER: 0.6
+[global_planning-1]       WEIGHT_END_STATE_L: 10
+[global_planning-1]       WEIGHT_END_STATE_DL: 50
+[global_planning-1]       WEIGHT_END_STATE_DDL: 500
+[global_planning-1]       DL_LIMIT: 2
+[global_planning-1]       VEHICLE_KAPPA_MAX: 0.5
+[global_planning-1]       CENTER_DEVIATION_THRESHOLD: 2.2
+[global_planning-1]       CENTER_BOUNDS_THRESHOLD: 3.2
+[global_planning-1]       CENTER_OBS_COEFFICIENT: 10
+[global_planning-1] 
+[global_planning-1] [Map Info]:
+[global_planning-1]   rows: 1489
+[global_planning-1]   cols: 1836
+[global_planning-1]   resolution: 0.2
+[global_planning-1]   start point: [786.277, 684.365]
+[global_planning-1]   end point:   [785.684, 640.051]
+[global_planning-1] 
+[global_planning-1] [Result Info]:
+[global_planning-1] search:
+[global_planning-1]   path_search:
+[global_planning-1]     raw_node_nums: 1851
+[global_planning-1]     raw_node_counter: 6125
+[global_planning-1]     raw_path_size: 45
+[global_planning-1]     cost_time: 0.230236
+[global_planning-1]   path_simplification:
+[global_planning-1]     reduced_path_size: 4
+[global_planning-1]     cost_time: 0.836125
+[global_planning-1]   path_smooth:
+[global_planning-1]     smooth_path_size: 2001
+[global_planning-1]     cost_time: 0.152852
+[global_planning-1]   path_optimization:
+[global_planning-1]     sample_path_size: 11
+[global_planning-1]     sample_path_length: 45.6929
+[global_planning-1]     optimized_path_size: 11
+[global_planning-1]     optimized_path_length: 45.0616
+[global_planning-1]     cost_time: 16.2724
+[global_planning-1] sample:
+[global_planning-1]   path_sample:
+[global_planning-1]     lon_points_size: 19
+[global_planning-1]     lat_points_size: 1
+[global_planning-1]     cost_time: 0.046907
+[global_planning-1]   path_dp:
+[global_planning-1]     dp_cost_time: 0.060764
+[global_planning-1]     bound_cost_time: 0.022563
+[global_planning-1]     total_cost_time: 0.083327
+[global_planning-1]   path_qp:
+[global_planning-1]     path_size: 19
+[global_planning-1]     cost_time: 0.209863
+[global_planning-1] --------------- [TSHAstar Info] ---------------
+[global_planning-1] 
+[global_planning-1] --------------- [TSHAstar Info] ---------------
+[global_planning-1] Daytime: 2026-12-17 16:24:46	Author: BruceSun
+[global_planning-1] 
+[global_planning-1] [Params Info]:
+[global_planning-1] TSHAstar_params:
+[global_planning-1]   map:
+[global_planning-1]     continuous_terrain: 1
+[global_planning-1]     retry_corridors: 1
+[global_planning-1]     soft_curvature: 1
+[global_planning-1]     recovery_max_curvature: 1.2
+[global_planning-1]     KERNEL_SIZE: 15
+[global_planning-1]     EXPANDED_K: 1.3
+[global_planning-1]     EXPANDED_MIN_THRESHOLD: 0
+[global_planning-1]     EXPANDED_MAX_THRESHOLD: 100
+[global_planning-1]     COST_THRESHOLD: 0
+[global_planning-1]     OBSTACLE_THRESHOLD: 99
+[global_planning-1]   search:
+[global_planning-1]     path_search:
+[global_planning-1]       NEIGHBOR_TYPE: NeighborType::FiveConnected
+[global_planning-1]       HEURISTICS_TYPE: HeuristicsType::Euclidean
+[global_planning-1]       TRAV_COST_K: 2
+[global_planning-1]       TURN_COST_STRAIGHT: 1
+[global_planning-1]       TURN_COST_SLANT: 1.4
+[global_planning-1]       TURN_COST_VERTICAL: 2
+[global_planning-1]       TURN_COST_REVERSE_SLANT: 3
+[global_planning-1]     path_simplification:
+[global_planning-1]       PATH_SIMPLIFICATION_TYPE: PathSimplificationType::DPPlus
+[global_planning-1]       DISTANCE_THRESHOLD: 1.5
+[global_planning-1]       ANGLE_THRESHOLD: 0.17
+[global_planning-1]       OBSTACLE_THRESHOLD: 99
+[global_planning-1]       LINE_WIDTH: 1
+[global_planning-1]       MAX_INTAVAL: 8
+[global_planning-1]     path_smooth:
+[global_planning-1]       PATH_SMOOTH_TYPE: PathSmoothType::BSpline
+[global_planning-1]       T_STEP: 0.0005
+[global_planning-1]     path_optimization:
+[global_planning-1]       S_INTERVAL: 4
+[global_planning-1]       REF_WEIGTH_SMOOTH: 100
+[global_planning-1]       REF_WEIGTH_LENGTH: 1
+[global_planning-1]       REF_WEIGTH_DEVIATION: 50
+[global_planning-1]       REF_BUFFER_DISTANCE: 1
+[global_planning-1]   sample:
+[global_planning-1]     path_sample:
+[global_planning-1]       LONGITUDIAL_SAMPLE_SPACING: 0.5
+[global_planning-1]       LATERAL_SAMPLE_SPACING: 0.5
+[global_planning-1]       LATERAL_SAMPLE_RANGE: 10
+[global_planning-1]     path_dp:
+[global_planning-1]       COLLISION_DISTANCE: 0.65
+[global_planning-1]       WARNING_DISTANCE: 5
+[global_planning-1]       BOUND_CHECK_INTERVAL: 0.3
+[global_planning-1]       WEIGHT_OFFSET: 50
+[global_planning-1]       WEIGHT_OBSTACLE: 100
+[global_planning-1]       WEIGHT_ANGLE_CHANGE: 1000
+[global_planning-1]       WEIGHT_ANGLE_DIFF: 1
+[global_planning-1]     path_qp:
+[global_planning-1]       WEIGHT_L: 1
+[global_planning-1]       WEIGHT_DL: 100
+[global_planning-1]       WEIGHT_DDL: 1000
+[global_planning-1]       WEIGHT_DDDL: 7000
+[global_planning-1]       WEIGHT_CENTER: 0.6
+[global_planning-1]       WEIGHT_END_STATE_L: 10
+[global_planning-1]       WEIGHT_END_STATE_DL: 50
+[global_planning-1]       WEIGHT_END_STATE_DDL: 500
+[global_planning-1]       DL_LIMIT: 2
+[global_planning-1]       VEHICLE_KAPPA_MAX: 0.5
+[global_planning-1]       CENTER_DEVIATION_THRESHOLD: 2.2
+[global_planning-1]       CENTER_BOUNDS_THRESHOLD: 3.2
+[global_planning-1]       CENTER_OBS_COEFFICIENT: 10
+[global_planning-1] 
+[global_planning-1] [Map Info]:
+[global_planning-1]   rows: 1489
+[global_planning-1]   cols: 1836
+[global_planning-1]   resolution: 0.2
+[global_planning-1]   start point: [785.684, 640.051]
+[global_planning-1]   end point:   [782.811, 575.355]
+[global_planning-1] 
+[global_planning-1] [Result Info]:
+[global_planning-1] search:
+[global_planning-1]   path_search:
+[global_planning-1]     raw_node_nums: 3499
+[global_planning-1]     raw_node_counter: 11941
+[global_planning-1]     raw_path_size: 66
+[global_planning-1]     cost_time: 0.454835
+[global_planning-1]   path_simplification:
+[global_planning-1]     reduced_path_size: 4
+[global_planning-1]     cost_time: 0.868102
+[global_planning-1]   path_smooth:
+[global_planning-1]     smooth_path_size: 2001
+[global_planning-1]     cost_time: 0.160419
+[global_planning-1]   path_optimization:
+[global_planning-1]     sample_path_size: 11
+[global_planning-1]     sample_path_length: 67.4277
+[global_planning-1]     optimized_path_size: 11
+[global_planning-1]     optimized_path_length: 65.9034
+[global_planning-1]     cost_time: 16.6504
+[global_planning-1] sample:
+[global_planning-1]   path_sample:
+[global_planning-1]     lon_points_size: 27
+[global_planning-1]     lat_points_size: 1
+[global_planning-1]     cost_time: 0.063411
+[global_planning-1]   path_dp:
+[global_planning-1]     dp_cost_time: 0.123666
+[global_planning-1]     bound_cost_time: 0.042351
+[global_planning-1]     total_cost_time: 0.166017
+[global_planning-1]   path_qp:
+[global_planning-1]     path_size: 27
+[global_planning-1]     cost_time: 0.222358
+[global_planning-1] --------------- [TSHAstar Info] ---------------
+[global_planning-1] 
+[global_planning-1] [WARN] [1797495886.789052854] [global_planning]: Goal rejected at (33.889, 5.850): cell=[774, 457] cost=14 nearest=hard distance_m=0.632456 required_m=0.65
+ROUTE 255 279 FAIL
+[global_planning-1] [WARN] [1797495888.954302398] [global_planning]: Goal rejected at (33.889, 5.850): cell=[774, 457] cost=14 nearest=hard distance_m=0.632456 required_m=0.65
+ROUTE 5 279 FAIL
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [global_planning-1]: sending signal 'SIGINT' to process[global_planning-1]
+[global_planning-1] [INFO] [1797495890.967583680] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [global_planning-1]: process has finished cleanly [pid 16521]

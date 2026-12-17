@@ -1,0 +1,64 @@
+old source 823
+at 0.18 -0.13 pos neg angle near 1.0 1.0 55.3 1.0
+at 0.38 -0.13 pos neg angle near 1.0 1.0 60.44 1.0
+at 0.58 -0.13 pos neg angle near 1.0 1.0 59.14 1.0
+at 0.78 -0.13 pos neg angle near 1.0 1.0 59.62 1.0
+at 0.98 -0.13 pos neg angle near 1.0 1.0 61.25 1.0
+at 1.18 -0.13 pos neg angle near 1.0 1.0 28.88 1.0
+at 1.38 -0.13 pos neg angle near 1.0 1.0 29.1 1.0
+at 1.58 -0.13 pos neg angle near 1.0 1.0 55.83 1.0
+at 1.78 -0.13 pos neg angle near 1.0 1.0 58.92 1.0
+at 1.98 -0.13 pos neg angle near 1.0 1.0 62.31 1.0
+at 2.18 -0.13 pos neg angle near 1.0 1.0 62.42 1.0
+at 2.38 -0.13 pos neg angle near 0.0 1.0 60.81 1.0
+at 2.58 -0.13 pos neg angle near 0.0 0.0 59.2 1.0
+at 2.78 -0.13 pos neg angle near 1.0 0.0 59.1 1.0
+at 2.98 -0.13 pos neg angle near 0.0 0.0 59.11 1.0
+at -0.02 0.07 pos neg angle near 0.0 1.0 70.84 1.0
+at 0.18 0.07 pos neg angle near 1.0 1.0 60.19 1.0
+at 0.38 0.07 pos neg angle near 0.0 0.0 60.05 1.0
+at 0.58 0.07 pos neg angle near 1.0 0.0 53.87 1.0
+at 0.78 0.07 pos neg angle near 1.0 0.0 53.88 1.0
+at 0.98 0.07 pos neg angle near 1.0 1.0 57.28 1.0
+at 1.18 0.07 pos neg angle near 0.0 1.0 55.07 1.0
+at 1.38 0.07 pos neg angle near 1.0 1.0 59.89 1.0
+at 1.58 0.07 pos neg angle near 1.0 1.0 60.88 1.0
+at 1.78 0.07 pos neg angle near 1.0 1.0 60.87 1.0
+at 1.98 0.07 pos neg angle near 1.0 1.0 57.13 1.0
+at 2.18 0.07 pos neg angle near 1.0 1.0 55.44 1.0
+at 2.38 0.07 pos neg angle near 0.0 1.0 45.99 1.0
+at 2.58 0.07 pos neg angle near 0.0 1.0 7.34 1.0
+at 2.78 0.07 pos neg angle near 1.0 1.0 64.88 1.0
+at 2.98 0.07 pos neg angle near 0.0 1.0 70.21 1.0
+at 3.18 0.07 pos neg angle near 0.0 0.0 58.98 1.0
+at 0.18 0.27 pos neg angle near 0.0 0.0 61.23 1.0
+at 1.18 0.27 pos neg angle near 0.0 0.0 53.08 1.0
+at 1.38 0.27 pos neg angle near 0.0 0.0 61.82 1.0
+at 1.58 0.27 pos neg angle near 0.0 0.0 61.82 1.0
+at 1.78 0.27 pos neg angle near 0.0 0.0 62.92 1.0
+at 1.98 0.27 pos neg angle near 1.0 0.0 62.92 1.0
+at 2.18 0.27 pos neg angle near 1.0 0.0 62.92 1.0
+at 2.38 0.27 pos neg angle near 0.0 0.0 59.93 1.0
+at 2.58 0.27 pos neg angle near 1.0 1.0 60.0 1.0
+at 2.78 0.27 pos neg angle near 1.0 1.0 60.06 1.0
+at 2.98 0.27 pos neg angle near 1.0 1.0 68.1 1.0
+at 3.18 0.27 pos neg angle near 0.0 0.0 58.98 1.0
+at 33.18 6.47 pos neg angle near 1.0 0.0 1.11 1.0
+at 32.98 6.87 pos neg angle near 1.0 0.0 3.72 1.0
+at 33.18 6.87 pos neg angle near 1.0 0.0 3.7 1.0
+at 32.98 7.07 pos neg angle near 1.0 0.0 3.09 1.0
+at 33.18 7.07 pos neg angle near 1.0 0.0 2.9 1.0
+at 33.38 7.07 pos neg angle near 1.0 0.0 1.21 1.0
+at 33.18 7.27 pos neg angle near 1.0 0.0 3.73 1.0
+at 33.38 7.27 pos neg angle near 1.0 0.0 2.03 1.0
+at 33.58 7.47 pos neg angle near 1.0 0.0 1.36 1.0
+at 57.18 7.67 pos neg angle near 1.0 0.0 4.77 1.0
+at 57.38 7.67 pos neg angle near 1.0 0.0 5.11 1.0
+at 35.78 47.27 pos neg angle near 0.0 0.0 17.33 1.0
+at 35.98 47.87 pos neg angle near 0.0 0.0 18.67 1.0
+at 35.98 48.07 pos neg angle near 0.0 0.0 18.06 1.0
+21 near spread 0.1 0.85 hard 4 neg 0
+V5 0.1632536159243878
+V6 0.9555348703995418
+wall-like proxy 7492 7491 7492 7492
+s [(0, 0.01, array([ 0.13, -0.  ])), (1725, 34.51, array([33.49,  7.76])), (2919, 58.39, array([57.09,  7.84])), (11810, 236.21, array([35.84, 48.17])), (11836, 236.73, array([35.88, 47.65])), (11850, 237.01, array([35.9 , 47.37])), (13852, 277.05, array([33.16,  7.56])), (13903, 278.07, array([33.32,  6.56]))]

@@ -23,10 +23,31 @@ Lattice::Lattice(const rclcpp::Node::SharedPtr & node)
         "chassis_speed_topic", "");
     use_chassis_speed_normally_ = !chassis_speed_topic.empty();
     const bool enable_fallback = parameter_policy::startup<bool>(node_, "enable_ins_gap_fallback", false);
+    enable_start_alignment_ = parameter_policy::startup<bool>(node_, "enable_start_alignment", false);
+    alignment_recovery_ = parameter_policy::startup<bool>(node_, "alignment_recovery", false);
+    alignment_map_age_ = parameter_policy::startup<double>(node_, "alignment_max_map_age_sec", .35);
+    alignment_ndt_age_ = parameter_policy::startup<double>(node_, "alignment_max_ndt_age_sec", .35);
+    if (!(alignment_map_age_ > 0 && alignment_map_age_ <= .50 &&
+          alignment_ndt_age_ > 0 && alignment_ndt_age_ <= .50))
+        throw std::runtime_error("alignment input ages must be in (0, 0.50]");
+    alignment_four_disks_ = parameter_policy::startup<bool>(node_, "alignment_four_disks", false);
+    if (alignment_four_disks_ && !enable_start_alignment_)
+        throw std::runtime_error("Four-disk alignment requires enable_start_alignment");
+    alignment_allow_partial_unknown_ = parameter_policy::startup<bool>(
+        node_, "alignment_allow_partial_unknown", false);
+    if (alignment_allow_partial_unknown_ && !alignment_four_disks_)
+        throw std::runtime_error("alignment_allow_partial_unknown requires alignment_four_disks");
+    alignment_skip_unknown_ratio_ = parameter_policy::startup<bool>(
+        node_, "alignment_skip_unknown_ratio", false);
+    if (alignment_skip_unknown_ratio_ && !alignment_allow_partial_unknown_)
+        throw std::runtime_error("alignment_skip_unknown_ratio requires alignment_allow_partial_unknown");
     enable_start_turn_arc_ = parameter_policy::startup<bool>(node_, "enable_start_turn_arc", false);
     enable_front_obstacle_auto_resume_ =
         parameter_policy::startup<bool>(node_, "enable_front_obstacle_auto_resume", false);
     use_footprint_pass_corridor_ = parameter_policy::startup<bool>(node_, "use_footprint_pass_corridor", false);
+    front_obstacle_tracking_margin_m_ = parameter_policy::startup<double>(node_, "front_obstacle_tracking_margin_m", 0.18);
+    if (front_obstacle_tracking_margin_m_ < 0.0 || front_obstacle_tracking_margin_m_ > 0.50)
+        throw std::runtime_error("front_obstacle_tracking_margin_m must be in [0, 0.50] m");
     pass_corridor_side_margin_m_ = parameter_policy::startup<double>(node_, "pass_corridor_side_margin_m", 0.30);
     if (pass_corridor_side_margin_m_ < 0.0 || pass_corridor_side_margin_m_ > 1.0)
         throw std::runtime_error("pass_corridor_side_margin_m must be in [0, 1] m");
@@ -34,12 +55,14 @@ Lattice::Lattice(const rclcpp::Node::SharedPtr & node)
         parameter_policy::startup<double>(node_, "front_obstacle_auto_resume_sec", 1.5);
     if (front_obstacle_auto_resume_sec_ <= 0.0)
         throw std::runtime_error("front_obstacle_auto_resume_sec must be positive");
-    if (enable_fallback || enable_start_turn_arc_ || enable_front_obstacle_auto_resume_) {
+    if (enable_fallback || enable_start_turn_arc_ || enable_front_obstacle_auto_resume_ || enable_start_alignment_) {
         if (chassis_speed_topic.empty()) chassis_speed_topic = "/chassis/measured_twist";
         fallback_ndt_sub_ = node_->create_subscription<geometry_msgs::msg::PoseStamped>(
             "/ndt_out/ndt_pose", rclcpp::QoS(1),
             [this](const geometry_msgs::msg::PoseStamped & msg) { FallbackNdtCallback(msg); });
     }
+    if (enable_start_alignment_ && !enable_fallback)
+        throw std::runtime_error("Start alignment requires the planner permission channel (enable_ins_gap_fallback)");
     if (enable_fallback) {
         fallback_pub_ = node_->create_publisher<NavigationFallback>("/local_planning/navigation_fallback", 1);
         heading_invalid_sub_ = node_->create_subscription<builtin_interfaces::msg::Time>(
@@ -117,6 +140,9 @@ Lattice::Lattice(const rclcpp::Node::SharedPtr & node)
     terrain_max_lateral_acceleration_ =
         parameter_policy::startup<double>(node_, "terrain_lateral_acceleration_mps2", 0.8);
     terrain_speed_reduction_ = parameter_policy::startup<double>(node_, "terrain_speed_reduction", 0.85);
+    terrain_speed_concavity_ = parameter_policy::startup<double>(node_, "terrain_speed_concavity", 0.0);
+    if (!(terrain_speed_concavity_ >= -1.0 && terrain_speed_concavity_ <= 1.0))
+        throw std::runtime_error("terrain_speed_concavity must be in [-1, 1]");
     terrain_offset_weight_ = parameter_policy::startup<double>(node_, "terrain_offset_weight", 0.18);
     terrain_time_weight_ = parameter_policy::startup<double>(node_, "terrain_time_weight", 0.20);
     terrain_risk_weight_ = parameter_policy::startup<double>(node_, "terrain_risk_weight", 3.0);
@@ -274,6 +300,37 @@ Lattice::Lattice(const rclcpp::Node::SharedPtr & node)
         throw std::runtime_error("chassis_speed_timeout_sec must be finite and positive");
     if (enable_fallback && odom_timeout_sec_ >= kInsGapLimit)
         throw std::runtime_error("odom_timeout_sec must be below the 2 s INS fallback limit");
+    enable_slow_curve_retry_ = parameter_policy::startup<bool>(node_, "enable_slow_curve_retry", false);
+    slow_curve_max_k_ = range("slow_curve_max_curvature", 2.0, 0.3, 3.0);
+    slow_curve_max_dk_ = range("slow_curve_max_dkappa_ds", 8.0, 0.5, 20.0);
+    slow_curve_speed_ = range("slow_curve_speed_mps", 0.20, 0.05, 0.30);
+    slow_curve_yaw_accel_ = range("slow_curve_yaw_accel_radps2", 0.30, 0.01, 0.30);
+    if (enable_slow_curve_retry_ && (!UseFrenetTerrainMode() || !terrain_publish_speed_profile_ ||
+        !terrain_envelope_delay_preview_ || slow_curve_max_k_ <= frenet_cfg_.max_curvature ||
+        slow_curve_max_dk_ < frenet_cfg_.max_dkappa_ds))
+        throw std::runtime_error("Slow curve retry needs Frenet terrain profiles, delay preview and extended limits");
+    if (enable_slow_curve_retry_) {
+        if (!(W_MAX > 0 && W_MAX <= 0.30f))
+            throw std::runtime_error("Slow curve trial requires 0 < W_MAX <= 0.30 rad/s");
+        curve_trajectory_pub_ = node_->create_publisher<common::msg::CurveProfiledPath>(
+            "/local_planning/curve_profiled_path", rclcpp::QoS(1));
+    }
+    const double original_radius = OBS_DIS + std::max(collision_circle_spacing, rear_collision_circle_spacing)
+        + front_obstacle_tracking_margin_m_ + 0.10;
+    alignment_high_cost_radius_m_ = parameter_policy::startup<double>(
+        node_, "alignment_high_cost_radius_m", original_radius);
+    alignment_max_drift_m_ = parameter_policy::startup<double>(
+        node_, "alignment_max_drift_m", alignment_four_disks_ ? 0.05 : 0.10);
+    if (alignment_max_drift_m_ <= 0.0 || alignment_max_drift_m_ > (alignment_four_disks_ ? 0.50 : 0.10))
+        throw std::runtime_error("alignment_max_drift_m must be positive and at most 0.50 m (0.10 m without four disks)");
+    if (alignment_four_disks_) {
+        if (alignment_high_cost_radius_m_ < 0.50)
+            throw std::runtime_error("alignment_high_cost_radius_m must be at least 0.50 m");
+        RCLCPP_INFO(node_->get_logger(),
+            "Start alignment: four 0.30 m disks, high-cost radius %.3f m, drift limit %.3f m, allow_partial_unknown=%d skip_unknown_ratio=%d",
+            alignment_high_cost_radius_m_, alignment_max_drift_m_, int(alignment_allow_partial_unknown_),
+            int(alignment_skip_unknown_ratio_));
+    }
     LocalPathCluster.resize(2 * OFFSET_NUM + 1);
     parameter_policy::reject_unused_overrides(node_);
 }
@@ -321,6 +378,8 @@ void Lattice::LocalMapCallback(const nav_msgs::msg::OccupancyGrid::ConstSharedPt
     double nearest_ahead = std::numeric_limits<double>::max();
     bool close_side_obstacle = false;
     front_occupied_cells_.clear();
+    front_occupied_index_.reset(map_rows, map_cols, msg->info.origin.position.x,
+                                msg->info.origin.position.y, resolution);
     image_map.create(map_rows, map_cols, CV_8UC1);
     for (int i = 0; i < map_rows; i++)
     {
@@ -337,6 +396,7 @@ void Lattice::LocalMapCallback(const nav_msgs::msg::OccupancyGrid::ConstSharedPt
                 if ((enable_terrain_trajectory_ || cost == 100) && y < 1.5 && y + resolution > -1.5) {
                     if (x + resolution > collision_circle_spacing && x < 4.5) {
                         front_occupied_cells_.emplace_back(x, y);
+                        front_occupied_index_.addCell(i, j, x, y);
                     }
                     if (scout_hardware::cellOverlapsPassCorridor(x, y, resolution, pass_corridor, pass_range)) {
                         close_side_obstacle = true;
@@ -430,8 +490,13 @@ void Lattice::PathCallback(const nav_msgs::msg::Path::ConstSharedPtr msg)
 {
     const bool same_goal = source_path_stamp_ == msg->header.stamp;
     if (!same_goal) {
+        alignment_state_ = AlignmentState::Idle;
+        alignment_paused_ = false;
+        alignment_retries_ = 0;
+        alignment_stationary_.clear();
         have_terrain_offset_ = false;
         previous_terrain_path_.clear();
+        slow_curve_active_ = false;
         prev_frenet_l1_ = prev_frenet_l2_ = 0.0;
         selected_frenet_ref_.clear();
     }
@@ -453,12 +518,15 @@ void Lattice::PathCallback(const nav_msgs::msg::Path::ConstSharedPtr msg)
                 candidate.push_back(point);
         }
     }
+    // A same-goal reroute must not resurrect the previous slow solution.
+    if (slow_curve_active_) previous_terrain_path_.clear();
     const bool previously_valid = path_flag && same_goal;
     path_flag = candidate.size() >= 3;
     path_ref.swap(candidate);
     start_turn_active_ = false;
     replan_by_new_path = path_flag;
-    if (!previously_valid || !path_flag) InvalidateTrajectory();
+    if (!previously_valid || !path_flag || alignment_state_ == AlignmentState::Turning ||
+        alignment_state_ == AlignmentState::Settling) InvalidateTrajectory();
 }
 
 /// @brief 获得当前车辆位姿信息，确定车辆当前位置

@@ -1,0 +1,5 @@
+100027 2661 mean caps (previous concave, linear, mild convex, medium convex) [0.628045, 0.59897, 0.569895, 0.54082]
+113352 3711 mean caps (previous concave, linear, mild convex, medium convex) [0.65788, 0.629717, 0.601553, 0.573389]
+123204 4996 mean caps (previous concave, linear, mild convex, medium convex) [0.675561, 0.648911, 0.622261, 0.595612]
+total 11368 mean caps (previous concave, linear, mild convex, medium convex) [0.658667, 0.630955, 0.603243, 0.575532]
+median risk, fraction below 0.3 0.20408163265306123 0.7463933849401829

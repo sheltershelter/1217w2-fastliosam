@@ -30,6 +30,17 @@ bool DistanceMap::IsInside(const double x, const double y) const
            y < static_cast<double>(distance_map_.rows);
 }
 
+bool DistanceMap::ClearCellBox(cv::Point2d a, cv::Point2d b, double clearance) const
+{
+    if (!IsInside(a) || !IsInside(b)) return false;
+    // At most four cells for a subsegment shorter than a grid cell. Include
+    // both sides of a diagonal crossing even if the corner is barely touched.
+    for (int y = static_cast<int>(std::min(a.y,b.y)); y <= std::max(a.y,b.y); ++y)
+        for (int x = static_cast<int>(std::min(a.x,b.x)); x <= std::max(a.x,b.x); ++x)
+            if (!(distance_map_.at<float>(y,x) >= clearance)) return false;
+    return true;
+}
+
 double DistanceMap::GetDistance(const double x, const double y) const
 {
     if (distance_map_.empty())

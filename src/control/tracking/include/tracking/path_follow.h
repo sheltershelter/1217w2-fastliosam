@@ -11,6 +11,7 @@
 #include "common/msg/navigation_fallback.hpp"
 #include "common/msg/speed_limited_path.hpp"
 #include "common/msg/speed_profiled_path.hpp"
+#include "common/msg/curve_profiled_path.hpp"
 
 #include <geometry_msgs/msg/point_stamped.hpp>
 #include <geometry_msgs/msg/pose_stamped.hpp>
@@ -92,6 +93,7 @@ public:
   double RATE{20.0};
 
 private:
+  friend struct CurveControlTest;
   static std::string normalize_frame_id(std::string frame_id);
 
   rclcpp::Node::SharedPtr node_;
@@ -121,6 +123,8 @@ private:
   const char * ControlStateName() const;
 
   rclcpp::Subscription<geometry_msgs::msg::TwistStamped>::SharedPtr obstacle_speed_limit_sub_;
+  double obstacle_speed_release_map_age_sec_{0.25};
+  std::chrono::steady_clock::time_point obstacle_speed_received_{};
   double obstacle_speed_limit_mps_{std::numeric_limits<double>::max()};
   double obstacle_speed_target_mps_{std::numeric_limits<double>::max()};
   double obstacle_speed_release_candidate_mps_{std::numeric_limits<double>::max()};
@@ -143,13 +147,21 @@ private:
   rclcpp::Subscription<nav_msgs::msg::Path>::SharedPtr PathSub;
   rclcpp::Subscription<common::msg::SpeedLimitedPath>::SharedPtr terrain_trajectory_sub_;
   rclcpp::Subscription<common::msg::SpeedProfiledPath>::SharedPtr terrain_profiled_trajectory_sub_;
+  using CurvePath = common::msg::CurveProfiledPath;
+  rclcpp::Subscription<CurvePath>::SharedPtr curve_trajectory_sub_;
+  bool enable_curve_command_limits_{false};
+  struct CurveLimits {
+    bool active{};
+    double speed{}, acceleration{}, yaw_rate{}, yaw_acceleration{};
+  } curve_;
   void AcceptTerrainTrajectory(const nav_msgs::msg::Path & path,
     const builtin_interfaces::msg::Time & map_stamp, double target_speed,
-    const common::msg::SpeedProfiledPath * profile = nullptr);
+    const common::msg::SpeedProfiledPath * profile = nullptr, const CurvePath * curve = nullptr);
   bool enable_terrain_trajectory_{false};
   bool enable_terrain_speed_profile_{false};
   bool enable_navigation_recovery_{false};
   double TerrainSpeedCeiling() const;
+  double LinearRampUpper() const;
   double InterpolateTerrainProfileSpeed(double station) const;
   std::vector<float> terrain_profile_s_, terrain_profile_speeds_;
   double terrain_target_speed_mps_{0.0};
@@ -200,6 +212,18 @@ private:
   std::chrono::steady_clock::time_point odom_received_, path_received_, localization_received_;
 
   using NavigationFallback = common::msg::NavigationFallback;
+  bool enable_start_alignment_{false}, start_alignment_cycle_{false};
+  double alignment_max_drift_m_{0.10};
+  double alignment_max_odom_speed_mps_{0.05};
+  double alignment_max_map_age_sec_{0.35}, alignment_max_ndt_age_sec_{0.35};
+  bool alignment_wheel_feedback_{false}, alignment_wheel_valid_{false};
+  builtin_interfaces::msg::Time alignment_wheel_stamp_;
+  std::chrono::steady_clock::time_point alignment_wheel_received_;
+  double alignment_wheel_speed_{0};
+  rclcpp::Subscription<geometry_msgs::msg::TwistStamped>::SharedPtr alignment_wheel_sub_;
+  bool heading_alignment_cycle_{false};
+  bool alignment_global_route_valid_{false};
+  bool StartAlignmentInputsFresh() const;
   bool enable_ins_gap_fallback_{false}, using_ins_gap_fallback_{false};
   double ins_gap_speed_limit_;
   rclcpp::Subscription<NavigationFallback>::SharedPtr fallback_sub_;

@@ -74,6 +74,14 @@ bool Lattice::LatticeFlag()
             (node_->now() - rclcpp::Time(map_stamp_)).seconds(),
             (node_->now() - rclcpp::Time(odom_stamp_)).seconds(),
             (node_->now() - rclcpp::Time(tf_stamp_)).seconds());
+    // A stale grid may only enter the alignment stop/recheck branch.
+    // Never allow a normal trajectory to be planned on that grid.
+    if (!valid && alignment_recovery_ && map_flag && path_flag && odom_flag &&
+        (alignment_state_ == AlignmentState::Turning || alignment_state_ == AlignmentState::Settling) &&
+        fresh(odom_stamp_, odom_received_, odom_timeout_sec_) &&
+        !fresh(map_stamp_, map_received_, map_timeout_sec_)) {
+        return true;
+    }
     if (!valid) return false;
     if (use_chassis_speed_normally_) {
         if (!wheel_fresh) {
@@ -85,16 +93,37 @@ bool Lattice::LatticeFlag()
     return true;
 }
 
+bool Lattice::InputsStillFresh() const
+{
+    if (!map_flag || !path_flag || !odom_flag) return false;
+    if (ins_gap_) return FallbackTimeRemaining() > 0.0;
+    const auto now = node_->now();
+    const auto steady_now = std::chrono::steady_clock::now();
+    const auto fresh = [&](const builtin_interfaces::msg::Time & stamp,
+                           const std::chrono::steady_clock::time_point received, double limit) {
+        if (stamp.sec < 0 || stamp.nanosec >= 1000000000) return false;
+        const double age = (now - rclcpp::Time(stamp)).seconds();
+        return age >= -0.1 && age <= limit &&
+            std::chrono::duration<double>(steady_now - received).count() <= limit;
+    };
+    return fresh(map_stamp_, map_received_, map_timeout_sec_) &&
+        fresh(odom_stamp_, odom_received_, odom_timeout_sec_) &&
+        fresh(tf_stamp_, odom_received_, tf_timeout_sec_) &&
+        (!use_chassis_speed_normally_ || (chassis_speed_valid_ &&
+            fresh(chassis_speed_stamp_, chassis_speed_received_, chassis_speed_timeout_sec_)));
+}
+
 bool Lattice::FrontHardCellIntersectsCircle(double px, double py, double margin,
     std::vector<std::pair<double, double>> * occupied_cells) const
 {
     const double radius = OBS_DIS + margin;
+    if (!front_occupied_index_.intersectsCircle(px, py, radius)) return false;
+    if (!occupied_cells) return true;
     bool collision = false;
     for (const auto & cell : front_occupied_cells_) {
         const double dx = std::max({cell.first - px, px - cell.first - map_res, 0.0});
         const double dy = std::max({cell.second - py, py - cell.second - map_res, 0.0});
         if (dx * dx + dy * dy >= radius * radius) continue;
-        if (!occupied_cells) return true;
         occupied_cells->push_back(cell);
         collision = true;
     }
@@ -380,6 +409,7 @@ void Lattice::PathWorld2Veh(std::vector<PathNode> & path_w, std::vector<PathNode
 
     for (size_t i = 0; i < path_v.size(); i++)
     {
+        path_v[i].c = path_w[i].c;  // signed curvature is invariant under a rigid transform
         path_v[i].x = (path_w[i].x - state_now.x) * std::cos(state_now.yaw) +
                       (path_w[i].y - state_now.y) * std::sin(state_now.yaw); //+ (map_o_x + map_rows/2 * map_res);
 
@@ -457,7 +487,7 @@ bool Lattice::ObsCheck(std::vector<PathNode> & path, int near_index)
 bool Lattice::FootprintBlocked(float x, float y, float yaw) const
 {
     if (!std::isfinite(x + y + yaw)) return true;
-    constexpr double tracking_margin = 0.18;
+    const double tracking_margin = front_obstacle_tracking_margin_m_;
     for (float offset : {-rear_collision_circle_spacing, 0.0f, collision_circle_spacing}) {
         const float cx = x + offset * std::cos(yaw);
         const float cy = y + offset * std::sin(yaw);
@@ -772,7 +802,7 @@ void Lattice::Polyfit(std::vector<PathNode> & path)
 void Lattice::GenTrajectory()
 {
     terrain_plan_map_stamp_ = map_stamp_;
-    if (enable_start_turn_arc_ && SelectStartTurn()) return;
+    if (enable_start_turn_arc_ && SelectStartTurn()) { slow_curve_active_ = false; return; }
     if (enable_terrain_trajectory_) {
         const bool valid = UseFrenetTerrainMode() ? SelectFrenetTrajectory() : SelectTerrainTrajectory();
         if (!valid) ROS_WARN_THROTTLE(1, "[LocalPlanning]: no valid terrain trajectory");
@@ -1005,7 +1035,7 @@ void Lattice::GenPathMsg()
 
     // 降采样
     // A tight start arc is checked at its published resolution.
-    const double interval = start_turn_active_ ? 0.0 : (UseFrenetTerrainMode() ? 0.08 :
+    const double interval = (start_turn_active_ || slow_curve_active_) ? 0.0 : (UseFrenetTerrainMode() ? 0.08 :
         (enable_terrain_trajectory_ && terrain_publish_speed_profile_ ? 0.15 : 0.3));
     path_pdt_msg.poses.clear();
     geometry_msgs::PoseStamped p;
@@ -1033,14 +1063,10 @@ void Lattice::GenPathMsg()
         path_pdt_msg.poses.push_back(p);
     }
 
-    PathWorld2Veh(path_pdt, path_pdt_veh);
-    if (UseFrenetTerrainMode() && !start_turn_active_) {
-        for (std::size_t i = 0; i < path_pdt_veh.size(); ++i) {
-            path_pdt_veh[i].phi = std::remainder(path_pdt[i].phi - state_now.yaw, 2.0 * M_PI);
-            path_pdt_veh[i].c = path_pdt[i].c;
-            path_pdt_veh[i].s = path_pdt[i].s;
-        }
-    }
+    if (UseFrenetTerrainMode() && !start_turn_active_)
+        FrenetWorldToVehicle(path_pdt, path_pdt_veh);
+    else
+        PathWorld2Veh(path_pdt, path_pdt_veh);
     path_pdt_veh_msg.poses.clear();
     geometry_msgs::PoseStamped p2;
     p2.pose.position.x = path_pdt_veh.front().x;
@@ -1084,10 +1110,13 @@ void Lattice::GenPathMsg()
 
 void Lattice::InvalidateTrajectory()
 {
+    if (alignment_state_ == AlignmentState::Turning || alignment_state_ == AlignmentState::Settling)
+        alignment_state_ = AlignmentState::Aborted;
     start_turn_active_ = false;
     previous_terrain_path_.clear();
     selected_frenet_ref_.clear();
     PublishNavigationMode(NavigationFallback::BLOCKED);
+    slow_curve_active_ = false;
     path_pdt.clear(); path_pdt_veh.clear();
     path_pdt_msg.poses.clear(); path_pdt_veh_msg.poses.clear();
     path_local_veh_msg.poses.clear(); offset_ref_path_veh_msg.poses.clear();

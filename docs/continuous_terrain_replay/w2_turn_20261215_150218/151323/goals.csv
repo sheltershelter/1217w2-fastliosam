@@ -1,0 +1,4 @@
+goal,time,paths,permits,start,stop,turn_deg,remaining_deg,offset_m,peak_cmd_w,peak_meas_w,peak_abs_cmd_w,states
+1,15:13:30.637,39|30|30,37,15:13:30.700,15:13:34.400,-26.281,-14.233,0.131,-0.18,-0.201,0.3,"{""BLOCKED: planner navigation permission unavailable"": 10, ""TRACKING: start alignment"": 74, ""TRACKING: "": 681, ""REACHED: goal reached; waiting for a new goal"": 327}"
+2,15:14:25.229,63,0,,,,,,,,0.0,"{""BLOCKED: planner navigation permission unavailable"": 235}"
+3,15:14:36.957,49,0,,,,,,,,0.0,"{""BLOCKED: planner navigation permission unavailable"": 130}"

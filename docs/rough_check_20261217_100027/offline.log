@@ -1,0 +1,17 @@
+p_pre->lidar_type 4
+[INFO] [1797475003.858783100] [rosbag2_storage]: Opened database '/home/shelter/data/bags/field_20261217_100027/field_20261217_100027_0.db3' for READ_ONLY.
+[WARN] [1797475003.877142510] [fast_lio_sam]: No point, skip this scan!
+[INFO] [1797475019.244974583] [rosbag2_storage]: Opened database '/home/shelter/data/bags/field_20261217_100027/field_20261217_100027_1.db3' for READ_ONLY.
+[INFO] [1797475034.801000232] [rosbag2_storage]: Opened database '/home/shelter/data/bags/field_20261217_100027/field_20261217_100027_2.db3' for READ_ONLY.
+[INFO] [1797475051.432383212] [rosbag2_storage]: Opened database '/home/shelter/data/bags/field_20261217_100027/field_20261217_100027_3.db3' for READ_ONLY.
+[INFO] [1797475067.964250863] [rosbag2_storage]: Opened database '/home/shelter/data/bags/field_20261217_100027/field_20261217_100027_4.db3' for READ_ONLY.
+[INFO] [1797475081.130005464] [rosbag2_storage]: Opened database '/home/shelter/data/bags/field_20261217_100027/field_20261217_100027_5.db3' for READ_ONLY.
+[INFO] [1797475093.552322815] [rosbag2_storage]: Opened database '/home/shelter/data/bags/field_20261217_100027/field_20261217_100027_6.db3' for READ_ONLY.
+[INFO] [1797475106.423175667] [rosbag2_storage]: Opened database '/home/shelter/data/bags/field_20261217_100027/field_20261217_100027_7.db3' for READ_ONLY.
+[INFO] [1797475120.380388106] [rosbag2_storage]: Opened database '/home/shelter/data/bags/field_20261217_100027/field_20261217_100027_8.db3' for READ_ONLY.
+[WARN] [1797475131.917262517] [fast_lio_sam]: No IMU for lidar scan: lidar=[1797473345.101071835, 1797473345.196796656], imu_front=1797473345.197824478, imu_last=1797473345.207846880
+[INFO] [1797475134.392543205] [rosbag2_storage]: Opened database '/home/shelter/data/bags/field_20261217_100027/field_20261217_100027_9.db3' for READ_ONLY.
+[INFO] [1797475148.762176182] [rosbag2_storage]: Opened database '/home/shelter/data/bags/field_20261217_100027/field_20261217_100027_10.db3' for READ_ONLY.
+[INFO] [1797475158.575467907] [rosbag2_storage]: Opened database '/home/shelter/data/bags/field_20261217_100027/field_20261217_100027_11.db3' for READ_ONLY.
+current global keyframe map saved to /tmp/rough-check-gHOb2t/runs/map-20261217-103643-37hq092d/RESULTS/KEY_FRAMES/global.pcd
+[INFO] [1797475174.117123792] [fast_lio_sam]: Dynamic filter: 3061155 input, 724916 removed, 2336239 retained

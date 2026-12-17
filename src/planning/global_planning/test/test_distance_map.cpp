@@ -31,3 +31,13 @@ TEST(DistanceMap, UnknownBorderDoesNotShiftTheVehicleTowardAnObstacle)
   EXPECT_TRUE(map.IsInside(0.0, 0.0));
   EXPECT_FALSE(map.IsInside(3.0, 1.0));
 }
+
+TEST(DistanceMap, SubsegmentRejectsCornerAndInvalidCoordinates)
+{
+  cv::Mat1f d(3, 3, 5.0f);
+  d(1, 0) = 3.0f;
+  Map::DistanceMap map(d);
+  EXPECT_FALSE(map.ClearCellBox({.95,.95}, {1.05,1.05}, 3.25));
+  EXPECT_TRUE(map.ClearCellBox({.95,.95}, {1.05,1.05}, 3.0));
+  EXPECT_FALSE(map.ClearCellBox({-.01,0}, {.1,0}, 3.0));
+}

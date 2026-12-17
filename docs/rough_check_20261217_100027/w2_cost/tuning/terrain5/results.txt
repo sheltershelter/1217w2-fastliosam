@@ -1,0 +1,10 @@
+target21 near>=8/low0/farLow>=2/noVeto/noHigh 21 21 21 12 19
+variant,all,west,descent,bottom,ascent,longest_m,reclassified_sources,changed_cells,21_supported,21_reclassified,validation_low_sources,validation_sparse_sources
+A,40.51,83.52,100.0,100.0,40.03,7.44,0,0,0,0,0,0
+B,36.85,82.41,100.0,93.33,36.38,7.44,1497,7359,1,0,105,1
+C,37.33,82.41,100.0,93.33,35.58,7.44,1396,7021,0,0,99,1
+D,38.47,83.52,100.0,100.0,37.97,7.44,825,2979,1,0,45,0
+E,38.77,83.52,100.0,100.0,37.97,7.44,858,2965,3,2,50,0
+E_review,38.77,83.52,100.0,100.0,37.97,7.44,807,2909,3,2,0,0
+B height median/P95 per-cell MAE 92585 [0.01847923 0.04670489]
+C height median/P95 per-cell MAE 92585 [0.01848869 0.04656607]

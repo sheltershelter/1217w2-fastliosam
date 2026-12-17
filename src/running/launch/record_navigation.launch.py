@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import yaml
 from zoneinfo import ZoneInfo
 
 from ament_index_python.packages import get_package_share_directory
@@ -48,6 +49,10 @@ def _record(context):
     if sensor_value not in ('true', 'false'):
         raise ValueError('record_sensors must be true or false')
     topics = CORE_TOPICS + (SENSOR_TOPICS if sensor_value == 'true' else [])
+    config = yaml.safe_load(params_file.read_text()) or {}
+    planner = config.get('/local_planning', config.get('local_planning', {}))
+    if planner.get('ros__parameters', {}).get('enable_slow_curve_retry', False):
+        topics.append('/local_planning/curve_profiled_path')
     map_value = argument('map_file')
     map_file = Path(map_value).expanduser().resolve() if map_value else None
     if map_file is not None and not map_file.is_file():

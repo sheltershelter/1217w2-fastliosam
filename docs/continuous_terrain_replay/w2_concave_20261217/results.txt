@@ -1,0 +1,15 @@
+100027 usable/total 2661 2793 risk P10/50/90 [0.1224 0.2245 0.5735] risk>=.7 209 partial unknown 0
+0 mean, median, mean gain, max gain [0.59897 0.64735 0.      0.     ]
+0.25 mean, median, mean gain, max gain [0.62805 0.67694 0.02908 0.0425 ]
+0.5 mean, median, mean gain, max gain [0.65712 0.70654 0.05815 0.085  ]
+1 mean, median, mean gain, max gain [0.71527 0.76573 0.1163  0.17   ]
+113352 usable/total 3711 4040 risk P10/50/90 [0.1143 0.2102 0.4265] risk>=.7 97 partial unknown 0
+0 mean, median, mean gain, max gain [0.62972 0.65706 0.      0.     ]
+0.25 mean, median, mean gain, max gain [0.65788 0.68528 0.02816 0.04249]
+0.5 mean, median, mean gain, max gain [0.68604 0.71351 0.05633 0.08498]
+1 mean, median, mean gain, max gain [0.74237 0.76995 0.11265 0.16995]
+123204 usable/total 4996 5414 risk P10/50/90 [0.1082 0.1898 0.3653] risk>=.7 71 partial unknown 0
+0 mean, median, mean gain, max gain [0.64891 0.67094 0.      0.     ]
+0.25 mean, median, mean gain, max gain [0.67556 0.69708 0.02665 0.0425 ]
+0.5 mean, median, mean gain, max gain [0.70221 0.72322 0.0533  0.085  ]
+1 mean, median, mean gain, max gain [0.75551 0.7755  0.1066  0.17   ]

@@ -7,8 +7,17 @@ void Lattice::PubPdtPath(void)
         return;
     }
     path_pdt_msg.header.stamp = source_path_stamp_;
-    PathPdtPub->publish(path_pdt_msg);
-    PublishSpeedLimitedPath();
+    if (!PublishSpeedLimitedPath()) {
+        InvalidateTrajectory();
+        return;
+    }
+    if (slow_curve_active_) {
+        nav_msgs::msg::Path stop;
+        stop.header = path_pdt_msg.header;
+        PathPdtPub->publish(stop);
+    } else {
+        PathPdtPub->publish(path_pdt_msg);
+    }
     if (path_pdt_msg.poses.empty()) {
         PublishNavigationMode(NavigationFallback::BLOCKED);
     } else if (ins_gap_) {

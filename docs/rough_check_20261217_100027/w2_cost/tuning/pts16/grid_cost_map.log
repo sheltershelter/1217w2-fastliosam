@@ -1,0 +1,12 @@
+[INFO] [launch]: All log files can be found below /home/shelter/.ros/log/2026-12-17-15-10-30-428763-shelter-Legion-Y7000P-IAH7-4733
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [build_cost_map-1]: process started with pid [4749]
+[build_cost_map-1] [INFO] [1797491430.609573850] [grid_cost_map]: Startup gate=1 rear history review=1 (5 scans)
+[build_cost_map-1] [INFO] [1797491430.623236837] [grid_cost_map]: Scout legacy terrain filters active (elevation/slope/roughness/edges)
+[build_cost_map-1] [INFO] [1797491431.433518201] [grid_cost_map]: Automatic global clearance: removed 45967 overhead returns from 2336239 input points.
+[build_cost_map-1] [INFO] [1797491470.612586711] [grid_cost_map]: Global lethal component filter: demoted 8610 cells in 5222 sparse components (min_cells=3, min_elevated_pts=16)
+[build_cost_map-1] [INFO] [1797491472.079380186] [grid_cost_map]: Static obstacle candidates: raised 96 global grid cells to cost 70
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [build_cost_map-1]: sending signal 'SIGINT' to process[build_cost_map-1]
+[build_cost_map-1] [INFO] [1797491472.405948207] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ERROR] [build_cost_map-1]: process has died [pid 4749, exit code -11, cmd '/home/shelter/.cache/scout-continuous-w2/install/grid_cost_map/lib/grid_cost_map/build_cost_map --ros-args -r __node:=grid_cost_map --params-file /home/shelter/.cache/scout-continuous-w2/install/grid_cost_map/share/grid_cost_map/config/legacy_terrain_filters.yaml --params-file /home/shelter/ros2_ws/docs/rough_check_20261217_100027/w2_cost/tuning/pts16/params.yaml --params-file /tmp/launch_params_z3n7sd16 --params-file /tmp/launch_params__u_7q8m1'].

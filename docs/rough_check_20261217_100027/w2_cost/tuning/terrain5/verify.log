@@ -1,0 +1,54 @@
+A
+[INFO] [launch]: All log files can be found below /home/shelter/.ros/log/2026-12-17-16-01-13-405719-shelter-Legion-Y7000P-IAH7-11042
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [global_planning-1]: process started with pid [11043]
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [global_planning-1]: sending signal 'SIGINT' to process[global_planning-1]
+[global_planning-1] [INFO] [1797494473.712636396] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [global_planning-1]: process has finished cleanly [pid 11043]
+changed: 0
+B
+[INFO] [launch]: All log files can be found below /home/shelter/.ros/log/2026-12-17-16-01-14-356249-shelter-Legion-Y7000P-IAH7-11097
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [global_planning-1]: process started with pid [11113]
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [global_planning-1]: sending signal 'SIGINT' to process[global_planning-1]
+[global_planning-1] [INFO] [1797494474.729134567] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [global_planning-1]: process has finished cleanly [pid 11113]
+changed: 0
+C
+[INFO] [launch]: All log files can be found below /home/shelter/.ros/log/2026-12-17-16-01-15-357537-shelter-Legion-Y7000P-IAH7-11161
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [global_planning-1]: process started with pid [11162]
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [global_planning-1]: sending signal 'SIGINT' to process[global_planning-1]
+[global_planning-1] [INFO] [1797494475.644842357] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [global_planning-1]: process has finished cleanly [pid 11162]
+changed: 0
+D
+[INFO] [launch]: All log files can be found below /home/shelter/.ros/log/2026-12-17-16-01-16-265719-shelter-Legion-Y7000P-IAH7-11231
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [global_planning-1]: process started with pid [11232]
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [global_planning-1]: sending signal 'SIGINT' to process[global_planning-1]
+[global_planning-1] [INFO] [1797494476.567005515] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [global_planning-1]: process has finished cleanly [pid 11232]
+changed: 0
+E
+[INFO] [launch]: All log files can be found below /home/shelter/.ros/log/2026-12-17-16-01-17-190258-shelter-Legion-Y7000P-IAH7-11302
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [global_planning-1]: process started with pid [11303]
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [global_planning-1]: sending signal 'SIGINT' to process[global_planning-1]
+[global_planning-1] [INFO] [1797494477.485255200] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [global_planning-1]: process has finished cleanly [pid 11303]
+changed: 0
+E_review
+[INFO] [launch]: All log files can be found below /home/shelter/.ros/log/2026-12-17-16-01-18-122072-shelter-Legion-Y7000P-IAH7-11372
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [global_planning-1]: process started with pid [11373]
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [global_planning-1]: sending signal 'SIGINT' to process[global_planning-1]
+[global_planning-1] [INFO] [1797494478.408769052] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [global_planning-1]: process has finished cleanly [pid 11373]
+changed: 0

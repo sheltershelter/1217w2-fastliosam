@@ -1,0 +1,3 @@
+goal,time,paths,permits,start,stop,turn_deg,remaining_deg,offset_m,peak_cmd_w,peak_meas_w,peak_abs_cmd_w,states
+1,15:15:56.139,51,0,,,,,,,,0.0,"{""BLOCKED: planner navigation permission unavailable"": 188}"
+2,15:16:05.514,23,0,,,,,,,,0.0,"{""BLOCKED: planner navigation permission unavailable"": 76}"

@@ -43,6 +43,9 @@ public:
         return GetDistance(position.x, position.y);
     }
   
+    // Conservative test of the grid cells enclosing a short subsegment.
+    bool ClearCellBox(cv::Point2d a, cv::Point2d b, double clearance) const;
+
 private:
     cv::Mat distance_map_;
 };

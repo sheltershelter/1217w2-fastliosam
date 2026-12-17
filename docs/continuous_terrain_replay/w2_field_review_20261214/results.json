@@ -1,0 +1,513 @@
+{
+  "goals": [
+    {
+      "goal": 1,
+      "time": "14:15:06.772",
+      "latency_ms": 21.002769470214844,
+      "changed_cells": 5,
+      "path_len": 23.508392530422032,
+      "detour": 1.0357677309349007,
+      "k": 0.43096056679151207,
+      "start_error": -52.59152012523708,
+      "heading_change_4m": -4.688199956857069,
+      "permit_s": 1.4998466968536377,
+      "ideal_s": 3.6449766500838794,
+      "available_s": 14.017898321151733,
+      "cmd": {
+        "peak": 0.18,
+        "delay": 0.17940330505371094,
+        "area_deg": -9.454642298586768
+      },
+      "wheel": {
+        "peak": 0.191,
+        "delay": 0.7637898921966553,
+        "area_deg": -4.367556732990513
+      },
+      "odom": {
+        "peak": 0.14298466145992278,
+        "delay": 0.7933559417724609,
+        "area_deg": -2.930831441805955
+      },
+      "wheel_v": 0.009,
+      "n": 15,
+      "hits": 0,
+      "hit_min": null,
+      "hit_max": null,
+      "unique_grids": 15,
+      "current_evidence": 15,
+      "with_global_hard": 0,
+      "first": {
+        "raw": 3,
+        "with_points": 3,
+        "max_height_span": 0.9760343432426453,
+        "near_raw": 1.6568036787785994,
+        "lr_hard": 8,
+        "global_hard": 0,
+        "global_unknown": 0,
+        "hit_s": null,
+        "nearest_m": 1.3583072981165227
+      },
+      "replay": {
+        "none": {
+          "points": 47,
+          "max_xy_diff": 0.0
+        },
+        "corridor": {
+          "points": 47,
+          "max_xy_diff": 0.0
+        },
+        "soft": {
+          "points": 47,
+          "max_xy_diff": 0.0
+        },
+        "both": {
+          "points": 47,
+          "max_xy_diff": 0.0
+        },
+        "static_both": {
+          "points": 47,
+          "max_xy_diff": 0.8138851333437223
+        }
+      },
+      "local": {
+        "normal": 15
+      }
+    },
+    {
+      "goal": 2,
+      "time": "14:15:20.893",
+      "latency_ms": 20.62702178955078,
+      "changed_cells": 5,
+      "path_len": 15.598506729357169,
+      "detour": 1.007295727237541,
+      "k": 0.0752609162611384,
+      "start_error": 144.84443992735015,
+      "heading_change_4m": 14.258181530366995,
+      "permit_s": 1.7995820045471191,
+      "ideal_s": 12.590072178556929,
+      "available_s": 9.407031059265137,
+      "cmd": {
+        "peak": 0.18,
+        "delay": 0.17936325073242188,
+        "area_deg": 11.473200069285953
+      },
+      "wheel": {
+        "peak": 0.191,
+        "delay": 1.2638633251190186,
+        "area_deg": 4.713921404141897
+      },
+      "odom": {
+        "peak": 0.18171418756246566,
+        "delay": 1.3075571060180664,
+        "area_deg": 3.0805606157825176
+      },
+      "wheel_v": 0.014,
+      "n": 18,
+      "hits": 18,
+      "hit_min": 0.7000000000000001,
+      "hit_max": 0.89,
+      "unique_grids": 17,
+      "current_evidence": 18,
+      "with_global_hard": 0,
+      "first": {
+        "raw": 3,
+        "with_points": 3,
+        "max_height_span": 1.2394673824310303,
+        "near_raw": 1.9557606164172137,
+        "lr_hard": 11,
+        "global_hard": 0,
+        "global_unknown": 0,
+        "hit_s": 0.88,
+        "nearest_m": 1.656804758048796
+      },
+      "replay": {
+        "none": {
+          "points": 32,
+          "max_xy_diff": 0.0
+        },
+        "corridor": {
+          "points": 32,
+          "max_xy_diff": 0.0
+        },
+        "soft": {
+          "points": 32,
+          "max_xy_diff": 0.0
+        },
+        "both": {
+          "points": 32,
+          "max_xy_diff": 5.1632638957012625e-09
+        },
+        "static_both": {
+          "points": 32,
+          "max_xy_diff": 0.7456076266811293
+        }
+      },
+      "local": {
+        "failed": 14,
+        "normal": 1
+      }
+    },
+    {
+      "goal": 3,
+      "time": "14:15:30.383",
+      "latency_ms": 27.72831916809082,
+      "changed_cells": 5,
+      "path_len": 16.649665626381037,
+      "detour": 1.0110362224430836,
+      "k": 0.24784197589349496,
+      "start_error": -50.166969801390444,
+      "heading_change_4m": -11.247388190561232,
+      "permit_s": 2.099827289581299,
+      "ideal_s": 3.409885616575998,
+      "available_s": 8.67373013496399,
+      "cmd": {
+        "peak": 0.18,
+        "delay": 0.17957019805908203,
+        "area_deg": -12.676913130115596
+      },
+      "wheel": {
+        "peak": 0.171,
+        "delay": 1.6040890216827393,
+        "area_deg": -5.062217447884887
+      },
+      "odom": {
+        "peak": 0.13197309151291847,
+        "delay": 1.7962005138397217,
+        "area_deg": -3.3105958822543142
+      },
+      "wheel_v": 0.014,
+      "n": 21,
+      "hits": 0,
+      "hit_min": null,
+      "hit_max": null,
+      "unique_grids": 19,
+      "current_evidence": 21,
+      "with_global_hard": 0,
+      "first": {
+        "raw": 5,
+        "with_points": 5,
+        "max_height_span": 1.0518492460250854,
+        "near_raw": 1.5443443509424053,
+        "lr_hard": 14,
+        "global_hard": 0,
+        "global_unknown": 0,
+        "hit_s": null,
+        "nearest_m": 1.2903487027525318
+      },
+      "replay": {
+        "none": {
+          "points": 34,
+          "max_xy_diff": 0.0
+        },
+        "corridor": {
+          "points": 34,
+          "max_xy_diff": 0.0
+        },
+        "soft": {
+          "points": 34,
+          "max_xy_diff": 0.0
+        },
+        "both": {
+          "points": 34,
+          "max_xy_diff": 0.0
+        },
+        "static_both": {
+          "points": 34,
+          "max_xy_diff": 0.18322786335928798
+        }
+      },
+      "local": {
+        "normal": 15
+      }
+    },
+    {
+      "goal": 4,
+      "time": "14:15:39.149",
+      "latency_ms": 109.94815826416016,
+      "changed_cells": 5,
+      "path_len": 12.413957825293474,
+      "detour": 1.1884599565284324,
+      "k": 0.5370949072661383,
+      "start_error": 132.3324494307136,
+      "heading_change_4m": -100.05955699402088,
+      "permit_s": 1.1998653411865234,
+      "ideal_s": 11.376875344420549,
+      "available_s": 5.82175350189209,
+      "cmd": {
+        "peak": 0.18,
+        "delay": 0.2796974182128906,
+        "area_deg": 8.55112424800619
+      },
+      "wheel": {
+        "peak": 0.171,
+        "delay": 0.8840065002441406,
+        "area_deg": 3.751630805187408
+      },
+      "odom": {
+        "peak": 0.14034412205219268,
+        "delay": 0.9722721576690674,
+        "area_deg": 2.305381731727892
+      },
+      "wheel_v": 0.009,
+      "n": 12,
+      "hits": 8,
+      "hit_min": 0.62,
+      "hit_max": 0.67,
+      "unique_grids": 11,
+      "current_evidence": 12,
+      "with_global_hard": 0,
+      "first": {
+        "raw": 7,
+        "with_points": 7,
+        "max_height_span": 1.3135974407196045,
+        "near_raw": 1.7102627873947613,
+        "lr_hard": 17,
+        "global_hard": 0,
+        "global_unknown": 0,
+        "hit_s": null,
+        "nearest_m": 1.4230246266490283
+      },
+      "replay": {
+        "none": {
+          "points": 0,
+          "max_xy_diff": null
+        },
+        "corridor": {
+          "points": 0,
+          "max_xy_diff": null
+        },
+        "soft": {
+          "points": 0,
+          "max_xy_diff": null
+        },
+        "both": {
+          "points": 26,
+          "max_xy_diff": 2.707939418803903e-09
+        },
+        "static_both": {
+          "points": 0,
+          "max_xy_diff": null
+        }
+      },
+      "local": {
+        "normal": 3,
+        "failed": 12
+      }
+    },
+    {
+      "goal": 5,
+      "time": "14:15:45.097",
+      "latency_ms": 26.546955108642578,
+      "changed_cells": 5,
+      "path_len": 19.552188857522392,
+      "detour": 1.0214086788008903,
+      "k": 0.09694699708490587,
+      "start_error": 142.30700967141766,
+      "heading_change_4m": 16.371188122201634,
+      "permit_s": 1.100043535232544,
+      "ideal_s": 12.34403599796946,
+      "available_s": 9.052438497543335,
+      "cmd": {
+        "peak": 0.18,
+        "delay": 0.17978882789611816,
+        "area_deg": 8.509519994828134
+      },
+      "wheel": {
+        "peak": 0.171,
+        "delay": 0.8243486881256104,
+        "area_deg": 3.773753350776973
+      },
+      "odom": {
+        "peak": 0.16467411518096925,
+        "delay": 0.8362984657287598,
+        "area_deg": 2.874146344032148
+      },
+      "wheel_v": 0.014,
+      "n": 11,
+      "hits": 11,
+      "hit_min": 0.47000000000000003,
+      "hit_max": 0.5,
+      "unique_grids": 10,
+      "current_evidence": 11,
+      "with_global_hard": 0,
+      "first": {
+        "raw": 9,
+        "with_points": 9,
+        "max_height_span": 1.3724660873413086,
+        "near_raw": 1.5443443509424053,
+        "lr_hard": 19,
+        "global_hard": 0,
+        "global_unknown": 0,
+        "hit_s": 0.47000000000000003,
+        "nearest_m": 1.2903487027525318
+      },
+      "replay": {
+        "none": {
+          "points": 40,
+          "max_xy_diff": 0.0
+        },
+        "corridor": {
+          "points": 40,
+          "max_xy_diff": 0.0
+        },
+        "soft": {
+          "points": 40,
+          "max_xy_diff": 0.0
+        },
+        "both": {
+          "points": 40,
+          "max_xy_diff": 0.0
+        },
+        "static_both": {
+          "points": 40,
+          "max_xy_diff": 0.6004680566739886
+        }
+      },
+      "local": {
+        "failed": 15
+      }
+    },
+    {
+      "goal": 6,
+      "time": "14:15:54.228",
+      "latency_ms": 34.61956977844238,
+      "changed_cells": 6,
+      "path_len": 22.286084420804457,
+      "detour": 1.0194012342795236,
+      "k": 0.21292653341161108,
+      "start_error": 147.00433809036232,
+      "heading_change_4m": 8.753354489541964,
+      "permit_s": 1.1997907161712646,
+      "ideal_s": 12.799501814403259,
+      "available_s": 7.6292150020599365,
+      "cmd": {
+        "peak": 0.18,
+        "delay": 0.17927193641662598,
+        "area_deg": 9.539731019417603
+      },
+      "wheel": {
+        "peak": 0.181,
+        "delay": 0.8038828372955322,
+        "area_deg": 4.790428770922175
+      },
+      "odom": {
+        "peak": 0.15412970185279845,
+        "delay": 0.8213255405426025,
+        "area_deg": 3.7581976897437688
+      },
+      "wheel_v": 0.014,
+      "n": 12,
+      "hits": 12,
+      "hit_min": 0.46,
+      "hit_max": 0.5,
+      "unique_grids": 9,
+      "current_evidence": 12,
+      "with_global_hard": 0,
+      "first": {
+        "raw": 9,
+        "with_points": 9,
+        "max_height_span": 1.3515610694885254,
+        "near_raw": 1.5443443509424053,
+        "lr_hard": 18,
+        "global_hard": 0,
+        "global_unknown": 0,
+        "hit_s": 0.46,
+        "nearest_m": 1.2903487027525318
+      },
+      "replay": {
+        "none": {
+          "points": 45,
+          "max_xy_diff": 0.0
+        },
+        "corridor": {
+          "points": 45,
+          "max_xy_diff": 0.0
+        },
+        "soft": {
+          "points": 45,
+          "max_xy_diff": 0.0
+        },
+        "both": {
+          "points": 45,
+          "max_xy_diff": 0.0
+        },
+        "static_both": {
+          "points": 45,
+          "max_xy_diff": 0.11121722585468198
+        }
+      },
+      "local": {
+        "failed": 15
+      }
+    }
+  ],
+  "local": {
+    "free": {
+      "normal": 90
+    },
+    "hard_only": {
+      "normal": 34,
+      "failed": 56
+    },
+    "keep_lr_before_inflation": {
+      "normal": 60,
+      "failed": 30
+    },
+    "only_lr": {
+      "normal": 34,
+      "failed": 56
+    },
+    "scene": {
+      "normal": 34,
+      "failed": 56
+    },
+    "unknown_only": {
+      "normal": 90
+    },
+    "without_lr": {
+      "normal": 90
+    },
+    "alpha": {
+      "n": 34,
+      "p50": 0.3530239009,
+      "p95": 0.4584394239,
+      "max": 0.5504767156
+    },
+    "over_030": 23,
+    "same_as_only_lr": true,
+    "same_as_hard": true
+  },
+  "ages_ms": {
+    "/grid_cost_map/local_occupancy_grid_map": {
+      "n": 552,
+      "p50": 180.4056167602539,
+      "p95": 270.5899953842163,
+      "max": 290.15302658081055,
+      "over": 0
+    },
+    "/ndt_out/ndt_pose": {
+      "n": 552,
+      "p50": 178.6130666732788,
+      "p95": 264.85584974288935,
+      "max": 278.7761688232422,
+      "over": 0
+    },
+    "/chassis/measured_twist": {
+      "n": 552,
+      "p50": 35.72189807891846,
+      "p95": 36.148202419281006,
+      "max": 55.92918395996094,
+      "over": 0
+    }
+  },
+  "odom": {
+    "n": 552,
+    "over_005": 2,
+    "wheel_still": 0,
+    "clipped": 2
+  },
+  "chassis_states": {
+    "PARKED": 470,
+    "ACTIVE": 82
+  }
+}

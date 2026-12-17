@@ -1,0 +1,349 @@
+# Continuous terrain experiment. Height and braking require physical calibration before use.
+# Global clearance 0.65 m includes the vehicle circumscribed radius (~0.453 m)
+# plus ~0.197 m margin; the occupancy map also retains 0.4 m obstacle inflation.
+/grid_cost_map:
+  ros__parameters:
+    enable_continuous_terrain: true
+    terrain_height_dead_m: 0.06  # 未做姿态调平先保持 0.06；纯平地可另测 0.03。
+    terrain_height_lethal_m: 0.15
+    terrain_global_gap_radius_m: 0.80
+    terrain_global_gap_cost: 30
+    # Confirm static height spikes with connected cells and elevated returns.
+    global_lethal_min_component_cells: 3
+    global_lethal_min_elevated_points: 4
+    terrain_prior_tf_wait_sec: 0.10
+    terrain_reliable_scan_input: true  # Combined and classified outputs of lidar_preprocess are reliable.
+    # W2 provisional thresholds; calibrate before vehicle acceptance.
+    enable_local_terrain_geometry: true
+    terrain_step_ramp_allowance_deg: 12.0
+    terrain_single_point_cost: 15
+    terrain_single_point_min_neighbors: 3
+    enable_temporal_obstacle_review: true
+    enable_dynamic_obstacle_memory: true
+    gate_startup_history: true
+    enable_rear_history_review: true  # W2 Fairy only, five qualifying scans, adjacent priors only.
+    enable_temporal_ground_prior: true  # V2：仅在有地面证据时补证。
+    temporal_ground_kalman_fusion: true
+    temporal_ground_std_dead_m: 0.025
+    temporal_ground_window_sec: 15.0
+    temporal_hard_window_sec: 2.0  # 只向车前重投影历史硬格；实时硬格不变。
+    temporal_ground_max_age_sec: 0.50
+    terrain_prior_tf_max_staleness_sec: 0.25
+    global_prior_allow_single_return: true
+    temporal_ground_cost: 20
+    global_laser_cloud_topic: /global_laser_cloud_map
+    local_laser_cloud_topic: /all_lidars_preprocessed_ros
+    global_map_res_: 0.2
+    local_map_res_: 0.3
+    local_map_length_: 30.0
+    global_inflation_radius: 0.4
+    local_inflation_radius: 0.3
+    local_ground_z: -0.1225
+    enable_front_obstacle_layer: true
+    global_ground_obstacle_height: 0.03
+    global_map_filters:
+      filter1:
+        name: inpaint_mask
+        type: legacy_grid_map/ClearanceInpaintFilter
+        params:
+          input_layer: elevation
+          output_layer: elevation_inpainted
+          radius: 0.8
+      filter2:
+        name: inpaint
+        type: legacy_grid_map/MedianFillFilter
+        params:
+          input_layer: elevation
+          output_layer: elevation_fill
+          fill_hole_radius: 0.8
+          fill_mask_layer: elevation_inpainted
+          filter_existing_values: false
+      filter3:
+        name: surface_normals_area
+        type: gridMapFilters/NormalVectorsFilter
+        params:
+          input_layer: elevation_fill
+          algorithm: area
+          parallelization_enabled: true
+          output_layers_prefix: normal_vectors_
+          radius: 0.6
+          normal_vector_positive_axis: z
+      filter4:
+        name: slope
+        type: gridMapFilters/MathExpressionFilter
+        params:
+          output_layer: slope
+          expression: acos(normal_vectors_z)
+      filter5:
+        name: mean_in_radius
+        type: gridMapFilters/MeanInRadiusFilter
+        params:
+          input_layer: elevation_fill
+          output_layer: elevation_smooth
+          radius: 0.6
+      filter6:
+        name: roughness
+        type: gridMapFilters/MathExpressionFilter
+        params:
+          output_layer: roughness
+          expression: abs(elevation_fill - elevation_smooth)
+      filter7:
+        name: edge_detection
+        type: legacy_grid_map/SlopeDeviationFilter
+        params:
+          input_layer: slope
+          output_layer: edges
+          expression: sqrt(sumOfFinites(square(slope - meanOfFinites(slope))) ./ numberOfFinites(slope))
+          compute_empty_cells: false
+          edge_handling: crop
+          window_length: 0.8
+      filter8:
+        name: traversability
+        type: gridMapFilters/MathExpressionFilter
+        params:
+          output_layer: traversability_raw
+          expression: (0.4 * slope) + (0.8 * roughness) + (0.5 * edges)
+      filter9:
+        name: traversability_mean
+        type: gridMapFilters/MeanInRadiusFilter
+        params:
+          input_layer: traversability_raw
+          output_layer: traversability
+          radius: 0.6
+      filter10:
+        name: traversability_upper_threshold
+        type: gridMapFilters/ThresholdFilter
+        params:
+          upper_threshold: 1.0
+          set_to: 1.0
+          layer: traversability
+    local_map_filters:
+      filter1:
+        name: traversability_mean
+        type: gridMapFilters/MeanInRadiusFilter
+        params:
+          input_layer: traversability
+          output_layer: traversability_mean
+          radius: 0.4
+      filter2:
+        name: traversability_upper_threshold
+        type: gridMapFilters/ThresholdFilter
+        params:
+          upper_threshold: 1.0
+          set_to: 1.0
+          layer: traversability_mean
+/global_planning:
+  ros__parameters:
+    enable_continuous_terrain: true
+    # W2 方案一。优先满足常规曲率，备选路径仍须通过净空检查。
+    enable_corridor_retry: true
+    enable_soft_curvature_retry: true
+    recovery_max_curvature: 1.2
+    input_map_topic: /grid_cost_map/global_occupancy_grid_map
+    input_goal_topic: /move_base_simple/goal
+    output_processed_map_topic: processed_map
+    output_path_topic: /global_planning/path
+    output_auxiliary_info_topic: auxiliary_info
+    info_flag: true
+    save_flag: false
+    save_dir_path: ''
+    tf_timeout_sec: 1.5
+    planner_name: TSHAstar
+    TSHAstar/map/KERNEL_SIZE: 15
+    TSHAstar/map/EXPANDED_K: 1.3
+    TSHAstar/map/EXPANDED_MIN_THRESHOLD: 0
+    TSHAstar/map/EXPANDED_MAX_THRESHOLD: 100
+    TSHAstar/map/COST_THRESHOLD: 10
+    TSHAstar/map/OBSTACLE_THRESHOLD: 100
+    TSHAstar/search/path_search/NEIGHBOR_TYPE: 1
+    TSHAstar/search/path_search/HEURISTICS_TYPE: 2
+    TSHAstar/search/path_search/TRAV_COST_K: 2.0
+    TSHAstar/search/path_search/TURN_COST_STRAIGHT: 1.0
+    TSHAstar/search/path_search/TURN_COST_SLANT: 1.4
+    TSHAstar/search/path_search/TURN_COST_VERTICAL: 2.0
+    TSHAstar/search/path_search/TURN_COST_REVERSE_SLANT: 3.0
+    TSHAstar/search/path_simplification/PATH_SIMPLIFICATION_TYPE: 3
+    TSHAstar/search/path_simplification/DISTANCE_THRESHOLD: 1.5
+    TSHAstar/search/path_simplification/ANGLE_THRESHOLD: 0.17
+    TSHAstar/search/path_simplification/OBSTACLE_THRESHOLD: 70
+    TSHAstar/search/path_simplification/LINE_WIDTH: 1.0
+    TSHAstar/search/path_simplification/MAX_INTAVAL: 8.0
+    TSHAstar/search/path_smooth/PATH_SMOOTH_TYPE: 1
+    TSHAstar/search/path_smooth/T_STEP: 0.0005
+    TSHAstar/search/path_optimization/S_INTERVAL: 4.0
+    TSHAstar/search/path_optimization/REF_WEIGTH_SMOOTH: 100.0
+    TSHAstar/search/path_optimization/REF_WEIGTH_LENGTH: 1.0
+    TSHAstar/search/path_optimization/REF_WEIGTH_DEVIATION: 50.0
+    TSHAstar/search/path_optimization/REF_BUFFER_DISTANCE: 1.0
+    TSHAstar/sample/path_sample/LONGITUDIAL_SAMPLE_SPACING: 0.5
+    TSHAstar/sample/path_sample/LATERAL_SAMPLE_SPACING: 0.5
+    TSHAstar/sample/path_sample/LATERAL_SAMPLE_RANGE: 10.0
+    TSHAstar/sample/path_dp/COLLISION_DISTANCE: 0.65
+    TSHAstar/sample/path_dp/WARNING_DISTANCE: 5.0
+    TSHAstar/sample/path_dp/BOUND_CHECK_INTERVAL: 0.2
+    TSHAstar/sample/path_dp/WEIGHT_OFFSET: 50.0
+    TSHAstar/sample/path_dp/WEIGHT_OBSTACLE: 100.0
+    TSHAstar/sample/path_dp/WEIGHT_ANGLE_CHANGE: 1000.0
+    TSHAstar/sample/path_dp/WEIGHT_ANGLE_DIFF: 1.0
+    TSHAstar/sample/path_qp/WEIGHT_L: 1.0
+    TSHAstar/sample/path_qp/WEIGHT_DL: 100.0
+    TSHAstar/sample/path_qp/WEIGHT_DDL: 1000.0
+    TSHAstar/sample/path_qp/WEIGHT_CENTER: 0.6
+    TSHAstar/sample/path_qp/WEIGHT_DDDL: 7000.0
+    TSHAstar/sample/path_qp/WEIGHT_END_STATE_L: 10.0
+    TSHAstar/sample/path_qp/WEIGHT_END_STATE_DL: 50.0
+    TSHAstar/sample/path_qp/WEIGHT_END_STATE_DDL: 500.0
+    TSHAstar/sample/path_qp/DL_LIMIT: 2.0
+    TSHAstar/sample/path_qp/VEHICLE_KAPPA_MAX: 0.5
+    TSHAstar/sample/path_qp/CENTER_DEVIATION_THRESHOLD: 2.2
+    TSHAstar/sample/path_qp/CENTER_BOUNDS_THRESHOLD: 3.2
+    TSHAstar/sample/path_qp/CENTER_OBS_COEFFICIENT: 10.0
+/local_planning:
+  ros__parameters:
+    # W2 方案二。与 /path_follow 的 enable_curve_command_limits 配套启停。
+    enable_slow_curve_retry: true
+    slow_curve_max_curvature: 2.0
+    slow_curve_max_dkappa_ds: 8.0
+    slow_curve_speed_mps: 0.20
+    slow_curve_yaw_accel_radps2: 0.30
+    # P1: continuous-terrain trial only. Set false to select the W2 v4 generator.
+    use_frenet_lattice: true
+    frenet_layer1_length_m: 4.0
+    frenet_layer2_length_m: 8.0
+    frenet_max_curvature: 1.2
+    frenet_max_dkappa_ds: 4.0
+    frenet_max_lateral_step_m: 2.4
+    frenet_dkappa_weight: 0.10
+    frenet_lateral_offsets: [0.0, 0.20, -0.20, 0.40, -0.40, 0.70, -0.70, 1.10, -1.10, 1.60, -1.60, 2.20, -2.20, 2.90, -2.90, 3.60, -3.60]
+    enable_terrain_trajectory: true
+    enable_terrain_slope_constraints: true
+    terrain_max_roll_deg: 15.0
+    terrain_max_pitch_deg: 20.0
+    terrain_roll_weight: 1.5
+    terrain_pitch_weight: 0.6
+    terrain_slope_brake_ref_mps2: 2.0
+    terrain_slope_climb_ref_mps2: 3.0
+    terrain_cruise_speed_mps: 0.8
+    terrain_unknown_speed_mps: 0.30
+    terrain_prediction_length_m: 10.0
+    terrain_reaction_time_sec: 0.42  # 实际预瞄另外叠加 map_age，约 0.16 s；偏早再单独标定。
+    terrain_unknown_fraction_threshold: 0.25
+    terrain_offset_weight: 0.9
+    terrain_envelope_delay_preview: true
+    terrain_clearance_weight: 0.6
+    terrain_clearance_margin_m: 0.60
+    terrain_curvature_weight: 0.25
+    terrain_optimal_speed_allocation: false
+    terrain_consistency_weight: 0.35
+    terrain_switch_hysteresis: 0.12
+    enable_start_alignment: true
+    alignment_max_map_age_sec: 0.50
+    alignment_max_ndt_age_sec: 0.50
+    alignment_recovery: true
+    alignment_four_disks: true  # 4 × 0.30 m，沿偏移方向补查车身覆盖。
+    alignment_allow_partial_unknown: true  # 原地对准允许部分未知，每个圆仍需已知低代价格。
+    alignment_skip_unknown_ratio: true  # 仅取消 20% 占比检查。设为 false 恢复原比例限制。
+    alignment_max_drift_m: 0.50  # 相对起转点的总偏移上限，与跟踪器一致。
+    alignment_high_cost_radius_m: 0.50  # 只调整起步转正的高代价检查，四圆扫掠范围不裁剪。
+    enable_trajectory_stitching: true
+    terrain_publish_speed_profile: true
+    terrain_acceleration_mps2: 0.5
+    terrain_deceleration_mps2: 0.4
+    global_planning_path_topic: /global_planning/path
+    odom_topic: /odom_by_imu_gnss
+    local_map_topic: /grid_cost_map/local_occupancy_grid_map
+    collision_circle_spacing: 0.325
+    rear_collision_circle_spacing: 0.12  # Asymmetric rear circle offset (rear edge -0.42 m with OBS_DIS=0.30 m).
+    OBS_DIS: 0.30  # Radius of each of the three collision circles, in metres.
+    obs_path_len_min: 8.0
+    obs_path_len_max: 12.0
+    OFFSET_NUM: 21
+    OFFSET_DIS: 0.4
+    PRE_DIS: 2.0
+    u_weight: 0.35
+    Pdt_len_max: 200
+    Pdt_len_min: 80
+    Pdt_len_step: 10
+    ANGLE_MIN: 0.0001
+    U_MIN: 0.2
+    W_MAX: 0.3
+    enable_ins_gap_fallback: true
+    odom_timeout_sec: 0.5
+    map_timeout_sec: 0.5
+    tf_timeout_sec: 1.5
+    fallback_ndt_timeout_sec: 0.65
+    fallback_map_timeout_sec: 0.50
+    use_footprint_pass_corridor: true  # 只收窄侧后软限速，不改急停扫掠。
+    pass_corridor_side_margin_m: 0.30
+/path_follow:
+  ros__parameters:
+    enable_curve_command_limits: true
+    enable_terrain_trajectory: true
+    enable_terrain_speed_profile: true
+    terrain_map_timeout_sec: 0.5
+    obstacle_speed_release_map_age_sec: 0.50
+    enable_start_alignment: true
+    alignment_max_drift_m: 0.50
+    # 仅跟踪器执行已授权的起步旋转时使用。规划器签发许可仍检查轮速和地图时效。
+    alignment_wheel_feedback: true
+    alignment_max_map_age_sec: 0.50
+    alignment_max_ndt_age_sec: 0.50
+    terrain_decel_limit_mps2: 1.2
+    enable_curve_speed_preview: true
+    Angular_max: 0.3
+    Linear_max: 0.8
+    Linear_min: 0.0
+    turn_linear_limit: 0.25
+    angular_deadband_radps: 0.03
+    skid_steer_angular_gain: 1.6
+    d_stop: 1.0
+    enable_ins_gap_fallback: true
+    ins_gap_speed_limit_mps: 0.5
+    w_threshold_sharp_turn: 0.30
+    w_threshold_gentle_turn: 0.22
+    odom_timeout_sec: 0.5
+    path_timeout_sec: 1.0
+    tf_timeout_sec: 1.5
+    localization_timeout_sec: 1.5
+    OdomSubTopic: /odom_by_imu_gnss
+    PathSubTopic: /local_planning/pdt_path_in_map
+    DesPointSubTopic: /move_base_simple/goal
+    CmdPubTopic: /cmd_vel
+    BrakePubTopic: /brake
+    LocalizationSubTopic: /ndt_out/ndt_pose
+    isMapPath_flag: true
+    RATE: 20.0
+    require_localization_pose: true
+    Q_Set: [1.5, 1.5, 3.0]
+    R_Set:
+    - 7.0
+    - 4.0
+    desired_speed: 0.8
+    max_acceleration: 0.5
+    max_deceleration: 0.4
+    max_angular_acceleration: 0.3
+    riccati_tolerance: 0.005
+    riccati_max_iterations: 2000.0
+    alignment_threshold: 0.6
+    alignment_gain: 1.5
+    curvature_alpha: 0.8
+/scout_mini_base:
+  ros__parameters:
+    transport: gcan_tcp
+    tcp_host: 192.168.1.10
+    tcp_port: 4002
+    can_interface: can0
+    command_topic: /cmd_vel
+    brake_topic: /brake
+    command_timeout_sec: 0.25
+    status_timeout_sec: 0.30  # 200 ms status period plus 100 ms jitter allowance.
+    linear_limit: 0.8
+    feedback_period_sec: 0.04
+    angular_limit: 0.3
+    enable_can_mode: true
+
+/lidar_preprocess:
+  ros__parameters:
+    ground_voxel_leaf_size: 0.22
+    use_autoware_scan_ground_filter: true
+    publish_legacy_ndt_cloud: true

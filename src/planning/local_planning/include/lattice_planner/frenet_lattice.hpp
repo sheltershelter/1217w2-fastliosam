@@ -37,6 +37,11 @@ struct PlanConfig {
                                        1.6,-1.6, 2.2,-2.2, 2.9,-2.9, 3.6,-3.6};
 };
 
+// Limits for a continuous, forward-only recovery. Zero speed means reject.
+struct CurveLimits { double speed{}, acceleration{}; };
+CurveLimits SlowCurveLimits(double peak_k, double peak_dk_ds, double max_speed,
+                            double yaw_rate, double yaw_acceleration);
+
 bool SampleQuinticSegment(const ReferenceLine& ref, const FrenetState& start, const FrenetState& end,
                           const PlanConfig& cfg, std::vector<CartesianPoint>& points, double& dkappa_integral);
 struct EdgeEval { bool feasible{}; double cost{}; };

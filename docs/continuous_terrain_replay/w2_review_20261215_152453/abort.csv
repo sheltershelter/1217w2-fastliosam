@@ -1,0 +1,3 @@
+goal,log_stamp,ndt_age_ms,next_ndt_delay_ms,map_age_ms,next_grid_delay_ms,next_grid_low_cost_cells,wheel_speed,until_goal_change_s
+8,15:32:24.676,350.003,6.904,350.003,28.04,4024,0.0,26.093
+9,15:33:03.676,256.5317,106.27,357.3036,4.048,5,0.0,32.507

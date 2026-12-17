@@ -1,0 +1,76 @@
+# Retain one-shot maps and static transforms when recording starts after navigation.
+/local_planning/input_timing:
+  history: keep_last
+  depth: 20
+  reliability: best_effort
+  durability: volatile
+/local_planning/navigation_fallback:
+  history: keep_last
+  depth: 20
+  reliability: best_effort
+  durability: volatile
+/tracking/input_timing:
+  history: keep_last
+  depth: 20
+  reliability: best_effort
+  durability: volatile
+/tracking/metrics:
+  history: keep_last
+  depth: 20
+  reliability: best_effort
+  durability: volatile
+/tf_static:
+  history: keep_last
+  depth: 100
+  reliability: reliable
+  durability: transient_local
+/global_laser_cloud_map:
+  history: keep_last
+  depth: 1
+  reliability: reliable
+  durability: transient_local
+/grid_cost_map/global_occupancy_grid_map:
+  history: keep_last
+  depth: 1
+  reliability: reliable
+  durability: transient_local
+/grid_cost_map/global_grid_map:
+  history: keep_last
+  depth: 1
+  reliability: reliable
+  durability: transient_local
+/processed_map:
+  history: keep_last
+  depth: 1
+  reliability: reliable
+  durability: transient_local
+/global_planning/path:
+  history: keep_last
+  depth: 1
+  reliability: reliable
+  durability: transient_local
+/tracking/state:
+  history: keep_last
+  depth: 1
+  reliability: reliable
+  durability: transient_local
+/chassis/state:
+  history: keep_last
+  depth: 1
+  reliability: reliable
+  durability: transient_local
+/gnss_origin:
+  history: keep_last
+  depth: 1
+  reliability: reliable
+  durability: transient_local
+/rslidar_points_fairy:
+  history: keep_last
+  depth: 5
+  reliability: best_effort
+  durability: volatile
+/all_lidars_preprocessed_ros:
+  history: keep_last
+  depth: 5
+  reliability: best_effort
+  durability: volatile

@@ -1,0 +1,28 @@
+*11-26* points,hit,multi,known_without_hit,unknown_with_hit,unknown,known 191910 61956 32230 31103 0 82453 93059
+*140126* points,hit,multi,known_without_hit,unknown_with_hit,unknown,known 213903 73591 37990 23459 0 83760 97050
+old to new [-2.79309369 -1.00655532 -0.02140541] residual [0.01889398 0.0382548  0.08128175 0.2128042 ]
+old poses (1215, 2) [ 15.95288372 -31.72706604] [18.94285965  1.53062022]
+radius 1.5 old,new >50 7 62 unknown to 0-50,51-100 99 4
+[0, 0] 1.5 2806 103 23 unknown->known,known->unknown 103 23
+radius 3 old,new >50 163 235 unknown to 0-50,51-100 211 12
+[0, 0] 3 5942 225 51 unknown->known,known->unknown 223 49
+radius 5 old,new >50 1140 1062 unknown to 0-50,51-100 623 145
+[0, 0] 5 10668 808 219 unknown->known,known->unknown 768 179
+radius 1000 old,new >50 41403 42861 unknown to 0-50,51-100 6079 4479
+[0, 0] 1000 173808 80749 76763 unknown->known,known->unknown 10558 6572
+[0.2, 0] 1.5 2806 103 23 unknown->known,known->unknown 103 23
+[0.2, 0] 3 5942 225 31 unknown->known,known->unknown 225 31
+[0.2, 0] 5 10668 808 209 unknown->known,known->unknown 760 161
+[0.2, 0] 1000 174234 81175 77189 unknown->known,known->unknown 10614 6628
+[-0.2, 0] 1.5 2806 103 23 unknown->known,known->unknown 103 23
+[-0.2, 0] 3 5942 225 75 unknown->known,known->unknown 223 73
+[-0.2, 0] 5 10668 808 220 unknown->known,known->unknown 782 194
+[-0.2, 0] 1000 173382 80325 76337 unknown->known,known->unknown 11049 7061
+[0, 0.2] 1.5 2806 103 23 unknown->known,known->unknown 103 23
+[0, 0.2] 3 5942 225 52 unknown->known,known->unknown 224 51
+[0, 0.2] 5 10668 808 216 unknown->known,known->unknown 773 181
+[0, 0.2] 1000 173808 80749 76761 unknown->known,known->unknown 10884 6896
+[0, -0.2] 1.5 2806 103 23 unknown->known,known->unknown 103 23
+[0, -0.2] 3 5942 225 51 unknown->known,known->unknown 223 49
+[0, -0.2] 5 10668 808 220 unknown->known,known->unknown 773 185
+[0, -0.2] 1000 173808 80749 76765 unknown->known,known->unknown 11247 7263

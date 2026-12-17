@@ -1,0 +1,51 @@
+{
+  "/global_planning": {
+    "enable_corridor_retry": true,
+    "enable_soft_curvature_retry": true,
+    "recovery_max_curvature": 1.2
+  },
+  "/local_planning": {
+    "enable_slow_curve_retry": true,
+    "slow_curve_max_curvature": 2.0,
+    "slow_curve_max_dkappa_ds": 8.0,
+    "slow_curve_speed_mps": 0.2,
+    "slow_curve_yaw_accel_radps2": 0.3,
+    "alignment_four_disks": true,
+    "alignment_high_cost_radius_m": 0.5,
+    "W_MAX": 0.3,
+    "use_frenet_lattice": true,
+    "enable_start_alignment": true,
+    "enable_start_turn_arc": false
+  },
+  "/path_follow": {
+    "enable_curve_command_limits": true,
+    "enable_terrain_speed_profile": true,
+    "Angular_max": 0.3,
+    "max_angular_acceleration": 0.3,
+    "max_deceleration": 0.4,
+    "RATE": 20.0,
+    "enable_start_alignment": true
+  },
+  "/grid_cost_map": {
+    "temporal_ground_window_sec": 15.0,
+    "temporal_hard_window_sec": 2.0,
+    "enable_temporal_obstacle_review": true,
+    "enable_dynamic_obstacle_memory": true
+  },
+  "isolated_check": {
+    "topic": "/local_planning/curve_profiled_path",
+    "endpoints": [
+      [
+        "local_planning"
+      ],
+      [
+        "w2_deployment_check",
+        "path_follow"
+      ]
+    ],
+    "empty_profiles": 3,
+    "stopped_commands": 5,
+    "brake_asserted": 5,
+    "recording_manifest": true
+  }
+}

@@ -1,0 +1,8 @@
+[INFO] [1796975239.433642759] [local_planning]: [LocalPlanning]: map_flag = 0, path_flag = 0, odom_flag = 0
+[INFO] [1796975240.433843279] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 0, odom_flag = 1
+[INFO] [1796975241.433873582] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 0, odom_flag = 1
+[WARN] [1796975241.633936552] [local_planning]: Start alignment withheld: stationary feedback, fresh localization or full sweep not verified
+[INFO] [1796975242.533691637] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[INFO] [1796975243.633864574] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 1, odom_flag = 1
+[WARN] [1796975243.733673183] [local_planning]: Start alignment withheld: stationary feedback, fresh localization or full sweep not verified
+[INFO] [1796975244.493562284] [rclcpp]: signal_handler(SIGINT/SIGTERM)

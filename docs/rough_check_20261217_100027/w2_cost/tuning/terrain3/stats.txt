@@ -1,0 +1,16 @@
+variant all west downhill uphill max_run released audit_static audit_pit old_hits
+B 49.24 96.68 100.0 73.31 11.66 0 0 0 0
+V2 43.2 93.36 100.0 59.81 9.44 0 0 0 0
+before_audit 40.66 83.52 100.0 40.03 7.44 330 14 18 0
+eligible seeds 273 actual seed 28 raised 16865
+no_follow 42.96 93.36 100.0 58.38 9.44 88 0 0 0
+eligible seeds 108 actual seed 8 raised 16865
+final 40.81 83.52 100.0 40.03 7.44 237 0 0 0
+eligible seeds 211 actual seed 23 raised 16865
+rough bins [1876 5501 1147 1163]
+seed along route m [2.72, 2.52, 0.6, 2.0, 0.72, 0.6]
+slope/rough [4.61820028 8.11350044 9.49763146] [0.02774208 0.03496662 0.05855865]
+seed along route m [8.46, 8.04, 3.4, 7.92, 1.0, 2.8]
+slope/rough [1.00027202 1.83352683 7.22003408] [0.02415034 0.03208518 0.06458454]
+seed along route m [3.96, 3.72, 2.02, 3.96, 0.2, 1.82]
+slope/rough [1.58515039 3.22976569 4.75723188] [0.01359795 0.0229301  0.04143138]

@@ -1,14 +1,39 @@
 #include "common/terrain_cost.hpp"
+#include "lattice_planner/terrain_speed.hpp"
 #include "lattice_planner/lattice_planner.h"
 
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <chrono>
 #include <deque>
 #include <limits>
 
+bool Lattice::SlowCurveMotionAllowed(double cap, bool continuing) const
+{
+    // Measurement hysteresis only. Published limits never include this allowance.
+    return !ins_gap_ && std::abs(state_now.u) <= cap + (continuing ? 0.005 : 1e-6) &&
+        std::abs(state_now.w) <= W_MAX + (continuing ? 0.010 : 1e-6);
+}
+
+double Lattice::SlowCurveStartK(bool continuing)
+{
+    if (std::abs(state_now.u) >= 0.05f)
+        return std::clamp(double(state_now.w) / state_now.u, -slow_curve_max_k_, slow_curve_max_k_);
+    if (continuing && !previous_terrain_path_.empty()) {
+        const int i = FindNearPoint(previous_terrain_path_, state_now);
+        if (i >= 0) {
+            const auto & p = previous_terrain_path_[i];
+            if (std::hypot(p.x-state_now.x, p.y-state_now.y) <= 0.25 &&
+                std::abs(std::remainder(p.phi-state_now.yaw, 2*M_PI)) <= 0.25 && std::isfinite(p.c))
+                return std::clamp(double(p.c), -slow_curve_max_k_, slow_curve_max_k_);
+        }
+    }
+    return 0.0;
+}
+
 Lattice::TerrainProfile Lattice::EvaluateTerrain(const std::vector<PathNode> & path, std::size_t first,
-                                                  bool include_profile) const
+                                                  bool include_profile, bool slow_curve, bool continuing) const
 {
     TerrainProfile invalid;
     invalid.cost = std::numeric_limits<double>::infinity();
@@ -94,6 +119,8 @@ Lattice::TerrainProfile Lattice::EvaluateTerrain(const std::vector<PathNode> & p
         if (!std::isfinite(signed_curvature)) return invalid;
         const double curvature = std::abs(signed_curvature);
         const double grip = 1.0 - terrain_speed_reduction_ * terrain;
+        const double terrain_cap = terrain_cruise_speed_ * terrain_speed::longitudinalFactor(
+            terrain, terrain_speed_reduction_, terrain_speed_concavity_);
         double roll = 0.0, uphill_pitch = 0.0, downhill_pitch = 0.0;
         double slope_cap = terrain_cruise_speed_, lateral_acc = terrain_max_lateral_acceleration_ * grip;
         if (use_normals) {
@@ -115,7 +142,7 @@ Lattice::TerrainProfile Lattice::EvaluateTerrain(const std::vector<PathNode> & p
                     terrain_cruise_speed_, terrain_unknown_speed_, terrain_max_lateral_acceleration_,
                     grip, slope_cap, lateral_acc))) return invalid;
         }
-        double limit = std::min({terrain_cruise_speed_ * grip, slope_cap,
+        double limit = std::min({terrain_cap, slope_cap,
             std::sqrt(lateral_acc / std::max(curvature, 1e-4))});
         if (analytic) limit = std::min(limit, double(W_MAX) / std::max(curvature, 1e-4));
         double unknown_factor = 0.0;
@@ -126,7 +153,7 @@ Lattice::TerrainProfile Lattice::EvaluateTerrain(const std::vector<PathNode> & p
                 unknown_factor = 1.0;
             } else {
                 const double alpha = unknown_ratio / terrain_unknown_fraction_threshold_;
-                const double blended = terrain_cruise_speed_ * grip * (1.0 - alpha) + terrain_unknown_speed_ * alpha;
+                const double blended = terrain_cap * (1.0 - alpha) + terrain_unknown_speed_ * alpha;
                 limit = std::min(limit, blended);
                 unknown_factor = alpha;
             }
@@ -151,9 +178,37 @@ Lattice::TerrainProfile Lattice::EvaluateTerrain(const std::vector<PathNode> & p
                            roll, uphill_pitch, downhill_pitch});
     }
     if (samples.size() < 2) return invalid;
+    double speed_cap = 0.0;
+    double accel_cap = std::numeric_limits<double>::infinity();
+    if (slow_curve) {
+        // Keep the full recovery at low speed, including the path beyond the
+        // preview horizon. Use physical arc length, not the Frenet station.
+        double peak = 0, derivative = 0;
+        for (std::size_t i = 0; i < path.size(); ++i) {
+            if (!std::isfinite(path[i].c)) return invalid;
+            peak = std::max(peak, std::abs(double(path[i].c)));
+            if (!i) continue;
+            const double ds = path[i].s - path[i-1].s;
+            if (!std::isfinite(ds) || ds <= 1e-6) return invalid;
+            derivative = std::max(derivative, std::abs(path[i].c - path[i-1].c) / ds);
+        }
+        if (peak > slow_curve_max_k_ + 1e-4 || derivative > slow_curve_max_dk_ + 1e-3) return invalid;
+        const auto limits = frenet_lattice::SlowCurveLimits(peak, derivative, slow_curve_speed_,
+                                                           W_MAX, slow_curve_yaw_accel_);
+        if (!(limits.speed > 0) || !SlowCurveMotionAllowed(limits.speed, continuing)) return invalid;
+        for (auto & sample : samples) sample.speed = std::min(sample.speed, limits.speed);
+        speed_cap = limits.speed;
+        accel_cap = std::min({limits.acceleration, terrain_acceleration_, terrain_deceleration_});
+    }
     const auto acceleration = [&](std::size_t i) {
-        return use_normals ? terrain_slope::effectiveAcceleration(terrain_acceleration_,
-            samples[i].uphill_pitch, terrain_slope_params_.climb_ref_mps2) : terrain_acceleration_;
+        return std::min(accel_cap, use_normals ? terrain_slope::effectiveAcceleration(terrain_acceleration_,
+            samples[i].uphill_pitch, terrain_slope_params_.climb_ref_mps2) : terrain_acceleration_);
+    };
+    const auto accelerated = [&](std::size_t i, double v, double ds) {
+        // A slow profile carries a ceiling. At station zero the tracker ramps
+        // from its last command even when measured speed remains zero.
+        if (slow_curve && i == 0) return samples.front().speed;
+        return std::sqrt(v*v + 2.0*acceleration(i)*ds);
     };
     const rclcpp::Time map_time(map_stamp_);
     const double map_age = map_time.nanoseconds() > 0 ?
@@ -169,7 +224,7 @@ Lattice::TerrainProfile Lattice::EvaluateTerrain(const std::vector<PathNode> & p
         for (std::size_t i = 0; i < samples.size(); ++i) {
             const double ds = i == 0 ? std::max(start_distance, env_speed / RATE) :
                 path[first + i].s - path[first + i - 1].s;
-            env_speed = std::min(samples[i].speed, std::sqrt(env_speed * env_speed + 2.0 * acceleration(i) * ds));
+            env_speed = std::min(samples[i].speed, accelerated(i, env_speed, ds));
             const double station = path[first + i].s;
             const double end_station = station + env_speed * total_delay;
             double limit = samples[i].speed;
@@ -194,23 +249,23 @@ Lattice::TerrainProfile Lattice::EvaluateTerrain(const std::vector<PathNode> & p
         }
         for (std::size_t i = 0; i < samples.size(); ++i) samples[i].speed = delayed_limits[i];
     }
-    // Use one prediction step for the initial acceleration envelope in Frenet mode,
-    // which includes the measured pose as a sample (unlike Track()).
+    // Ordinary Frenet paths retain their initial prediction step. For slow
+    // paths delay preview and backward braking can still reduce the first cap.
     const double start_distance = std::max(double(std::hypot(path[first].x, path[first].y)),
         UseFrenetTerrainMode() && !start_turn_active_ ? 0.10 : 0.0);
     double speed = std::max(0.0f, state_now.u);
     for (std::size_t i = 0; i < samples.size(); ++i) {
         const double ds = i == 0 ? std::max(start_distance, speed / RATE) :
             path[first + i].s - path[first + i - 1].s;
-        samples[i].speed = std::min(samples[i].speed, std::sqrt(speed * speed + 2.0 * acceleration(i) * ds));
+        samples[i].speed = std::min(samples[i].speed, accelerated(i, speed, ds));
         speed = samples[i].speed;
     }
     for (std::size_t i = samples.size() - 1; i > 0; --i) {
         const double ds = path[first + i].s - path[first + i - 1].s;
         speed = samples[i].speed;
-        const double deceleration = use_normals ? terrain_slope::effectiveDeceleration(terrain_deceleration_,
+        const double deceleration = std::min(accel_cap, use_normals ? terrain_slope::effectiveDeceleration(terrain_deceleration_,
             std::min(samples[i].downhill_pitch, samples[i - 1].downhill_pitch),
-            terrain_slope_params_.brake_ref_mps2) : terrain_deceleration_;
+            terrain_slope_params_.brake_ref_mps2) : terrain_deceleration_);
         samples[i - 1].speed = std::min(samples[i - 1].speed,
             std::sqrt(speed * speed + 2.0 * deceleration * ds));
     }
@@ -238,6 +293,10 @@ Lattice::TerrainProfile Lattice::EvaluateTerrain(const std::vector<PathNode> & p
     TerrainProfile profile;
     profile.speed = samples.front().speed;
     profile.cost = score;
+    if (slow_curve) {
+        profile.speed_cap = speed_cap;
+        profile.acceleration_cap = acceleration(0);
+    }
     if (include_profile) {
         profile.s.reserve(samples.size());
         profile.speeds.reserve(samples.size());
@@ -469,9 +528,9 @@ bool Lattice::SelectTerrainTrajectory()
     return true;
 }
 
-void Lattice::PublishSpeedLimitedPath()
+bool Lattice::PublishSpeedLimitedPath()
 {
-    if (!terrain_trajectory_pub_) return;
+    if (!terrain_trajectory_pub_) return !slow_curve_active_;
     common::msg::SpeedLimitedPath msg;
     msg.path = path_pdt_msg;
     msg.map_stamp = map_stamp_;
@@ -480,12 +539,17 @@ void Lattice::PublishSpeedLimitedPath()
     if (!msg.path.poses.empty()) {
         near = FindNearPoint(path_pdt, state_now);
         if (near >= 0 && static_cast<std::size_t>(near) + 1 < path_pdt_veh.size())
-            profile = EvaluateTerrain(path_pdt_veh, near, bool(terrain_profiled_trajectory_pub_));
-        if (profile.speed <= 0.0) msg.path.poses.clear();
+            profile = EvaluateTerrain(path_pdt_veh, near, bool(terrain_profiled_trajectory_pub_), slow_curve_active_, slow_curve_active_);
+        if (!(profile.speed > 0.0)) {
+            if (slow_curve_active_) return false;
+            msg.path.poses.clear();
+        }
     }
     msg.target_speed_mps = profile.speed;
-    terrain_trajectory_pub_->publish(msg);
-    if (!terrain_profiled_trajectory_pub_) return;
+    if (slow_curve_active_ && (!curve_trajectory_pub_ || !terrain_profiled_trajectory_pub_ ||
+        msg.path.poses.empty())) return false;
+    if (!slow_curve_active_) terrain_trajectory_pub_->publish(msg);
+    if (!terrain_profiled_trajectory_pub_) return true;
 
     common::msg::SpeedProfiledPath profiled;
     profiled.path = std::move(msg.path);
@@ -514,7 +578,32 @@ void Lattice::PublishSpeedLimitedPath()
             profiled.profile_curvatures.push_back(profile.curvatures[index] + t * (profile.curvatures[next] - profile.curvatures[index]));
         }
     }
-    terrain_profiled_trajectory_pub_->publish(profiled);
+    if (curve_trajectory_pub_) {
+        common::msg::CurveProfiledPath curve;
+        curve.slow_curve = slow_curve_active_;
+        if (slow_curve_active_) {
+            curve.speed_cap_mps = profile.speed_cap;
+            curve.acceleration_cap_mps2 = profile.acceleration_cap;
+            curve.yaw_rate_cap_radps = W_MAX;
+            curve.yaw_acceleration_cap_radps2 = slow_curve_yaw_accel_;
+            // Legacy command consumers cannot enforce this profile. Send a
+            // stamped stop on each old input, even on the first slow cycle.
+            msg.path.header = profiled.path.header;
+            msg.path.poses.clear();
+            msg.target_speed_mps = 0;
+            terrain_trajectory_pub_->publish(msg);
+            common::msg::SpeedProfiledPath stop;
+            stop.path.header = msg.path.header;
+            stop.map_stamp = msg.map_stamp;
+            terrain_profiled_trajectory_pub_->publish(stop);
+        }
+        curve.trajectory = std::move(profiled);
+        curve_trajectory_pub_->publish(curve);
+        if (!slow_curve_active_) terrain_profiled_trajectory_pub_->publish(curve.trajectory);
+    } else {
+        terrain_profiled_trajectory_pub_->publish(profiled);
+    }
+    return true;
 }
 
 frenet_lattice::EdgeEval Lattice::EvaluateFrenetEdgeQuick(
@@ -523,6 +612,9 @@ frenet_lattice::EdgeEval Lattice::EvaluateFrenetEdgeQuick(
     if (seg.size() < 2 || terrain_grid_.empty() || map_res <= 0) return {};
     const bool use_normals = enable_terrain_slope_constraints_ && has_terrain_normals_ &&
         std::abs((rclcpp::Time(map_stamp_) - rclcpp::Time(terrain_normal_stamp_)).seconds()) <= map_timeout_sec_;
+    const auto * nx = use_normals ? &terrain_normal_map_.get("terrain_normal_x") : nullptr;
+    const auto * ny = use_normals ? &terrain_normal_map_.get("terrain_normal_y") : nullptr;
+    const auto * nz = use_normals ? &terrain_normal_map_.get("terrain_normal_z") : nullptr;
     const double cyaw = std::cos(state_now.yaw), syaw = std::sin(state_now.yaw);
     const double radius_sq = OBS_DIS * OBS_DIS;
     const std::array<double, 3> offsets{-rear_collision_circle_spacing, 0.0, collision_circle_spacing};
@@ -565,9 +657,8 @@ frenet_lattice::EdgeEval Lattice::EvaluateFrenetEdgeQuick(
                 grid_map::Index index;
                 double r, t;
                 if (terrain_normal_map_.getIndex({cx, cy}, index) &&
-                    terrain_slope::computeDirectionalRollPitch(terrain_normal_map_.get("terrain_normal_x")(index(0), index(1)),
-                        terrain_normal_map_.get("terrain_normal_y")(index(0), index(1)),
-                        terrain_normal_map_.get("terrain_normal_z")(index(0), index(1)), yaw, r, t)) {
+                    terrain_slope::computeDirectionalRollPitch((*nx)(index(0), index(1)),
+                        (*ny)(index(0), index(1)), (*nz)(index(0), index(1)), yaw, r, t)) {
                     if (std::abs(r) > terrain_slope_params_.max_roll_rad ||
                         std::abs(t) > terrain_slope_params_.max_pitch_rad) return {};
                     roll = std::max(roll, std::abs(r));
@@ -579,9 +670,7 @@ frenet_lattice::EdgeEval Lattice::EvaluateFrenetEdgeQuick(
         const double ds = std::hypot(p.x - seg[i-1].x, p.y - seg[i-1].y);
         const double close = std::clamp(1.0 - clearance / terrain_clearance_margin_, 0.0, 1.0);
         const double risk = double(soft) / terrain_cost::soft_max;
-        const double v = std::min(terrain_cruise_speed_ * (1.0 - terrain_speed_reduction_ * risk),
-            double(W_MAX) / std::max(1e-4, std::abs(p.kappa)));
-        score += ds * (terrain_time_weight_ / std::max(v, 0.05) + terrain_risk_weight_ * risk +
+        score += ds * (terrain_risk_weight_ * risk +
             terrain_unknown_weight_ * (count ? double(unknown) / count : 1.0) +
             terrain_clearance_weight_ * close * close + terrain_curvature_weight_ * p.kappa * p.kappa +
             terrain_roll_weight_ * std::pow(roll / terrain_slope_params_.max_roll_rad, 2) +
@@ -590,8 +679,46 @@ frenet_lattice::EdgeEval Lattice::EvaluateFrenetEdgeQuick(
     return {std::isfinite(score), score};
 }
 
+void Lattice::FrenetWorldToVehicle(std::vector<PathNode> & world, std::vector<PathNode> & vehicle)
+{
+    PathWorld2Veh(world, vehicle);
+    for (std::size_t i=0; i<vehicle.size(); ++i) {
+        vehicle[i].s = world[i].s;
+        vehicle[i].phi = std::remainder(world[i].phi-state_now.yaw, 2*M_PI);
+    }
+}
+
+// After a failed refit, recheck the unconsumed path against the latest grid.
+// Keep the original stations in previous_terrain_path_ so the bound cannot roll.
+bool Lattice::TryContinueSlowCurve(double start_k)
+{
+    if (front_obstacle_rearm_after_.nanoseconds() != 0 || !SlowCurveMotionAllowed(slow_curve_speed_, true))
+        return false;
+    const int index = FindNearPoint(previous_terrain_path_, state_now);
+    if (index < 0) return false;
+    const auto & near = previous_terrain_path_[index];
+    const double remaining = previous_terrain_path_.back().s - near.s;
+    if (!(near.s <= 0.5 && remaining >= 0.5 && remaining <= terrain_prediction_length_ &&
+          std::hypot(near.x-state_now.x, near.y-state_now.y) <= 0.08 &&
+          std::abs(std::remainder(near.phi-state_now.yaw, 2*M_PI)) <= 0.10 &&
+          std::abs(near.c-start_k) <= 0.25)) return false;
+    std::vector<PathNode> tail(previous_terrain_path_.begin()+index, previous_terrain_path_.end());
+    for (auto & point : tail) point.s -= near.s;
+    if (!StartTurnSweepClear(tail, 0, true)) return false;
+    std::vector<PathNode> veh;
+    FrenetWorldToVehicle(tail, veh);
+    if (!(EvaluateTerrain(veh, 0, false, true, true).speed > 0.0)) return false;
+    path_pdt = std::move(tail);
+    path_pdt_veh = std::move(veh);
+    slow_curve_active_ = true;
+    return true;
+}
+
 bool Lattice::SelectFrenetTrajectory()
 {
+    const auto started = std::chrono::steady_clock::now();
+    const bool continuing = enable_slow_curve_retry_ && slow_curve_active_;
+    slow_curve_active_ = false;
     path_pdt.clear();
     path_pdt_veh.clear();
     selected_frenet_ref_.clear();
@@ -611,21 +738,24 @@ bool Lattice::SelectFrenetTrajectory()
     VehState stitch_pose;
     std::vector<PathNode> prefix;
     double stitched_k = 0;
-    const bool stitch = ComputeStitchPlan(stitch_pose, prefix, &stitched_k);
-    const double raw_k = std::abs(state_now.u) >= 0.20f ?
+    // Never promote a recovery prefix into a normal-speed candidate.
+    const bool stitch = !continuing && ComputeStitchPlan(stitch_pose, prefix, &stitched_k);
+    const double raw_k = continuing ? SlowCurveStartK(true) : std::abs(state_now.u) >= 0.20f ?
         std::clamp(double(state_now.w) / state_now.u, -0.8, 0.8) : 0.0;
     struct Choice {
         std::vector<PathNode> map, veh;
         double l1{}, l2{}, cost{std::numeric_limits<double>::infinity()};
     } best, prior;
     std::size_t geometry_rejected = 0, map_rejected = 0, final_rejected = 0;
-    const auto select = [&](const VehState & origin, double start_k, bool use_stitch) {
+    const auto select = [&](const VehState & origin, double start_k, bool use_stitch,
+                            const frenet_lattice::PlanConfig & cfg, bool slow) {
         frenet_lattice::RefPoint start;
         if (!ref.Project(origin.x, origin.y, start)) return;
         const double horizon = std::min(ref.length() - start.s, frenet_cfg_.layer2_length_m);
         const auto plan = frenet_lattice::PlanTwoLayer(ref, origin.x, origin.y, origin.yaw, start_k,
-            frenet_cfg_, [&](const auto & edge, double offset, bool second) {
-                if (reaches_goal && std::abs(edge.back().s - ref.length()) < 1e-6 && std::abs(offset) > 1e-6)
+            cfg, [&](const auto & edge, double offset, bool second) {
+                if (reaches_goal && std::abs(edge.back().s - ref.length()) < 1e-6 &&
+                    (std::abs(offset) > 1e-6 || (slow && std::abs(edge.back().l) > 0.01)))
                     return frenet_lattice::EdgeEval{};
                 return EvaluateFrenetEdgeQuick(edge, offset, second);
             }, have_terrain_offset_, prev_frenet_l1_, prev_frenet_l2_);
@@ -647,14 +777,9 @@ bool Lattice::SelectFrenetTrajectory()
             for (std::size_t i = 1; i < c.map.size(); ++i) {
                 c.map[i].s = c.map[i-1].s + std::hypot(c.map[i].x - c.map[i-1].x, c.map[i].y - c.map[i-1].y);
             }
-            if (!StartTurnSweepClear(c.map, 0)) { ++final_rejected; continue; }
-            PathWorld2Veh(c.map, c.veh);
-            for (std::size_t i = 0; i < c.veh.size(); ++i) {
-                c.veh[i].s = c.map[i].s;
-                c.veh[i].c = c.map[i].c;
-                c.veh[i].phi = std::remainder(c.map[i].phi - state_now.yaw, 2.0 * M_PI);
-            }
-            const auto profile = EvaluateTerrain(c.veh, 0);
+            if (!StartTurnSweepClear(c.map, 0, slow)) { ++final_rejected; continue; }
+            FrenetWorldToVehicle(c.map, c.veh);
+            const auto profile = EvaluateTerrain(c.veh, 0, false, slow, continuing);
             if (profile.speed <= 0.0) { ++final_rejected; continue; }
             c.l1 = cand.l1; c.l2 = cand.l2;
             const auto weighted = [&](double l1, double l2) {
@@ -662,8 +787,7 @@ bool Lattice::SelectFrenetTrajectory()
             };
             c.cost = profile.cost * horizon / std::max(0.1, std::min(terrain_prediction_length_, double(c.map.back().s))) +
                 terrain_offset_weight_ * weighted(c.l1, c.l2) + frenet_cfg_.dkappa_weight * cand.dkappa_integral;
-            if (have_terrain_offset_) c.cost += terrain_switch_weight_ *
-                weighted(c.l1 - prev_frenet_l1_, c.l2 - prev_frenet_l2_);
+            // terrain_switch_weight 仅用于旧生成器。Frenet 通过轨迹几何一致性和切换迟滞抑制抖动。
             if (terrain_consistency_weight_ > 0) c.cost += terrain_consistency_weight_ *
                 ComputePathDeviationL2(c.map, previous_terrain_path_);
             if (!std::isfinite(c.cost)) continue;
@@ -680,8 +804,26 @@ bool Lattice::SelectFrenetTrajectory()
             if (c.cost < best.cost) best = std::move(c);
         }
     };
-    if (stitch) select(stitch_pose, stitched_k, true);
-    if (best.map.empty()) select(state_now, raw_k, false);
+    if (stitch) select(stitch_pose, stitched_k, true, frenet_cfg_, false);
+    if (best.map.empty()) select(state_now, raw_k, false, frenet_cfg_, false);
+    if (best.map.empty() && enable_slow_curve_retry_ && SlowCurveMotionAllowed(slow_curve_speed_, continuing)) {
+        const double start_k = SlowCurveStartK(continuing);
+        auto recovery = frenet_cfg_;
+        recovery.max_curvature = slow_curve_max_k_;
+        recovery.max_dkappa_ds = slow_curve_max_dk_;
+        recovery.sample_ds_m = std::min(0.05, recovery.sample_ds_m);
+        select(state_now, start_k, false, recovery, true);
+        // A longer lateral transition can still hit a nearby obstacle.
+        // Try an earlier lateral target without shortening the final horizon.
+        if (best.map.empty() && recovery.layer1_length_m > 2.5 &&
+            std::chrono::duration<double>(std::chrono::steady_clock::now() - started).count() < 1.0/RATE) {
+            recovery.layer1_length_m = 2.5;
+            select(state_now, start_k, false, recovery, true);
+        }
+        if (continuing && best.map.empty() && TryContinueSlowCurve(start_k)) return true;
+        slow_curve_active_ = !best.map.empty();
+        RCLCPP_DEBUG(node_->get_logger(), "Slow curve retry selected=%d", int(slow_curve_active_));
+    }
     if (best.map.empty()) {
         previous_terrain_path_.clear();
         have_terrain_offset_ = false;

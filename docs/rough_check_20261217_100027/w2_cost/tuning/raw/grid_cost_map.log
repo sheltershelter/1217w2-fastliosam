@@ -1,0 +1,12 @@
+[INFO] [launch]: All log files can be found below /home/shelter/.ros/log/2026-12-17-15-10-30-516418-shelter-Legion-Y7000P-IAH7-4732
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [build_cost_map-1]: process started with pid [4850]
+[build_cost_map-1] [INFO] [1797491430.677003372] [grid_cost_map]: Startup gate=1 rear history review=1 (5 scans)
+[build_cost_map-1] [INFO] [1797491430.684068409] [grid_cost_map]: Scout legacy terrain filters active (elevation/slope/roughness/edges)
+[build_cost_map-1] [INFO] [1797491431.680492698] [grid_cost_map]: Automatic global clearance: removed 45967 overhead returns from 2336239 input points.
+[build_cost_map-1] [INFO] [1797491470.730633139] [grid_cost_map]: Global lethal component filter: demoted 5117 cells in 4154 sparse components (min_cells=3, min_elevated_pts=4)
+[build_cost_map-1] [INFO] [1797491472.195642038] [grid_cost_map]: Static obstacle candidates: raised 27 global grid cells to cost 70
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [build_cost_map-1]: sending signal 'SIGINT' to process[build_cost_map-1]
+[build_cost_map-1] [INFO] [1797491472.524498009] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [build_cost_map-1]: process has finished cleanly [pid 4850]

@@ -29,6 +29,9 @@
 #include <pcl/common/common.h>
 #include <pcl_conversions/pcl_conversions.h>
 #include "grid_cost_map/front_obstacle_layer.h"
+#include "grid_cost_map/obstacle_memory.h"
+#include "grid_cost_map/startup_history.h"
+#include "grid_cost_map/rear_history_review.h"
 
 using PointType = pcl::PointXYZI;
 
@@ -54,6 +57,14 @@ private:
     double terrain_height_dead_, terrain_height_lethal_;
     double terrain_prior_tf_wait_sec_;
     bool enable_temporal_ground_prior_;
+    bool enable_temporal_obstacle_review_;
+    bool enable_dynamic_obstacle_memory_;
+    bool gate_startup_history_{false};
+    bool enable_rear_history_review_{false};
+    temporal_obstacle::RearHistoryReview rear_review_;
+  temporal_obstacle::StartupHistory startup_history_;
+  std::map<temporal_obstacle::Cell, int64_t> startup_hard_;
+  temporal_obstacle::ObstacleMemory obstacle_memory_;
     double temporal_ground_window_sec_;
     int temporal_ground_cost_;
     double temporal_ground_max_age_sec_{0.50};
@@ -87,10 +98,11 @@ private:
     using CloudMessage = sensor_msgs::msg::PointCloud2;
     using CloudQueue = std::deque<CloudMessage::ConstSharedPtr>;
     void ProcessLocalScan(const CloudMessage & msg, const tf2::Transform * to_global,
-                          const CloudMessage * ground = nullptr, const CloudMessage * non_ground = nullptr);
+                          const CloudMessage * ground = nullptr, const CloudMessage * non_ground = nullptr,
+                          bool exact_pose = false);
     void UpdateTemporalGround(const rclcpp::Time & stamp, const tf2::Transform * pose,
                               const CloudMessage * ground, const CloudMessage * non_ground,
-                              std::vector<grid_map::Index> & front_obstacles);
+                              std::vector<grid_map::Index> & front_obstacles, bool exact_pose);
     static CloudMessage::ConstSharedPtr ScanAt(const CloudQueue & queue, const rclcpp::Time & stamp);
     rclcpp::CallbackGroup::SharedPtr scan_input_group_;
     std::mutex scan_queue_mutex_;
@@ -99,8 +111,6 @@ private:
     struct TemporalEvidence {
         int64_t first_ground = 0;
         int64_t last_ground = 0;
-        int64_t blocked = 0;
-        int64_t hard = 0;
         double mean_z = 0.0;
         double var_z = 0.0;
         int ground_obs_count = 0;

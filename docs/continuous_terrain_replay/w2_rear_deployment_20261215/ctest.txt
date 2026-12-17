@@ -1,0 +1,18 @@
+Internal ctest changing into directory: /tmp/w2_deploy_rear_1215/build
+Test project /tmp/w2_deploy_rear_1215/build
+    Start 1: rear_history
+1/6 Test #1: rear_history .....................   Passed    0.00 sec
+    Start 2: startup_history
+2/6 Test #2: startup_history ..................   Passed    0.00 sec
+    Start 3: obstacle_memory
+3/6 Test #3: obstacle_memory ..................   Passed    0.00 sec
+    Start 4: temporal_obstacle_review
+4/6 Test #4: temporal_obstacle_review .........   Passed    0.00 sec
+    Start 5: front_obstacle_layer
+5/6 Test #5: front_obstacle_layer .............   Passed    0.00 sec
+    Start 6: local_terrain_geometry
+6/6 Test #6: local_terrain_geometry ...........   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 6
+
+Total Test time (real) =   0.01 sec

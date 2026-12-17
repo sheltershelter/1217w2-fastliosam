@@ -1,0 +1,15 @@
+from data import *
+from scipy.spatial.transform import Slerp
+tr=np.loadtxt(src+'/trajectory_map.csv',delimiter=',',skiprows=1)
+stamp=tr[:,0]; keytime=np.clip(t[:,0],stamp[0],stamp[-1])
+def interp(time,t0,rows):return np.stack([np.interp(time,t0,v) for v in rows.T],1)
+pos=tr[:,1:4];rot=Rotation.from_quat(tr[:,4:])
+raw=interp(keytime,stamp,pos)
+cor=Rotation.from_euler('xyz',t[:,4:])*Slerp(stamp,rot)(keytime).inv()
+print('keyframes',len(t),'xyz error before',np.percentile(np.linalg.norm(raw-t[:,1:4],axis=1),[50,95,100]))
+print('rotation correction degrees',np.percentile(np.degrees(cor.magnitude()),[50,95,100]))
+cr=Slerp(keytime,cor)(np.clip(stamp,*keytime[[0,-1]]))
+tr[:,1:4]=interp(stamp,keytime,t[:,1:4])+cr.apply(pos-interp(stamp,keytime,raw))
+tr[:,4:]=(cr*rot).as_quat()
+print('error after',np.percentile(np.linalg.norm(interp(keytime,stamp,tr[:,1:4])-t[:,1:4],axis=1),[50,95,100]))
+np.save('corrected.npy',tr)

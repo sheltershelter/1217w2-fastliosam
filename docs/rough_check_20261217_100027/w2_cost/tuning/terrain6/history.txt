@@ -1,0 +1,7 @@
+source decisions [3725, 211, 11, 807] overlap 0
+1 hard_to_soft 3803 soft_lower 0 soft_to_hard 0 known_to_unknown 0 unknown_to_known 0
+2 hard_to_soft 5599 soft_lower 332 soft_to_hard 900 known_to_unknown 0 unknown_to_known 0
+3 hard_to_soft 237 soft_lower 0 soft_to_hard 0 known_to_unknown 0 unknown_to_known 0
+4 hard_to_soft 40 soft_lower 0 soft_to_hard 0 known_to_unknown 0 unknown_to_known 0
+5 hard_to_soft 2909 soft_lower 0 soft_to_hard 0 known_to_unknown 0 unknown_to_known 0
+6 hard_to_soft 21664 soft_lower 55037 soft_to_hard 383 known_to_unknown 100599 unknown_to_known 9690

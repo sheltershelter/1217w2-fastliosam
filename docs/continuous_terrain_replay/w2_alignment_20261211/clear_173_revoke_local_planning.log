@@ -1,0 +1,7 @@
+[INFO] [1796975234.172934335] [local_planning]: [LocalPlanning]: map_flag = 0, path_flag = 0, odom_flag = 0
+[INFO] [1796975235.173186083] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 0, odom_flag = 1
+[INFO] [1796975236.173207647] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 0, odom_flag = 1
+[INFO] [1796975236.473146345] [local_planning]: Start alignment authorized with zero linear speed
+[INFO] [1796975237.173239852] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 0, odom_flag = 1
+[INFO] [1796975238.273028138] [local_planning]: [LocalPlanning]: map_flag = 1, path_flag = 0, odom_flag = 1
+[INFO] [1796975239.243962738] [rclcpp]: signal_handler(SIGINT/SIGTERM)

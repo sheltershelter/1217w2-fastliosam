@@ -18,6 +18,8 @@
     terrain_step_ramp_allowance_deg: 12.0
     terrain_single_point_cost: 15
     terrain_single_point_min_neighbors: 3
+    enable_temporal_obstacle_review: true
+    enable_dynamic_obstacle_memory: true
     enable_temporal_ground_prior: true  # V2：仅在有地面证据时补证。
     temporal_ground_kalman_fusion: true
     temporal_ground_std_dead_m: 0.025
@@ -131,6 +133,10 @@
 /global_planning:
   ros__parameters:
     enable_continuous_terrain: true
+    # W2 方案一。优先满足常规曲率，备选路径仍须通过净空检查。
+    enable_corridor_retry: true
+    enable_soft_curvature_retry: true
+    recovery_max_curvature: 1.2
     input_map_topic: /grid_cost_map/global_occupancy_grid_map
     input_goal_topic: /move_base_simple/goal
     output_processed_map_topic: processed_map
@@ -192,6 +198,12 @@
     TSHAstar/sample/path_qp/CENTER_OBS_COEFFICIENT: 10.0
 /local_planning:
   ros__parameters:
+    # W2 方案二。与 /path_follow 的 enable_curve_command_limits 配套启停。
+    enable_slow_curve_retry: true
+    slow_curve_max_curvature: 2.0
+    slow_curve_max_dkappa_ds: 8.0
+    slow_curve_speed_mps: 0.20
+    slow_curve_yaw_accel_radps2: 0.30
     # P1: continuous-terrain trial only. Set false to select the W2 v4 generator.
     use_frenet_lattice: true
     frenet_layer1_length_m: 4.0
@@ -210,6 +222,7 @@
     terrain_slope_brake_ref_mps2: 2.0
     terrain_slope_climb_ref_mps2: 3.0
     terrain_cruise_speed_mps: 0.8
+    terrain_speed_concavity: -0.25  # 仅纵向限速，[-1, 1] 内负值为凸，0 为线性，正值为凹。
     terrain_unknown_speed_mps: 0.30
     terrain_prediction_length_m: 10.0
     terrain_reaction_time_sec: 0.42  # 实际预瞄另外叠加 map_age，约 0.16 s；偏早再单独标定。
@@ -221,7 +234,16 @@
     terrain_curvature_weight: 0.25
     terrain_optimal_speed_allocation: false
     terrain_consistency_weight: 0.35
-    terrain_switch_hysteresis: 0.08
+    terrain_switch_hysteresis: 0.12
+    enable_start_alignment: true
+    alignment_max_map_age_sec: 0.50
+    alignment_max_ndt_age_sec: 0.50
+    alignment_recovery: true
+    alignment_four_disks: true  # 4 × 0.30 m，沿偏移方向补查车身覆盖。
+    alignment_allow_partial_unknown: true  # 原地对准允许部分未知，每个圆仍需已知低代价格。
+    alignment_skip_unknown_ratio: true  # 仅取消 20% 占比检查。设为 false 恢复原比例限制。
+    alignment_max_drift_m: 0.50  # 相对起转点的总偏移上限，与跟踪器一致。
+    alignment_high_cost_radius_m: 0.50  # 只调整起步转正的高代价检查，四圆扫掠范围不裁剪。
     enable_trajectory_stitching: true
     terrain_publish_speed_profile: true
     terrain_acceleration_mps2: 0.5
@@ -248,15 +270,23 @@
     odom_timeout_sec: 0.5
     map_timeout_sec: 0.5
     tf_timeout_sec: 1.5
-    fallback_ndt_timeout_sec: 0.55
+    fallback_ndt_timeout_sec: 0.65
     fallback_map_timeout_sec: 0.50
     use_footprint_pass_corridor: true  # 只收窄侧后软限速，不改急停扫掠。
     pass_corridor_side_margin_m: 0.30
 /path_follow:
   ros__parameters:
+    enable_curve_command_limits: true
     enable_terrain_trajectory: true
     enable_terrain_speed_profile: true
     terrain_map_timeout_sec: 0.5
+    obstacle_speed_release_map_age_sec: 0.50
+    enable_start_alignment: true
+    alignment_max_drift_m: 0.50
+    # 仅跟踪器执行已授权的起步旋转时使用。规划器签发许可仍检查轮速和地图时效。
+    alignment_wheel_feedback: true
+    alignment_max_map_age_sec: 0.50
+    alignment_max_ndt_age_sec: 0.50
     terrain_decel_limit_mps2: 1.2
     enable_curve_speed_preview: true
     Angular_max: 0.3

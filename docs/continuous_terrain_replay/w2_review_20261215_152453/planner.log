@@ -1,0 +1,51 @@
+[INFO] [1797319466.993614818] [local_planning]: Start alignment: four 0.30 m disks, high-cost radius 0.500 m, drift limit 0.500 m, allow_partial_unknown=1 skip_unknown_ratio=1
+[WARN] [1797319534.394832370] [local_planning]: Frenet rejected: geometry=2 map=32 final=0 stitched=1
+[WARN] [1797319535.395613764] [local_planning]: Frenet rejected: geometry=6 map=45 final=0 stitched=0
+[WARN] [1797319544.794824180] [local_planning]: Frenet rejected: geometry=4 map=30 final=0 stitched=1
+[WARN] [1797319545.794929499] [local_planning]: Frenet rejected: geometry=9 map=42 final=0 stitched=0
+[INFO] [1797319653.022419376] [local_planning]: Start alignment authorized with zero linear speed
+[INFO] [1797319657.859436518] [local_planning]: Start alignment finished; replanning from the current pose
+[WARN] [1797319667.576377577] [local_planning]: INS heading became invalid; checking short-gap navigation inputs
+[INFO] [1797319706.577324971] [local_planning]: Start alignment authorized with zero linear speed
+[INFO] [1797319726.176961666] [local_planning]: Start alignment finished; replanning from the current pose
+[INFO] [1797319770.576992310] [local_planning]: Start alignment authorized with zero linear speed
+[INFO] [1797319788.376968146] [local_planning]: Start alignment finished; replanning from the current pose
+[WARN] [1797319797.576369640] [local_planning]: INS heading became invalid; checking short-gap navigation inputs
+[WARN] [1797319809.376379198] [local_planning]: INS heading became invalid; checking short-gap navigation inputs
+[INFO] [1797319832.376965297] [local_planning]: Start alignment authorized with zero linear speed
+[INFO] [1797319843.976879646] [local_planning]: Start alignment finished; replanning from the current pose
+[WARN] [1797319849.077185197] [local_planning]: Frenet rejected: geometry=12 map=22 final=0 stitched=1
+[WARN] [1797319905.977790418] [local_planning]: Frenet rejected: geometry=6 map=28 final=0 stitched=1
+[WARN] [1797319906.978694872] [local_planning]: Frenet rejected: geometry=11 map=40 final=0 stitched=0
+[WARN] [1797319941.377264172] [local_planning]: Frenet rejected: geometry=5 map=46 final=0 stitched=0
+[INFO] [1797319944.577643891] [local_planning]: Start alignment authorized with zero linear speed
+[WARN] [1797319944.676774038] [local_planning]: Start alignment aborted: inputs, drift=0.0000 m limit=0.500 m; check clearance and localization before new goal
+[INFO] [1797319970.876990899] [local_planning]: Start alignment authorized with zero linear speed
+[WARN] [1797319983.676467766] [local_planning]: Start alignment aborted: inputs, drift=0.0614 m limit=0.500 m; check clearance and localization before new goal
+[INFO] [1797320016.277236977] [local_planning]: Start alignment authorized with zero linear speed
+[INFO] [1797320019.876616477] [local_planning]: Start alignment finished; replanning from the current pose
+[WARN] [1797320060.976997054] [local_planning]: Frenet rejected: geometry=5 map=46 final=0 stitched=0
+[WARN] [1797320062.077100410] [local_planning]: Frenet rejected: geometry=5 map=46 final=0 stitched=0
+[INFO] [1797319514.166179245] [global_planning]: Replanned the current goal around confirmed local obstacles
+[INFO] [1797319559.315088158] [global_planning]: Old corridor unsafe or unverified; stopped route before immediate replan
+[INFO] [1797319559.369988276] [global_planning]: Replanned the current goal around confirmed local obstacles
+[INFO] [1797319559.631280450] [global_planning]: Old corridor unsafe or unverified; stopped route before immediate replan
+[INFO] [1797319559.685122164] [global_planning]: Replanned the current goal around confirmed local obstacles
+[INFO] [1797319560.104780924] [global_planning]: Old corridor unsafe or unverified; stopped route before immediate replan
+[INFO] [1797319560.162415839] [global_planning]: Replanned the current goal around confirmed local obstacles
+[INFO] [1797319560.816526247] [global_planning]: Old corridor unsafe or unverified; stopped route before immediate replan
+[WARN] [1797319560.876211057] [global_planning]: Rejected global route entering confirmed obstacle clearance
+[WARN] [1797319561.396403246] [global_planning]: Rejected global route entering confirmed obstacle clearance
+[INFO] [1797319604.480071845] [global_planning]: Old corridor unsafe or unverified; stopped route before immediate replan
+[WARN] [1797319604.508985659] [global_planning]: Rejected global route entering confirmed obstacle clearance
+[INFO] [1797319605.294048580] [global_planning]: Replanned the current goal around confirmed local obstacles
+[INFO] [1797319606.399061203] [global_planning]: Old corridor unsafe or unverified; stopped route before immediate replan
+[INFO] [1797319606.429650275] [global_planning]: Replanned the current goal around confirmed local obstacles
+[INFO] [1797320066.975457637] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1797319466.961391337] [grid_cost_map]: Startup gate=1 rear history review=1 (5 scans)
+[INFO] [1797319944.779284661] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=101.8 tf_fallback=1
+[INFO] [1797319945.874057107] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=100.2 tf_fallback=1
+[INFO] [1797319984.984031629] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=104.5 tf_fallback=1
+[INFO] [1797319985.984563006] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=100.3 tf_fallback=1
+[INFO] [1797319989.168241215] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=106.4 tf_fallback=1
+[INFO] [1797319990.184260163] [grid_cost_map]: Terrain prior TF: has_pose=1 wait_ms=104.9 tf_fallback=1

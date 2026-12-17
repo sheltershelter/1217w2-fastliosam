@@ -1,0 +1,11 @@
+--- /home/shelter/ros2_ws/src/common/config/scout_mini_continuous_trial.yaml	2026-12-15 23:53:04.551368865 +0800
++++ /home/shelter/.cache/scout-continuous-w2/install/common/share/common/config/scout_mini_continuous_trial.yaml	2026-12-16 00:02:17.325677557 +0800
+@@ -20,6 +20,8 @@
+     terrain_single_point_min_neighbors: 3
+     enable_temporal_obstacle_review: true
+     enable_dynamic_obstacle_memory: true
++    gate_startup_history: true
++    enable_rear_history_review: true  # W2 Fairy only, five qualifying scans, adjacent priors only.
+     enable_temporal_ground_prior: true  # V2：仅在有地面证据时补证。
+     temporal_ground_kalman_fusion: true
+     temporal_ground_std_dead_m: 0.025

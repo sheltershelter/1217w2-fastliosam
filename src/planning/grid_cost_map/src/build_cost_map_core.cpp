@@ -90,6 +90,23 @@ BuildCostMap::BuildCostMap(const rclcpp::Node::SharedPtr & node, bool & success)
     throw std::runtime_error("terrain_prior_tf_wait_sec must be in [0, 0.10]");
   enable_temporal_ground_prior_ =
       parameter_policy::startup<bool>(node_, "enable_temporal_ground_prior", false);
+  enable_temporal_obstacle_review_ =
+      parameter_policy::startup<bool>(node_, "enable_temporal_obstacle_review", false);
+  if (enable_temporal_obstacle_review_ && !enable_temporal_ground_prior_)
+    throw std::runtime_error("Temporal obstacle review requires temporal ground prior");
+  enable_dynamic_obstacle_memory_ =
+      parameter_policy::startup<bool>(node_, "enable_dynamic_obstacle_memory", false);
+  if (enable_dynamic_obstacle_memory_ && !enable_temporal_obstacle_review_)
+    throw std::runtime_error("Dynamic obstacle memory requires temporal obstacle review");
+  gate_startup_history_ = parameter_policy::startup<bool>(node_, "gate_startup_history", false);
+  if (gate_startup_history_ && !enable_dynamic_obstacle_memory_)
+    throw std::runtime_error("gate_startup_history requires dynamic obstacle memory");
+  enable_rear_history_review_ = parameter_policy::startup<bool>(node_, "enable_rear_history_review", false);
+  if (enable_rear_history_review_ && (!gate_startup_history_ || !reliable_scan_input ||
+      local_map_res_ != .30 || local_ground_z_ != -.1225))
+    throw std::runtime_error("Rear history review requires gated W2 geometry and reliable scans");
+  RCLCPP_INFO(node_->get_logger(), "Startup gate=%d rear history review=%d (5 scans)",
+      int(gate_startup_history_), int(enable_rear_history_review_));
   temporal_ground_window_sec_ =
       parameter_policy::startup<double>(node_, "temporal_ground_window_sec", 8.0);
   temporal_ground_cost_ = parameter_policy::startup<int>(node_, "temporal_ground_cost", 20);
@@ -338,6 +355,10 @@ void BuildCostMap::GlobalLaserCloudCallback(const sensor_msgs::msg::PointCloud2:
     front_ground_.clear();
     // A replacement global map can change the meaning of the map frame.
     temporal_cells_.clear();
+    obstacle_memory_.clear();
+    rear_review_.clear();
+    startup_history_ = {};
+    startup_hard_.clear();
     last_temporal_scan_ = 0;
     pending_local_scans_.clear();
     temporal_ground_scans_.clear();
@@ -838,7 +859,7 @@ void BuildCostMap::DrainLocalScans()
 {
   CloudMessage::ConstSharedPtr combined, ground, non_ground;
   tf2::Transform to_global;
-  bool has_pose = false;
+  bool has_pose = false, tf_fallback = false;
   {
     std::lock_guard<std::mutex> lock(scan_queue_mutex_);
     if (pending_local_scans_.empty()) return;
@@ -859,7 +880,6 @@ void BuildCostMap::DrainLocalScans()
     const bool missing_inputs = !has_pose || (enable_temporal_ground_prior_ && (!ground || !non_ground));
     if (missing_inputs && stamp.nanoseconds() > 0 &&
         waited.count() < terrain_prior_tf_wait_sec_) return;
-    bool tf_fallback = false;
     if (!has_pose && stamp.nanoseconds() > 0 && waited.count() >= terrain_prior_tf_wait_sec_ &&
         terrain_prior_tf_max_staleness_sec_ > 0.0) {
       try {
@@ -880,11 +900,13 @@ void BuildCostMap::DrainLocalScans()
     combined = scan.message;
     pending_local_scans_.pop_front();
   }
-  ProcessLocalScan(*combined, has_pose ? &to_global : nullptr, ground.get(), non_ground.get());
+  ProcessLocalScan(*combined, has_pose ? &to_global : nullptr, ground.get(), non_ground.get(),
+                   has_pose && !tf_fallback);
 }
 
 void BuildCostMap::ProcessLocalScan(const CloudMessage & msg, const tf2::Transform * to_global,
-                                   const CloudMessage * ground, const CloudMessage * non_ground)
+                                   const CloudMessage * ground, const CloudMessage * non_ground,
+                                   bool exact_pose)
 {
   auto raw=std::make_shared<pcl::PointCloud<PointType>>(); pcl::fromROSMsg(msg,*raw);
   pcl::PointCloud<PointType> cloud;
@@ -907,7 +929,7 @@ void BuildCostMap::ProcessLocalScan(const CloudMessage & msg, const tf2::Transfo
   auto front_obstacle_cells = front_ground_sub_ ? FindFrontObstacleCells(cloud, stamp)
                                                : std::vector<grid_map::Index>{};
   if (enable_temporal_ground_prior_)
-    UpdateTemporalGround(stamp, to_global, ground, non_ground, front_obstacle_cells);
+    UpdateTemporalGround(stamp, to_global, ground, non_ground, front_obstacle_cells, exact_pose);
   publishGrid(local_map_, "traversability", local_inflation_radius_, stamp, false,
               nullptr, front_obstacle_cells);
 }

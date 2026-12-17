@@ -1,0 +1,7 @@
+ground cells 79239 abs median and p95 m [0.00696516 0.02863535]
+start,end clearance [0.56568542 0.        ]
+s 351.18999999999994 356.74999999999994 [-30.33 -14.55] pos,neg,slope,source False False 4.0 False
+s 402.2099999999999 404.0499999999999 [-1.08  7.94] pos,neg,slope,source True True 64.5 True
+s 270.24999999999994 271.44999999999993 [ 44.19 -20.72] pos,neg,slope,source False False 2.1 False
+s 357.36999999999995 358.4299999999999 [-30.89 -10.69] pos,neg,slope,source False False 9.4 False
+s 285.1499999999999 285.54999999999995 [ 29.79 -20.54] pos,neg,slope,source False False 5.3 False

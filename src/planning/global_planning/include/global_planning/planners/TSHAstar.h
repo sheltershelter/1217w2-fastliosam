@@ -1,5 +1,6 @@
 #pragma once
 #include <queue>
+#include <chrono>
 #include <unordered_map>
 #include <algorithm>
 
@@ -143,6 +144,9 @@ public:
         struct 
         {
             bool continuous_terrain = false;
+            bool retry_corridors = false;
+            bool soft_curvature = false;
+            double recovery_max_curvature = 1.2;
             size_t KERNEL_SIZE = 15;                // 地图膨胀kernel的大小，需要为奇数
             double EXPANDED_K = 1.3;                // 地图膨胀时，膨胀系数
             uint16_t EXPANDED_MIN_THRESHOLD = 0;    // 原始地图栅格代价值大于等于(>=)该值的栅格，才进行膨胀
@@ -150,7 +154,8 @@ public:
             uint16_t COST_THRESHOLD = 10;           // 膨胀地图中栅格代价值大于等于(>=)该值的栅格，会被视为有代价值的栅格，否则代价值为0
             uint16_t OBSTACLE_THRESHOLD = 100;      // 膨胀地图中栅格代价值大于等于(>=)该值的栅格，会被视为障碍物，搜索过程中将直接跳过该栅格
 
-            REGISTER_STRUCT(REGISTER_MEMBER(continuous_terrain),
+            REGISTER_STRUCT(REGISTER_MEMBER(continuous_terrain), REGISTER_MEMBER(retry_corridors),
+                            REGISTER_MEMBER(soft_curvature), REGISTER_MEMBER(recovery_max_curvature),
                             REGISTER_MEMBER(KERNEL_SIZE),
                             REGISTER_MEMBER(EXPANDED_K),
                             REGISTER_MEMBER(EXPANDED_MIN_THRESHOLD),
@@ -554,6 +559,9 @@ public:
     /// @return 地图设置是否成功
     bool setMap(const cv::Mat & map) override;
     bool setMap(const cv::Mat & map, const cv::Mat & clearance_costs);
+    // Empty on success. Uses the same grid and clearance as start/goal admission.
+    static bool validCurvature(const std::vector<cv::Point2d> & points, double limit);
+    std::string rejectionReason(double x, double y) const;
     /// @brief 设置规划路径的起点。以真实地图坐标形式，而非行列形式。
     /// @param x 真实地图坐标系的x值
     /// @param y 真实地图坐标系的y值
@@ -595,6 +603,14 @@ public:
     void showAllInfo(const bool save = false, const std::string & save_dir_path = "") const override { helper_.showAllInfo(save, save_dir_path); }
 
 private:
+    struct Corridor {
+        double clearance_weight;
+        double buffer_cells;
+        bool soft = false;
+    };
+    bool planCorridor(const Corridor & corridor, std::chrono::steady_clock::time_point deadline,
+                      std::vector<cv::Point2d> & path,
+                      std::vector<std::vector<cv::Point2d>> & auxiliary_info, bool & retryable);
     TSHAstarParams params_;         // 规划器参数
     TSHAstarHelper helper_;         // 规划器辅助
 
@@ -637,7 +653,7 @@ private:
     /// @brief 通过代价地图计算得到的原始路径，未经过去除冗余点、平滑操作
     /// @param raw_nodes 输出规划的原始结果
     /// @return 规划是否成功。如果起点和终点不可达则规划失败
-    bool generateRawNodes(std::vector<SearchNode *> & raw_nodes);
+    bool generateRawNodes(std::vector<SearchNode *> & raw_nodes, double clearance_weight);
     /// @brief 将节点Node数据类型转换成便于后续计算的Point数据类型，并将当前地图中的参数全部初始化
     /// @param nodes 输入的待转换节点
     /// @param path 输出的路径
@@ -666,14 +682,14 @@ private:
     /// @param reference_path 撒点参考的参考线
     /// @return 是否成功
     bool findPathTunnel(const Path::ReferencePath::Ptr & reference_path, std::vector<std::pair<double, double>> & tunnel_bounds,
-                        std::vector<double> & sample_s);
+                        std::vector<double> & sample_s, double buffer_cells);
     /// @brief 使用加加速度平滑，完成路径平滑优化
     /// @param reference_path 参考线
     /// @param bounds 路径下边界和上边界
     /// @param optimized_path 优化后的路径点
     /// @return 是否优化成功
     bool optimizePiecewiseJerkPath(const Path::ReferencePath::Ptr & reference_path, const std::vector<std::pair<double, double>> & bounds,
-                                  const std::vector<double> & sample_s, std::vector<cv::Point2d> & optimized_path);
+                                  const std::vector<double> & sample_s, std::vector<cv::Point2d> & optimized_path, bool & retryable, double time_limit_sec, bool soft);
 };
 
 using NeighborType = TSHAstar::NeighborType;

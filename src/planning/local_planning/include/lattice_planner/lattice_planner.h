@@ -6,7 +6,9 @@
 #include "common/msg/navigation_fallback.hpp"
 #include "common/msg/speed_limited_path.hpp"
 #include "common/msg/speed_profiled_path.hpp"
+#include "common/msg/curve_profiled_path.hpp"
 #include "lattice_planner/terrain_slope.hpp"
+#include "lattice_planner/scout_hardware.hpp"
 #include "lattice_planner/frenet_lattice.hpp"
 #include <chrono>
 #include <deque>
@@ -67,6 +69,8 @@ public:
 
     float RATE;
     bool LatticeFlag();
+    bool InputsStillFresh() const;
+    bool HandleStartAlignment();
     bool UseFrenetTerrainMode() const { return enable_terrain_trajectory_ && use_frenet_lattice_; }
     void BeginCycle() {input_timing_->begin_cycle();}
     void CallbacksFinished() {input_timing_->callbacks_finished();}
@@ -103,7 +107,28 @@ public:
     void GenPathMsg();
 
 private:
+    friend struct CurveReplay;  // offline, independent-scan comparison
     bool SelectStartTurn();
+    bool StartAlignmentSweepClear(bool * missing_coverage = nullptr) const;
+    bool AlignmentStopped();
+    bool alignment_recovery_{false}, alignment_paused_{false};
+    double alignment_map_age_{.35}, alignment_ndt_age_{.35};
+    unsigned alignment_retries_{0}, alignment_clear_frames_{0};
+    int64_t alignment_first_clear_{0};
+    std::chrono::steady_clock::time_point alignment_last_good_;
+    int64_t alignment_last_clear_{0}, alignment_pause_stamp_{0};
+    std::chrono::steady_clock::time_point alignment_pause_time_;
+    std::deque<geometry_msgs::msg::PoseStamped> alignment_stationary_;
+    bool enable_start_alignment_{false};
+    bool alignment_four_disks_{false};
+    bool alignment_allow_partial_unknown_{false};
+    bool alignment_skip_unknown_ratio_{false};
+    double alignment_max_drift_m_{0.05};
+    double alignment_high_cost_radius_m_{0.0};
+    enum class AlignmentState { Idle, Turning, Settling, Done, Aborted };
+    AlignmentState alignment_state_{AlignmentState::Idle};
+    geometry_msgs::msg::PoseStamped alignment_target_;
+    std::chrono::steady_clock::time_point alignment_started_, alignment_settling_;
     bool KeepStartTurn();
     bool StartTurnSweepClear(
         const std::vector<PathNode> & path, std::size_t first,
@@ -111,11 +136,17 @@ private:
     bool FootprintBlocked(float x, float y, float yaw) const;
     struct TerrainProfile {
         double speed{0.0};
+        double speed_cap{}, acceleration_cap{};
         double cost{0.0};
         std::vector<float> s, speeds, curvatures;
     };
     TerrainProfile EvaluateTerrain(const std::vector<PathNode> & path, std::size_t first,
-                                   bool include_profile = false) const;
+                                   bool include_profile = false, bool slow_curve = false,
+                                   bool continuing = false) const;
+    bool SlowCurveMotionAllowed(double speed_cap, bool continuing) const;
+    double SlowCurveStartK(bool continuing);
+    bool TryContinueSlowCurve(double start_k);
+    void FrenetWorldToVehicle(std::vector<PathNode> & world, std::vector<PathNode> & vehicle);
     bool ComputeStitchPlan(VehState & plan_start, std::vector<PathNode> & prefix,
                            double * stitch_kappa = nullptr) const;
     std::vector<PathNode> previous_terrain_path_;
@@ -136,14 +167,18 @@ private:
         const std::vector<frenet_lattice::CartesianPoint> & seg, double target_l, bool is_layer2) const;
     bool use_frenet_lattice_{false};
     frenet_lattice::PlanConfig frenet_cfg_;
+    bool enable_slow_curve_retry_{false}, slow_curve_active_{false};
+    double slow_curve_max_k_{}, slow_curve_max_dk_{}, slow_curve_speed_{}, slow_curve_yaw_accel_{};
     double prev_frenet_l1_{0.0}, prev_frenet_l2_{0.0};
     std::vector<PathNode> selected_frenet_ref_;
-    void PublishSpeedLimitedPath();
+    bool PublishSpeedLimitedPath();
+    rclcpp::Publisher<common::msg::CurveProfiledPath>::SharedPtr curve_trajectory_pub_;
     bool enable_terrain_trajectory_{false};
     double terrain_cruise_speed_, terrain_unknown_speed_;
     double terrain_unknown_fraction_threshold_{0.25};
     double terrain_acceleration_, terrain_deceleration_, terrain_max_lateral_acceleration_;
     double terrain_prediction_length_, terrain_reaction_time_;
+    double terrain_speed_concavity_{0.0};
     double terrain_speed_reduction_, terrain_offset_weight_, terrain_time_weight_;
     double terrain_risk_weight_, terrain_unknown_weight_, terrain_switch_weight_;
     bool have_terrain_offset_{false};
@@ -202,6 +237,8 @@ private:
     void LocalMapCallback(const nav_msgs::msg::OccupancyGrid::ConstSharedPtr msg);
     bool map_flag;
     std::vector<std::pair<double, double>> front_occupied_cells_;
+    scout_hardware::FrontOccupiedIndex front_occupied_index_;
+    double front_obstacle_tracking_margin_m_{0.18};
     bool FrontHardCellIntersectsCircle(double px, double py, double margin,
         std::vector<std::pair<double, double>> * occupied_cells = nullptr) const;
     bool FrontObstacleInStoppingSweep(double speed, double yaw_rate,

@@ -1,0 +1,48 @@
+goal,time,node,message
+1,15:25:14.166,global_planning,Replanned the current goal around confirmed local obstacles
+1,15:25:59.315,global_planning,Old corridor unsafe or unverified; stopped route before immediate replan
+1,15:26:01.396,global_planning,Rejected global route entering confirmed obstacle clearance
+2,15:26:40.976,local_planning,"Alignment sweep blocked four_disks=1 high_cost_radius=0.500 valid_grid_and_bounds=1 outer_unknown=14 outer_high_cost=0 pivot_offset=0.000 first_outer_veh=(-0.45,-0.45)"
+2,15:26:40.977,local_planning,"Start alignment withheld: stationary feedback, fresh localization or rotation sweep not verified"
+3,15:26:44.480,global_planning,Old corridor unsafe or unverified; stopped route before immediate replan
+3,15:26:44.508,global_planning,Rejected global route entering confirmed obstacle clearance
+3,15:26:45.294,global_planning,Replanned the current goal around confirmed local obstacles
+3,15:26:46.399,global_planning,Old corridor unsafe or unverified; stopped route before immediate replan
+3,15:26:46.429,global_planning,Replanned the current goal around confirmed local obstacles
+4,15:27:33.022,local_planning,Start alignment authorized with zero linear speed
+4,15:27:37.859,local_planning,Start alignment finished; replanning from the current pose
+6,15:29:32.576,local_planning,"Alignment sweep accepted with partial unknown coverage, pivot_offset=0.023 m"
+6,15:29:40.276,local_planning,"Alignment sweep accepted with partial unknown coverage, pivot_offset=0.035 m"
+6,15:29:48.277,local_planning,"Alignment sweep accepted with partial unknown coverage, pivot_offset=0.072 m"
+6,15:29:48.376,local_planning,Start alignment finished; replanning from the current pose
+6,15:30:09.376,local_planning,INS heading became invalid; checking short-gap navigation inputs
+7,15:30:32.376,local_planning,"Alignment sweep accepted with partial unknown coverage, pivot_offset=0.000 m"
+7,15:30:32.376,local_planning,Start alignment authorized with zero linear speed
+7,15:30:34.476,local_planning,"Alignment sweep accepted with partial unknown coverage, pivot_offset=0.032 m"
+7,15:30:36.476,local_planning,"Alignment sweep accepted with partial unknown coverage, pivot_offset=0.015 m"
+7,15:30:38.576,local_planning,"Alignment sweep accepted with partial unknown coverage, pivot_offset=0.036 m"
+7,15:30:40.676,local_planning,"Alignment sweep accepted with partial unknown coverage, pivot_offset=0.027 m"
+7,15:30:42.776,local_planning,"Alignment sweep accepted with partial unknown coverage, pivot_offset=0.020 m"
+7,15:30:43.976,local_planning,Start alignment finished; replanning from the current pose
+7,15:30:49.077,local_planning,Frenet rejected: geometry=12 map=22 final=0 stitched=1
+7,15:31:45.977,local_planning,Frenet rejected: geometry=6 map=28 final=0 stitched=1
+7,15:31:46.978,local_planning,Frenet rejected: geometry=11 map=40 final=0 stitched=0
+7,15:32:21.377,local_planning,Frenet rejected: geometry=5 map=46 final=0 stitched=0
+8,15:32:24.577,local_planning,"Alignment sweep accepted with partial unknown coverage, pivot_offset=0.000 m"
+8,15:32:24.577,local_planning,Start alignment authorized with zero linear speed
+8,15:32:24.676,local_planning,"Start alignment aborted: inputs, drift=0.0000 m limit=0.500 m; check clearance and localization before new goal"
+9,15:32:50.876,local_planning,"Alignment sweep accepted with partial unknown coverage, pivot_offset=0.000 m"
+9,15:32:50.876,local_planning,Start alignment authorized with zero linear speed
+9,15:32:52.977,local_planning,"Alignment sweep accepted with partial unknown coverage, pivot_offset=0.031 m"
+9,15:32:54.977,local_planning,"Alignment sweep accepted with partial unknown coverage, pivot_offset=0.053 m"
+9,15:32:57.077,local_planning,"Alignment sweep accepted with partial unknown coverage, pivot_offset=0.050 m"
+9,15:32:59.176,local_planning,"Alignment sweep accepted with partial unknown coverage, pivot_offset=0.075 m"
+9,15:33:01.177,local_planning,"Alignment sweep accepted with partial unknown coverage, pivot_offset=0.074 m"
+9,15:33:03.277,local_planning,"Alignment sweep accepted with partial unknown coverage, pivot_offset=0.076 m"
+9,15:33:03.676,local_planning,"Start alignment aborted: inputs, drift=0.0614 m limit=0.500 m; check clearance and localization before new goal"
+10,15:33:36.277,local_planning,"Alignment sweep accepted with partial unknown coverage, pivot_offset=0.000 m"
+10,15:33:36.277,local_planning,Start alignment authorized with zero linear speed
+10,15:33:38.376,local_planning,"Alignment sweep accepted with partial unknown coverage, pivot_offset=0.026 m"
+10,15:33:39.876,local_planning,Start alignment finished; replanning from the current pose
+10,15:34:20.976,local_planning,Frenet rejected: geometry=5 map=46 final=0 stitched=0
+10,15:34:22.077,local_planning,Frenet rejected: geometry=5 map=46 final=0 stitched=0

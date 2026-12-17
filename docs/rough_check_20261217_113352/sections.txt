@@ -1,0 +1,5 @@
+keyframe trajectory 388 metres 404.0299999999999
+(0, 100) 0 0.0 [('positive', 0), ('negative', 0), ('slope', 0), ('inflation', 0)]
+(100, 200) 0 0.0 [('positive', 0), ('negative', 0), ('slope', 0), ('inflation', 0)]
+(200, 300) 80 1.6 [('positive', 20), ('negative', 0), ('slope', 0), ('inflation', 60)]
+(300, 405) 443 8.516 [('positive', 238), ('negative', 101), ('slope', 182), ('inflation', 139)]

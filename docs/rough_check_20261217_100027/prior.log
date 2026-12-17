@@ -1,0 +1,23 @@
+p_pre->lidar_type 4
+[INFO] [1797474975.595842040] [fast_lio_sam]: loaded prior ikdtree snapshot: /tmp/rough-check-gHOb2t/runs/trees/cfc88a17344f53a7c3ee2e14dd83f0515e52338f7a6e87cb980fdc7cabc1380d-bf3af6d0f7e0.bin, nodes=2081354
+[INFO] [1797474975.605548327] [rosbag2_storage]: Opened database '/home/shelter/data/bags/field_20261217_100027/field_20261217_100027_0.db3' for READ_ONLY.
+[WARN] [1797474975.615997342] [fast_lio_sam]: No point, skip this scan!
+[WARN] [1797474975.620489576] [fast_lio_sam]: prior init alignment failed, retry on next scan
+[WARN] [1797474975.625001255] [fast_lio_sam]: prior init alignment failed, retry on next scan
+[WARN] [1797474975.629387508] [fast_lio_sam]: prior init alignment failed, retry on next scan
+[WARN] [1797474975.634679025] [fast_lio_sam]: prior init alignment failed, retry on next scan
+[WARN] [1797474975.638966155] [fast_lio_sam]: prior init alignment failed, retry on next scan
+[WARN] [1797474975.643440627] [fast_lio_sam]: prior init alignment failed, retry on next scan
+[INFO] [1797474976.007157011] [fast_lio_sam]: GNSS prior seed t=1797472828.109420538 x=0.229686 y=-0.086989 yaw=0.274562; refined x=0.029014 y=-0.013769 yaw=0.000305
+[INFO] [1797474987.052697764] [rosbag2_storage]: Opened database '/home/shelter/data/bags/field_20261217_100027/field_20261217_100027_1.db3' for READ_ONLY.
+[INFO] [1797474998.734181303] [rosbag2_storage]: Opened database '/home/shelter/data/bags/field_20261217_100027/field_20261217_100027_2.db3' for READ_ONLY.
+[INFO] [1797475013.251318152] [rosbag2_storage]: Opened database '/home/shelter/data/bags/field_20261217_100027/field_20261217_100027_3.db3' for READ_ONLY.
+[INFO] [1797475030.112086129] [rosbag2_storage]: Opened database '/home/shelter/data/bags/field_20261217_100027/field_20261217_100027_4.db3' for READ_ONLY.
+[INFO] [1797475046.159047680] [rosbag2_storage]: Opened database '/home/shelter/data/bags/field_20261217_100027/field_20261217_100027_5.db3' for READ_ONLY.
+[INFO] [1797475062.444067612] [rosbag2_storage]: Opened database '/home/shelter/data/bags/field_20261217_100027/field_20261217_100027_6.db3' for READ_ONLY.
+[INFO] [1797475079.141611418] [rosbag2_storage]: Opened database '/home/shelter/data/bags/field_20261217_100027/field_20261217_100027_7.db3' for READ_ONLY.
+[INFO] [1797475095.070911470] [rosbag2_storage]: Opened database '/home/shelter/data/bags/field_20261217_100027/field_20261217_100027_8.db3' for READ_ONLY.
+[WARN] [1797475107.368950745] [fast_lio_sam]: No IMU for lidar scan: lidar=[1797473345.101071835, 1797473345.196796656], imu_front=1797473345.197824478, imu_last=1797473345.207846880
+[INFO] [1797475110.026255757] [rosbag2_storage]: Opened database '/home/shelter/data/bags/field_20261217_100027/field_20261217_100027_9.db3' for READ_ONLY.
+[INFO] [1797475125.230116295] [rosbag2_storage]: Opened database '/home/shelter/data/bags/field_20261217_100027/field_20261217_100027_10.db3' for READ_ONLY.
+[INFO] [1797475141.249754522] [rosbag2_storage]: Opened database '/home/shelter/data/bags/field_20261217_100027/field_20261217_100027_11.db3' for READ_ONLY.

@@ -1,0 +1,74 @@
+{
+  "A": {
+    "status": {
+      "align_block": 197,
+      "ok": 227,
+      "empty": 23,
+      "align_clear": 84
+    },
+    "n": 531,
+    "candidate_total": 963,
+    "changed": 0,
+    "candidate_changes": 0,
+    "speed_changes": 0,
+    "path_changes": 0,
+    "jump_n": 119,
+    "jump95": 0.3655,
+    "solver95": 4.816,
+    "path_length": 13.005
+  },
+  "B": {
+    "status": {
+      "align_block": 197,
+      "ok": 227,
+      "empty": 23,
+      "align_clear": 84
+    },
+    "n": 531,
+    "candidate_total": 963,
+    "changed": 0,
+    "candidate_changes": 0,
+    "speed_changes": 0,
+    "path_changes": 0,
+    "jump_n": 119,
+    "jump95": 0.3655,
+    "solver95": 4.776,
+    "path_length": 13.005
+  },
+  "C": {
+    "status": {
+      "align_block": 197,
+      "ok": 227,
+      "empty": 23,
+      "align_clear": 84
+    },
+    "n": 531,
+    "candidate_total": 963,
+    "changed": 0,
+    "candidate_changes": 0,
+    "speed_changes": 0,
+    "path_changes": 0,
+    "jump_n": 119,
+    "jump95": 0.3655,
+    "solver95": 4.756,
+    "path_length": 13.005
+  },
+  "D": {
+    "status": {
+      "align_block": 197,
+      "ok": 227,
+      "empty": 23,
+      "align_clear": 84
+    },
+    "n": 531,
+    "candidate_total": 963,
+    "changed": 0,
+    "candidate_changes": 0,
+    "speed_changes": 0,
+    "path_changes": 0,
+    "jump_n": 119,
+    "jump95": 0.3655,
+    "solver95": 4.699,
+    "path_length": 13.005
+  }
+}

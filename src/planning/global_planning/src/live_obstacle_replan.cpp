@@ -1,4 +1,5 @@
 #include "global_planning/global_planning.h"
+#include "global_planning/replan_hold_policy.hpp"
 #include "common/terrain_cost.hpp"
 
 #include <algorithm>
@@ -261,7 +262,7 @@ bool GlobalPlanning::can_hold_route(const geometry_msgs::msg::TransformStamped &
         for (int row = bottom; row <= top; ++row) {
             for (int col = left; col <= right; ++col) {
                 const auto cost = grid.data[row * grid.info.width + col];
-                if (cost >= 0 && cost <= 50) continue;
+                if (global_replan::localCellClearForHold(cost, enable_continuous_terrain_, terrain_cost::hard_min)) continue;
                 const double gx = std::clamp(px, col * res, (col + 1) * res);
                 const double gy = std::clamp(py, row * res, (row + 1) * res);
                 if (std::hypot(px - gx, py - gy) <= radius) return false;
@@ -376,21 +377,33 @@ void GlobalPlanning::update_live_obstacles()
                 const bool safe_to_hold = has_route && can_hold_route(pose, cells);
                 const bool cooling_down = last_replan_success_.nanoseconds() != 0 &&
                     (now - last_replan_success_).seconds() < replan_cooldown;
-                if (safe_to_hold && cooling_down && !holding_previous_route_) {
-                    holding_previous_route_ = true;
-                    publish_replan_speed_limit(true);
-                }
-                if (safe_to_hold && cooling_down) return;
-                if ((now - last_obstacle_replan_).seconds() < replan_interval) {
-                    if (has_route && !safe_to_hold) invalidate_path();
-                    return;
-                }
                 const auto & last = last_replan_pose_.transform;
                 const bool pose_changed = last_obstacle_replan_.nanoseconds() == 0 ||
                     std::hypot(p.x - last.translation.x, p.y - last.translation.y) > 0.20 ||
                     std::abs(std::remainder(tf2::getYaw(pose.transform.rotation) - tf2::getYaw(last.rotation),
                                             2.0 * std::acos(-1.0))) > 0.15;
-                if (active_path_.poses.empty() && !map_changed && !pose_changed) return;
+                const double since_last = last_obstacle_replan_.nanoseconds() == 0 ?
+                    replan_interval : (now - last_obstacle_replan_).seconds();
+                using global_replan::ReplanAction;
+                const auto action = global_replan::decideReplanAction({enable_continuous_terrain_,
+                    has_route, safe_to_hold, cooling_down, since_last, replan_interval, 0.10,
+                    map_changed, pose_changed});
+                if (action == ReplanAction::WaitStopped) {
+                    if (has_route && !safe_to_hold) invalidate_path();
+                    return;
+                }
+                if ((action == ReplanAction::HoldPrevious ||
+                     (enable_continuous_terrain_ && safe_to_hold && action == ReplanAction::ReplanNow)) &&
+                    !holding_previous_route_) {
+                    holding_previous_route_ = true;
+                    publish_replan_speed_limit(true);
+                }
+                if (action == ReplanAction::HoldPrevious) return;
+                if (action == ReplanAction::InvalidateAndReplanNow) {
+                    // Do not leave an unchecked route authorized during the synchronous solve.
+                    invalidate_path();
+                    RCLCPP_INFO(node_->get_logger(), "Old corridor unsafe or unverified; stopped route before immediate replan");
+                }
 
                 if (map_changed) apply_live_obstacle_map(cells);
                 last_obstacle_replan_ = now;

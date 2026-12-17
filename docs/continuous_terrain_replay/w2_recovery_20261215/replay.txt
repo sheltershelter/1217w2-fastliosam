@@ -1,0 +1,2 @@
+8 first tick 15:32:24.676 grid ndt wheel age [350.1  350.1    5.76] sweep 1 first interruption 15:32:24.877 first stable window ends 15:32:27.576 wait seconds 2.699
+9 first tick 15:33:03.676 grid ndt wheel age [357.39 256.61   5.47] sweep 1 first interruption 15:33:03.776 first stable window ends 15:33:06.578 wait seconds 2.802

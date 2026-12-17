@@ -1,0 +1,19 @@
+PASS side box hit outside front index
+PASS side box separation
+PASS unknown remains a terrain input
+PASS fixed front buffer at rest
+PASS offset pose does not double count
+PASS ramp grows over 1 m
+PASS moving uses full pad
+PASS out of bounds blocked
+PASS straight reference
+l=0 l_at_0.5=0 peak_discrete_dk=0 legal=1
+l=0.2 l_at_0.5=0.011584 peak_discrete_dk=0.722533 legal=1
+l=0.4 l_at_0.5=0.023168 peak_discrete_dk=1.44506 legal=1
+l=0.7 l_at_0.5=0.040544 peak_discrete_dk=2.52883 legal=1
+l=1.1 l_at_0.5=0.063712 peak_discrete_dk=3.97378 legal=1
+l=1.6 l_at_0.5=0.092672 peak_discrete_dk=5.77979 legal=1
+l=2.2 l_at_0.5=0.127424 peak_discrete_dk=7.94661 legal=1
+l=2.9 l_at_0.5=0.167968 peak_discrete_dk=10.4738 legal=0
+l=3.6 l_at_0.5=0.208512 peak_discrete_dk=13 legal=0
+PASS maximum legal sampled offset

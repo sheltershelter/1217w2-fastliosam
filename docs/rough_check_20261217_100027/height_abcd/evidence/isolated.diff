@@ -1,0 +1,25 @@
+--- original/IMU_Processing.hpp
++++ isolated/IMU_Processing.hpp
+@@ -343,6 +343,11 @@
+     const Eigen::Quaterniond q_init = Eigen::Quaterniond::FromTwoVectors(gravity_meas,
+                                                                          Eigen::Vector3d::UnitZ());
+     init_state.rot = q_init;
++    if (std::getenv("TEST_R")) {
++       double r=std::stod(std::getenv("TEST_R")),p=std::stod(std::getenv("TEST_P"));
++       init_state.rot=(Eigen::AngleAxisd(p,V3D::UnitY())*Eigen::AngleAxisd(r,V3D::UnitX())).toRotationMatrix();
++    }
++    std::cerr<<"TEST_INIT "<<N<<" mean "<<mean_acc.transpose()<<" r_wb_row3 "<<init_state.rot.row(2)<<std::endl;
+     init_gravity = Eigen::Vector3d(0.0, 0.0, -G_m_s2);
+   }
+   else init_gravity = -mean_acc / mean_acc.norm() * G_m_s2;
+--- original/laserMapping.cpp
++++ isolated/laserMapping.cpp
+@@ -1429,6 +1429,8 @@
+     fillTransformMsg(tf_msg, R_odom_base, t_odom_base);
+ 
+     if (map_trace.is_open()) {
++        static std::ofstream diag("filter.csv");
++        diag<<std::fixed<<std::setprecision(9)<<lidar_end_time<<","<<state_point.ba[0]<<","<<state_point.ba[1]<<","<<state_point.ba[2]<<","<<state_point.rot(2,0)<<","<<state_point.rot(2,1)<<","<<state_point.rot(2,2)<<","<<state_point.pos[2]<<"\n";
+         Eigen::Matrix3d R;
+         Eigen::Vector3d p;
+         composeMapPose(R_odom_base, t_odom_base, R, p);

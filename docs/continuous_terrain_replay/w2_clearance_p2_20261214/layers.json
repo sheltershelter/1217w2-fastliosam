@@ -1,0 +1,32 @@
+[
+  {
+    "bag": "w2_align_20261211_1608_0",
+    "layer": "missing",
+    "bad_pairs": 0,
+    "paired_grid_stamps": 0
+  },
+  {
+    "bag": "w2_p1_20261211_1513_0",
+    "layer": "missing",
+    "bad_pairs": 0,
+    "paired_grid_stamps": 0
+  },
+  {
+    "bag": "stage4_w2_flat_20261209_1030_0",
+    "layer": "paired",
+    "bad_pairs": 0,
+    "paired_grid_stamps": 817
+  },
+  {
+    "bag": "navigation_20261207_145847_046028_0",
+    "layer": "legacy",
+    "bad_pairs": 253,
+    "paired_grid_stamps": 0
+  },
+  {
+    "bag": "navigation_20261207_152150_866460_0",
+    "layer": "legacy",
+    "bad_pairs": 367,
+    "paired_grid_stamps": 0
+  }
+]

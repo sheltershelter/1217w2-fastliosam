@@ -118,7 +118,11 @@ ament_export_targets(export_global_planning_dubins export_global_planning_curves
 
 if(BUILD_TESTING)
   find_package(ament_cmake_gtest REQUIRED)
+  ament_add_gtest(test_corridors test/test_corridors.cpp)
+  target_compile_definitions(test_corridors PRIVATE FIELD_MAP="${CMAKE_CURRENT_SOURCE_DIR}/test/field1608.yml.gz")
+  target_link_libraries(test_corridors planners)
   ament_add_gtest(test_distance_map test/test_distance_map.cpp)
+  ament_add_gtest(test_replan_hold_policy test/test_replan_hold_policy.cpp)
   target_link_libraries(test_distance_map map ${OpenCV_LIBRARIES})
 endif()
 

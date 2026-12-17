@@ -1,0 +1,10 @@
+{
+  "modes": [
+    0
+  ],
+  "sample_count": 55,
+  "max_abs_v": 0.0,
+  "max_abs_w": 0.0,
+  "revoke_brake": false,
+  "revoke_all_zero": true
+}

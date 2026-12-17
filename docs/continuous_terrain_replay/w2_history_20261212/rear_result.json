@@ -1,0 +1,232 @@
+{
+  "model": "15 s non-ground and height-range veto, baseline without 12 points",
+  "checked": 981,
+  "unknown": 151,
+  "timeline": [
+    {
+      "sec": 148.870081,
+      "unknown": 9
+    },
+    {
+      "sec": 149.469231,
+      "unknown": 3
+    },
+    {
+      "sec": 152.167942,
+      "unknown": 2
+    },
+    {
+      "sec": 152.968417,
+      "unknown": 0
+    }
+  ],
+  "first_frame": [
+    {
+      "center_veh_m": [
+        -0.75,
+        -0.75
+      ],
+      "latest": {
+        "sec": 137.87663,
+        "world": [
+          60,
+          2
+        ],
+        "kind": "height_range",
+        "count": 9,
+        "mean_xy_veh": [
+          -0.5903,
+          -0.4439
+        ],
+        "above_ground_m": [
+          0.6776,
+          0.8806
+        ]
+      }
+    },
+    {
+      "center_veh_m": [
+        -0.75,
+        -0.45
+      ],
+      "latest": {
+        "sec": 137.87663,
+        "world": [
+          60,
+          2
+        ],
+        "kind": "height_range",
+        "count": 9,
+        "mean_xy_veh": [
+          -0.5903,
+          -0.4439
+        ],
+        "above_ground_m": [
+          0.6776,
+          0.8806
+        ]
+      }
+    },
+    {
+      "center_veh_m": [
+        -0.75,
+        -0.15
+      ],
+      "latest": {
+        "sec": 137.076789,
+        "world": [
+          59,
+          2
+        ],
+        "kind": "non_ground",
+        "count": 1,
+        "mean_xy_veh": [
+          -0.3999,
+          -0.3677
+        ],
+        "above_ground_m": [
+          0.5721,
+          0.5721
+        ]
+      }
+    },
+    {
+      "center_veh_m": [
+        -0.75,
+        0.15
+      ],
+      "latest": {
+        "sec": 134.379123,
+        "world": [
+          57,
+          2
+        ],
+        "kind": "non_ground",
+        "count": 6,
+        "mean_xy_veh": [
+          0.4452,
+          0.4573
+        ],
+        "above_ground_m": [
+          0.5351,
+          0.5501
+        ]
+      }
+    },
+    {
+      "center_veh_m": [
+        -0.45,
+        0.15
+      ],
+      "latest": {
+        "sec": 134.379123,
+        "world": [
+          57,
+          2
+        ],
+        "kind": "non_ground",
+        "count": 6,
+        "mean_xy_veh": [
+          0.4452,
+          0.4573
+        ],
+        "above_ground_m": [
+          0.5351,
+          0.5501
+        ]
+      }
+    },
+    {
+      "center_veh_m": [
+        -0.75,
+        0.45
+      ],
+      "latest": {
+        "sec": 134.379123,
+        "world": [
+          56,
+          2
+        ],
+        "kind": "non_ground",
+        "count": 1,
+        "mean_xy_veh": [
+          0.5127,
+          0.6498
+        ],
+        "above_ground_m": [
+          0.4899,
+          0.4899
+        ]
+      }
+    },
+    {
+      "center_veh_m": [
+        -0.45,
+        0.45
+      ],
+      "latest": {
+        "sec": 134.379123,
+        "world": [
+          56,
+          2
+        ],
+        "kind": "non_ground",
+        "count": 1,
+        "mean_xy_veh": [
+          0.5127,
+          0.6498
+        ],
+        "above_ground_m": [
+          0.4899,
+          0.4899
+        ]
+      }
+    },
+    {
+      "center_veh_m": [
+        -0.75,
+        0.75
+      ],
+      "latest": {
+        "sec": 134.379123,
+        "world": [
+          56,
+          2
+        ],
+        "kind": "non_ground",
+        "count": 1,
+        "mean_xy_veh": [
+          0.5127,
+          0.6498
+        ],
+        "above_ground_m": [
+          0.4899,
+          0.4899
+        ]
+      }
+    },
+    {
+      "center_veh_m": [
+        -0.45,
+        0.75
+      ],
+      "latest": {
+        "sec": 134.379123,
+        "world": [
+          56,
+          2
+        ],
+        "kind": "non_ground",
+        "count": 1,
+        "mean_xy_veh": [
+          0.5127,
+          0.6498
+        ],
+        "above_ground_m": [
+          0.4899,
+          0.4899
+        ]
+      }
+    }
+  ]
+}

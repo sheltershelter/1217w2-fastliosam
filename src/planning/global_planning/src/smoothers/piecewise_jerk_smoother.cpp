@@ -10,8 +10,10 @@ namespace Smoother
 /// 约束条件：1.边界约束(包含起点约束)，2.连续性约束。
 bool PiecewiseJerkSmoother::Solve(const Path::ReferencePath::Ptr & raw_ref_path, const std::vector<std::pair<double, double>> & bounds,
                                   const std::vector<double> & sample_s,
-    const std::array<double, 3> & init_state, const std::array<double, 3> & end_state_ref, std::vector<cv::Point2d> & optimized_path) const
+    const std::array<double, 3> & init_state, const std::array<double, 3> & end_state_ref, std::vector<cv::Point2d> & optimized_path,
+    bool * retryable, double time_limit_sec, double recovery_limit) const
 {
+    if (retryable) *retryable = false;
     optimized_path.clear();
     if (!raw_ref_path || bounds.size()<2 || bounds.size()!=sample_s.size()) return false;
     for(std::size_t i=0;i<bounds.size();++i) {
@@ -28,9 +30,15 @@ bool PiecewiseJerkSmoother::Solve(const Path::ReferencePath::Ptr & raw_ref_path,
        end_state_ref[0]<bounds.back().first||end_state_ref[0]>bounds.back().second) return false;
     // 0. 变量个数、约束个数
     const size_t point_num = bounds.size();
-    const size_t variable_num = 3 * point_num;              // 一个路点包含l, l', l''三个参数（包含起点约束）
-    const size_t constraint_num = 3 * point_num             // 3n个针对l, l', l''的边界约束，
-                                + 2 * (point_num - 1);      // 2(n-1)个针对l, l'的连续性约束
+    // Signed slack e has a quadratic cost. Constrain both the relaxed
+    // curvature proxy and |l'' + kappa_ref - e| <= the nominal preference.
+    const bool soft = recovery_limit > 0.0;
+    if (!std::isfinite(recovery_limit) || recovery_limit < 0.0 ||
+        (soft && (recovery_limit <= vehicle_kappa_max_ || weight_ddl_ <= 0.0))) return false;
+    const size_t states = 3 * point_num;
+    const size_t slack_count = soft ? point_num - 1 : 0;
+    const size_t variable_num = states + slack_count;
+    const size_t constraint_num = states + 2 * (point_num - 1) + slack_count;
     // Retain the exact DP stations, including a shorter final interval.
     const double ds = sample_s[1]-sample_s[0];
 
@@ -43,7 +51,8 @@ bool PiecewiseJerkSmoother::Solve(const Path::ReferencePath::Ptr & raw_ref_path,
     solver.settings()->setMaxIteration(20000);
     solver.settings()->setRho(10.0);
     solver.settings()->setWarmStart(true);                  // 开启warm start
-    solver.settings()->setTimeLimit(3);                     // 3秒内求解完成，否则返回失败
+    if (!std::isfinite(time_limit_sec) || time_limit_sec <= 0.0) return false;
+    solver.settings()->setTimeLimit(time_limit_sec);
     solver.data()->setNumberOfVariables(variable_num);      
     solver.data()->setNumberOfConstraints(constraint_num);
 
@@ -79,6 +88,8 @@ bool PiecewiseJerkSmoother::Solve(const Path::ReferencePath::Ptr & raw_ref_path,
         // apollo 在这里要*2？
         hessian.insert(i, i + 1) = -weight_dddl_ / std::pow(sample_s[i-2*point_num+1]-sample_s[i-2*point_num],2);
     }
+    for (size_t j = states; j < variable_num; ++j)
+        hessian.insert(j, j) = weight_ddl_;
     hessian *= 2;
     if (!solver.data()->setHessianMatrix(hessian))
         return false;
@@ -140,18 +151,27 @@ bool PiecewiseJerkSmoother::Solve(const Path::ReferencePath::Ptr & raw_ref_path,
     linear_matrix.insert(2 * point_num, 2 * point_num) = 1.0;
     lower_bound(2 * point_num) = init_state[2];
     upper_bound(2 * point_num) = init_state[2];
-    for (size_t i = 2 * point_num + 1; i < variable_num; ++i)
+    for (size_t i = 2 * point_num + 1; i < states; ++i)
     {
         linear_matrix.insert(i, i) = 1.0;
         const Path::PathNode ref_node = raw_ref_path->GetPathNode(sample_s[i - 2 * point_num]);
-        lower_bound[i] = -vehicle_kappa_max_ - ref_node.kappa;
-        upper_bound[i] =  vehicle_kappa_max_ - ref_node.kappa;
+        const double cap = soft ? recovery_limit : vehicle_kappa_max_;
+        lower_bound[i] = -cap - ref_node.kappa;
+        upper_bound[i] =  cap - ref_node.kappa;
+        if (soft) {
+            const size_t offset = i - (2 * point_num + 1);
+            const size_t row = constraint_num - slack_count + offset;
+            linear_matrix.insert(row, i) = 1.0;
+            linear_matrix.insert(row, states + offset) = -1.0;
+            lower_bound[row] = -vehicle_kappa_max_ - ref_node.kappa;
+            upper_bound[row] =  vehicle_kappa_max_ - ref_node.kappa;
+        }
     }
     // 4.2 连续性约束
     const size_t vari_l = 0;
     const size_t vari_dl = vari_l + point_num;
     const size_t vari_ddl = vari_dl + point_num;
-    const size_t cons_dl = variable_num;            // dl连续性约束在A矩阵中的起始行号
+    const size_t cons_dl = states;            // dl连续性约束在A矩阵中的起始行号
     const size_t cons_l = cons_dl + point_num - 1;  // l连续性约束在A矩阵中的起始行号
     // 4.2.1 l'项
     for (size_t i = 0; i < point_num - 1; ++i)
@@ -190,11 +210,22 @@ bool PiecewiseJerkSmoother::Solve(const Path::ReferencePath::Ptr & raw_ref_path,
         return false;
 
     // 6. 保存数据
-    if (solver.getStatus()!=OsqpEigen::Status::Solved) { std::cerr << "Legacy jerk QP status: " << static_cast<int>(solver.getStatus()) << "\n"; return false; }
+    if (solver.getStatus() != OsqpEigen::Status::Solved) {
+        using Status = OsqpEigen::Status;
+        const auto status = solver.getStatus();
+        if (retryable) *retryable = status == Status::PrimalInfeasible ||
+            status == Status::PrimalInfeasibleInaccurate || status == Status::MaxIterReached ||
+            status == Status::SolvedInaccurate;
+        std::cerr << "Jerk QP status: " << static_cast<int>(solver.getStatus()) << "\n";
+        return false;
+    }
     const Eigen::VectorXd & solution = solver.getSolution();
     if(!solution.allFinite()) return false;
     const Eigen::VectorXd actual=linear_matrix*solution;
-    if((lower_bound-actual).maxCoeff()>1e-3 || (actual-upper_bound).maxCoeff()>1e-3) return false;
+    if (!actual.allFinite() || (lower_bound-actual).maxCoeff()>1e-3 || (actual-upper_bound).maxCoeff()>1e-3) {
+        if (retryable) *retryable = true;
+        return false;
+    }
     optimized_path.clear();
     for (size_t i = 0; i < point_num; ++i)
     {

@@ -1,0 +1,21 @@
+[INFO] [1796975234.134143772] [path_follow]: [4] cmd_v = 0.000 ; cmd_w = 0.000
+[INFO] [1796975234.384339909] [path_follow]: [4] cmd_v = 0.000 ; cmd_w = 0.000
+[INFO] [1796975234.634399419] [path_follow]: [4] cmd_v = 0.000 ; cmd_w = 0.000
+[INFO] [1796975234.934265912] [path_follow]: [4] cmd_v = 0.000 ; cmd_w = 0.000
+[INFO] [1796975235.234342539] [path_follow]: [4] cmd_v = 0.000 ; cmd_w = 0.000
+[INFO] [1796975235.534259688] [path_follow]: [4] cmd_v = 0.000 ; cmd_w = 0.000
+[INFO] [1796975235.784344449] [path_follow]: [4] cmd_v = 0.000 ; cmd_w = 0.000
+[INFO] [1796975236.034386638] [path_follow]: [4] cmd_v = 0.000 ; cmd_w = 0.000
+[INFO] [1796975236.334227069] [path_follow]: [4] cmd_v = 0.000 ; cmd_w = 0.000
+[INFO] [1796975236.384394299] [path_follow]: Goal received in frame [map]: x=9.000 y=0.000
+[INFO] [1796975236.584375534] [path_follow]: [4] cmd_v = 0.000 ; cmd_w = -0.045
+[INFO] [1796975236.834388807] [path_follow]: [4] cmd_v = 0.000 ; cmd_w = 0.000
+[INFO] [1796975237.134390312] [path_follow]: [4] cmd_v = 0.000 ; cmd_w = 0.000
+[INFO] [1796975237.434271399] [path_follow]: [4] cmd_v = 0.000 ; cmd_w = 0.000
+[INFO] [1796975237.684314617] [path_follow]: [4] cmd_v = 0.000 ; cmd_w = 0.000
+[INFO] [1796975237.984294572] [path_follow]: [4] cmd_v = 0.000 ; cmd_w = 0.000
+[INFO] [1796975238.234401207] [path_follow]: [4] cmd_v = 0.000 ; cmd_w = 0.000
+[INFO] [1796975238.534274956] [path_follow]: [4] cmd_v = 0.000 ; cmd_w = 0.000
+[INFO] [1796975238.834273136] [path_follow]: [4] cmd_v = 0.000 ; cmd_w = 0.000
+[INFO] [1796975239.130092705] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1796975239.130206032] [path_follow]: [4] cmd_v = 0.000 ; cmd_w = 0.000

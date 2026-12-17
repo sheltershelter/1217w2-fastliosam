@@ -1,0 +1,13 @@
+[WARN] [1797350440.542377077] [local_planning]: Alignment paused attempt=1 map_ok=0 ndt_ok=1 missing_coverage=0
+[INFO] [1797350443.043617533] [local_planning]: Alignment resumed after stationary confirmation and resweep
+[WARN] [1797350445.642954559] [local_planning]: Alignment paused attempt=2 map_ok=1 ndt_ok=1 missing_coverage=1
+[INFO] [1797350448.643113541] [local_planning]: Alignment resumed after stationary confirmation and resweep
+[WARN] [1797350449.742588678] [local_planning]: Start alignment aborted: retry limit, drift=0.0000 m limit=0.500 m; check clearance and localization before new goal
+[WARN] [1797350453.843119248] [local_planning]: Alignment paused attempt=1 map_ok=1 ndt_ok=1 missing_coverage=1
+[WARN] [1797350455.242475827] [local_planning]: Start alignment aborted: map sweep or TF, drift=0.0000 m limit=0.500 m; check clearance and localization before new goal
+[WARN] [1797350459.342317288] [local_planning]: Start alignment aborted: NDT pose jump
+[WARN] [1797350466.442435651] [local_planning]: Start alignment aborted: wheel, INS or obstacle interlock, drift=0.0000 m limit=0.500 m; check clearance and localization before new goal
+[WARN] [1797350469.542491003] [local_planning]: Alignment paused attempt=1 map_ok=1 ndt_ok=0 missing_coverage=0
+[INFO] [1797350472.242676473] [local_planning]: Alignment resumed after stationary confirmation and resweep
+[WARN] [1797350473.642590528] [local_planning]: Alignment paused attempt=2 map_ok=0 ndt_ok=1 missing_coverage=0
+[WARN] [1797350476.742324416] [local_planning]: Start alignment aborted: input recovery timeout, drift=0.0000 m limit=0.500 m; check clearance and localization before new goal

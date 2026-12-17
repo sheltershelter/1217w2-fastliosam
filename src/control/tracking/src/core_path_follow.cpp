@@ -33,6 +33,7 @@ void PathFollow::SetStopState(ControlState state, const std::string & reason)
 bool PathFollow::CallbackFlag()
 {
   using_ins_gap_fallback_ = false;
+  start_alignment_cycle_ = false;
   if (control_state_ == ControlState::Reached) return false;
   if (!desPose_flag) { SetStopState(ControlState::Waiting, "waiting for a stamped goal"); return false; }
   const auto now = std::chrono::steady_clock::now();
@@ -70,6 +71,17 @@ bool PathFollow::CallbackFlag()
   if (isMapPath_flag && goal_distance <= UsingParams.d_stop) {
     SetStopState(ControlState::Reached, "goal reached; waiting for a new goal"); return false;
   }
+  if (enable_start_alignment_ && fallback_sub_ && planner_mode_.mode == NavigationFallback::START_ALIGNMENT) {
+    if (!StartAlignmentInputsFresh()) {
+      SetStopState(ControlState::Blocked, "start alignment feedback, pose or permission invalid");
+      return false;
+    }
+    start_alignment_cycle_ = true;
+    control_state_ = ControlState::Tracking;
+    stop_flag = false;
+    stop_reason_.clear();
+    return true;
+  }
   const double path_timeout = using_ins_gap_fallback_ ?
     std::min(UsingParams.path_timeout_sec, kPlannerLease) : UsingParams.path_timeout_sec;
   if (!path_flag || std::chrono::duration<double>(now - path_received_).count() > path_timeout) {
@@ -97,7 +109,8 @@ bool PathFollow::SelectPlannerNavigationMode(bool odom_fresh)
     SetStopState(ControlState::Blocked, "planner navigation permission unavailable");
     return false;
   }
-  if (mode.mode == NavigationFallback::NORMAL && odom_fresh) return true;
+  if ((mode.mode == NavigationFallback::NORMAL ||
+      (mode.mode == NavigationFallback::START_ALIGNMENT && enable_start_alignment_)) && odom_fresh) return true;
   const auto & pose = mode.ndt_pose;
   if ((mode.mode != NavigationFallback::NORMAL && mode.mode != NavigationFallback::INS_GAP) ||
       !FallbackPermissionFresh() ||
@@ -127,6 +140,47 @@ bool PathFollow::FallbackPermissionFresh() const
     (deadline - rclcpp::Time(mode.issued_at)).seconds();
 }
 
+bool PathFollow::StartAlignmentInputsFresh() const
+{
+  const auto & m = planner_mode_;
+  const auto & target = m.ndt_pose;
+  if (alignment_wheel_feedback_) {
+    if (!alignment_wheel_valid_ || !ValidStamp(alignment_wheel_stamp_)) return false;
+    const auto age = (node_->now() - rclcpp::Time(alignment_wheel_stamp_)).seconds();
+    if (age < -.02 || age >= .25 || alignment_wheel_speed_ > .10 ||
+        std::chrono::steady_clock::now() - alignment_wheel_received_ >= std::chrono::milliseconds(250))
+      return false;
+  } else if (!(std::abs(measured_linear_) <= alignment_max_odom_speed_mps_)) return false;
+  if (m.mode != NavigationFallback::START_ALIGNMENT || m.goal_stamp != goal_stamp_ ||
+      !ValidStamp(m.valid_until) || !ValidStamp(m.issued_at) || !ValidStamp(target.header.stamp) ||
+      target.header.frame_id != "map" || !ValidStamp(tf_stamp_) || !ValidStamp(localization_stamp_) ||
+      !localization_flag_ || !alignment_global_route_valid_ || last_global_path_goal_ != rclcpp::Time(goal_stamp_)) return false;
+  const auto now = node_->now();
+  const double issued_age = (now - rclcpp::Time(m.issued_at)).seconds();
+  const double map_age = (now - rclcpp::Time(target.header.stamp)).seconds();
+  const auto & p = target.pose.position;
+  const auto & q = target.pose.orientation;
+  const double norm = q.x*q.x + q.y*q.y + q.z*q.z + q.w*q.w;
+  const double drift = std::hypot(state_now.x-p.x, state_now.y-p.y);
+  if (!(issued_age >= -0.02 && issued_age < kPlannerLease && now < rclcpp::Time(m.valid_until) &&
+    map_age >= -0.02 && map_age <= alignment_max_map_age_sec_ &&
+    std::abs((now - rclcpp::Time(tf_stamp_)).seconds()) <= alignment_max_ndt_age_sec_ &&
+    std::abs((now - rclcpp::Time(localization_stamp_)).seconds()) <= alignment_max_ndt_age_sec_ &&
+    std::chrono::duration<double>(std::chrono::steady_clock::now() - planner_mode_received_).count() < kPlannerLease &&
+    std::isfinite(norm) && std::abs(norm-1) < 0.01 &&
+    drift <= alignment_max_drift_m_)) return false;
+  // A lease covers the fixed pivot and the vehicle at the checked grid stamp.
+  // A newer pose far from both must wait for a new sweep, even inside 0.50 m.
+  if (alignment_max_drift_m_ <= 0.10 || drift <= 0.05) return true;
+  try {
+    const auto tf = buffer_.lookupTransform("map", "veh", rclcpp::Time(target.header.stamp));
+    const auto & checked = tf.transform.translation;
+    return std::hypot(state_now.x-checked.x, state_now.y-checked.y) <= 0.05;
+  } catch (const tf2::TransformException &) {
+    return false;
+  }
+}
+
 double PathFollow::InterpolateTerrainProfileSpeed(double station) const
 {
   if (terrain_profile_s_.size() < 2) return terrain_target_speed_mps_;
@@ -142,11 +196,30 @@ double PathFollow::InterpolateTerrainProfileSpeed(double station) const
 double PathFollow::TerrainSpeedCeiling() const
 {
   const double decrement = std::max(UsingParams.max_deceleration, terrain_decel_limit_mps2_) / RATE;
-  return std::max(active_terrain_target_speed_mps_, last_published_linear_ - decrement);
+  const double ceiling = std::max(active_terrain_target_speed_mps_, last_published_linear_ - decrement);
+  return curve_.active ? std::min(curve_.speed, ceiling) : ceiling;
+}
+
+double PathFollow::LinearRampUpper() const
+{
+  const double acceleration = curve_.active ?
+    std::min(UsingParams.max_acceleration, curve_.acceleration) : UsingParams.max_acceleration;
+  return last_published_linear_ + acceleration / RATE;
 }
 
 bool PathFollow::ComputeLqrCommand()
 {
+  if (start_alignment_cycle_) {
+    double error = std::remainder(tf2::getYaw(planner_mode_.ndt_pose.pose.orientation) - state_now.yaw, 2*M_PI);
+    // Do not flip direction on noise at the antipodal heading.
+    if (std::abs(error) > 2.95 && std::abs(last_published_angular_) > 0.01)
+      error = std::copysign(std::abs(error), last_published_angular_);
+    cmd = geometry_msgs::msg::Twist();
+    if (std::abs(error) > 15.0 * M_PI / 180.0)
+      cmd.angular.z = std::clamp(error * 0.7, -0.18, 0.18);
+    tracking_sample_.heading_error = error;
+    return true;
+  }
   if (stop_flag || path_ref.size() < 2) { Stop(); return false; }
   // Project onto a segment instead of selecting near_index+1 (unsafe at the tail).
   const double x = isMapPath_flag ? state_now.x : 0.0;
@@ -183,6 +256,10 @@ bool PathFollow::ComputeLqrCommand()
     v = RecordLimit(Limit::TerrainPreview, v, std::min(v, TerrainSpeedCeiling()));
   if (using_ins_gap_fallback_)
     v = RecordLimit(Limit::InsGapSpeedCap, v, std::min(v, ins_gap_speed_limit_));
+  // Use the same reachable speed for yaw feedforward as for the final command.
+  // Repeated station-zero profiles must not reset the ramp to odometry speed.
+  if (curve_.active)
+    v = RecordLimit(Limit::LinearAcceleration, v, std::min(v, LinearRampUpper()));
   const double goal_distance=std::hypot(state_now.x-des_pose_msg.pose.position.x,
                                        state_now.y-des_pose_msg.pose.position.y);
   // Brake toward the geometric endpoint. CallbackFlag captures the d_stop goal
@@ -210,6 +287,7 @@ bool PathFollow::ComputeLqrCommand()
   tracking_sample_.heading_error = heading_error;
   tracking_sample_.curvature = curvature;
   if (std::abs(heading_error)>UsingParams.alignment_threshold) {
+    heading_alignment_cycle_ = true;
     MarkLimit(Limit::HeadingAlignment);
     tracking_sample_.reference_speed = 0.0;
     cmd.linear.x=0;
@@ -229,7 +307,7 @@ bool PathFollow::ComputeLqrCommand()
   const Eigen::Vector2d r(UsingParams.R_Set[0],UsingParams.R_Set[1]);
   Eigen::Vector2d output;
   if (!scout_lqr::solve(state,reference,feedforward,q,r,dt,
-      static_cast<int>(UsingParams.riccati_max_iterations),UsingParams.riccati_tolerance,output)) {
+      static_cast<int>(UsingParams.riccati_max_iterations),UsingParams.riccati_tolerance,output,curve_.active)) {
     SetStopState(ControlState::Blocked,"LQR Riccati solver failed or did not converge"); return false;
   }
   cmd.linear.x = RecordLimit(Limit::NonnegativeLinear, output[0], std::max(0.0,output[0]));

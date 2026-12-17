@@ -1,0 +1,13 @@
+[INFO] [launch]: All log files can be found below /home/shelter/.ros/log/2026-12-17-12-19-28-172858-shelter-Legion-Y7000P-IAH7-28712
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [build_cost_map-1]: process started with pid [28721]
+[build_cost_map-1] [INFO] [1797481168.302743210] [grid_cost_map]: Startup gate=1 rear history review=1 (5 scans)
+[build_cost_map-1] [INFO] [1797481168.313601382] [grid_cost_map]: Scout legacy terrain filters active (elevation/slope/roughness/edges)
+[build_cost_map-1] [INFO] [1797481169.065986786] [grid_cost_map]: Automatic global clearance: removed 46765 overhead returns from 2336239 input points.
+[build_cost_map-1] [INFO] [1797481213.364083918] [grid_cost_map]: Global lethal component filter: demoted 4992 cells in 4072 sparse components (min_cells=3, min_elevated_pts=4)
+[build_cost_map-1] [INFO] [1797481215.592080810] [grid_cost_map]: Static obstacle candidates: raised 21 global grid cells to cost 70
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [build_cost_map-1]: sending signal 'SIGINT' to process[build_cost_map-1]
+[build_cost_map-1] [INFO] [1797481215.959987450] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ERROR] [build_cost_map-1]: process has died [pid 28721, exit code -2, cmd '/home/shelter/.cache/scout-continuous-w2/install/grid_cost_map/lib/grid_cost_map/build_cost_map --ros-args -r __node:=grid_cost_map --params-file /home/shelter/.cache/scout-continuous-w2/install/grid_cost_map/share/grid_cost_map/config/legacy_terrain_filters.yaml --params-file /home/shelter/.cache/scout-continuous-w2/install/common/share/common/config/scout_mini_continuous_trial.yaml --params-file /tmp/launch_params_zkb_uk6g --params-file /tmp/launch_params_lv36tznv'].
+/scout-continuous-w2/install/grid_cost_map/share/grid_cost_map/config/legacy_terrain_filters.yaml --params-file /home/shelter/.cache/scout-continuous-w2/install/common/share/common/config/scout_mini_continuous_trial.yaml --params-file /tmp/launch_params_h5yeu2bm --params-file /tmp/launch_params_qxtcth38'].

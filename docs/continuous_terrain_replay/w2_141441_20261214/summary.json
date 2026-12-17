@@ -1,0 +1,178 @@
+{
+  "bag": "W2_navigation_20261214_141441",
+  "matched_abort_logs": 6,
+  "goals": [
+    {
+      "goal": 1,
+      "request": "14:15:06.772",
+      "path_points": 47,
+      "authorized": "14:15:06.875",
+      "aborted": "14:15:08.375",
+      "seconds": 1.5,
+      "start_error_deg": -52.592,
+      "end_error_deg": -49.617,
+      "prev_offset_cm": 2.519,
+      "max_before_cm": 3.892,
+      "abort_offset_cm": 5.973,
+      "after_500ms_cm": 1.285,
+      "wheel_peak_abs_w": 0.191,
+      "wheel_abs_v_integral_mm": 3.16,
+      "peak_abs_sent_w": 0.18,
+      "fault_codes": [
+        0
+      ]
+    },
+    {
+      "goal": 2,
+      "request": "14:15:20.893",
+      "path_points": 32,
+      "authorized": "14:15:20.976",
+      "aborted": "14:15:22.775",
+      "seconds": 1.8,
+      "start_error_deg": 144.844,
+      "end_error_deg": 142.023,
+      "prev_offset_cm": 2.494,
+      "max_before_cm": 4.745,
+      "abort_offset_cm": 6.233,
+      "after_500ms_cm": 0.95,
+      "wheel_peak_abs_w": 0.191,
+      "wheel_abs_v_integral_mm": 4.08,
+      "peak_abs_sent_w": 0.18,
+      "fault_codes": [
+        0
+      ]
+    },
+    {
+      "goal": 3,
+      "request": "14:15:30.383",
+      "path_points": 34,
+      "authorized": "14:15:30.475",
+      "aborted": "14:15:32.575",
+      "seconds": 2.1,
+      "start_error_deg": -50.167,
+      "end_error_deg": -48.468,
+      "prev_offset_cm": 3.381,
+      "max_before_cm": 4.871,
+      "abort_offset_cm": 7.301,
+      "after_500ms_cm": 1.815,
+      "wheel_peak_abs_w": 0.171,
+      "wheel_abs_v_integral_mm": 3.11,
+      "peak_abs_sent_w": 0.18,
+      "fault_codes": [
+        0
+      ]
+    },
+    {
+      "goal": 4,
+      "request": "14:15:39.149",
+      "path_points": 26,
+      "authorized": "14:15:39.275",
+      "aborted": "14:15:40.475",
+      "seconds": 1.2,
+      "start_error_deg": 132.332,
+      "end_error_deg": 131.004,
+      "prev_offset_cm": 1.91,
+      "max_before_cm": 1.91,
+      "abort_offset_cm": 5.646,
+      "after_500ms_cm": 0.549,
+      "wheel_peak_abs_w": 0.141,
+      "wheel_abs_v_integral_mm": 1.52,
+      "peak_abs_sent_w": 0.18,
+      "fault_codes": [
+        0
+      ]
+    },
+    {
+      "goal": 5,
+      "request": "14:15:45.097",
+      "path_points": 40,
+      "authorized": "14:15:45.175",
+      "aborted": "14:15:46.275",
+      "seconds": 1.1,
+      "start_error_deg": 142.307,
+      "end_error_deg": 140.531,
+      "prev_offset_cm": 2.709,
+      "max_before_cm": 2.709,
+      "abort_offset_cm": 5.804,
+      "after_500ms_cm": 0.67,
+      "wheel_peak_abs_w": 0.151,
+      "wheel_abs_v_integral_mm": 1.32,
+      "peak_abs_sent_w": 0.18,
+      "fault_codes": [
+        0
+      ]
+    },
+    {
+      "goal": 6,
+      "request": "14:15:54.228",
+      "path_points": 45,
+      "authorized": "14:15:54.276",
+      "aborted": "14:15:55.475",
+      "seconds": 1.2,
+      "start_error_deg": 147.004,
+      "end_error_deg": 144.387,
+      "prev_offset_cm": 4.55,
+      "max_before_cm": 4.55,
+      "abort_offset_cm": 6.966,
+      "after_500ms_cm": 1.603,
+      "wheel_peak_abs_w": 0.181,
+      "wheel_abs_v_integral_mm": 1.8,
+      "peak_abs_sent_w": 0.18,
+      "fault_codes": [
+        0
+      ]
+    }
+  ],
+  "transient": [
+    {
+      "time": "14:15:08.055",
+      "map_age_s": 0.277409,
+      "odom_v": 0.05381
+    },
+    {
+      "time": "14:15:08.105",
+      "map_age_s": 0.227236,
+      "odom_v": 0.05585
+    },
+    {
+      "time": "14:15:08.155",
+      "map_age_s": 0.277195,
+      "odom_v": 0.05507
+    },
+    {
+      "time": "14:15:21.455",
+      "map_age_s": 0.364879,
+      "odom_v": 0.00445
+    },
+    {
+      "time": "14:15:22.705",
+      "map_age_s": 0.212827,
+      "odom_v": 0.06867
+    },
+    {
+      "time": "14:15:22.755",
+      "map_age_s": 0.262767,
+      "odom_v": 0.05149
+    },
+    {
+      "time": "14:15:30.955",
+      "map_age_s": 0.356611,
+      "odom_v": 0.00396
+    },
+    {
+      "time": "14:15:31.355",
+      "map_age_s": 0.356438,
+      "odom_v": 0.0035
+    },
+    {
+      "time": "14:15:39.355",
+      "map_age_s": 0.35027,
+      "odom_v": 0.00229
+    }
+  ],
+  "total_cmd": 1551,
+  "nonzero_v": 0,
+  "nonempty_curves": 0,
+  "nonzero_w": 169,
+  "brake_true": 1382
+}

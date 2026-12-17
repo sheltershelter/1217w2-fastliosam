@@ -1,0 +1,212 @@
+[
+  {
+    "raw": {
+      "xy_cm": 1.087,
+      "delta_cm": [
+        -0.903,
+        0.605,
+        -0.284
+      ],
+      "yaw_deg": -2.794,
+      "matched": 12867,
+      "median_plane_mm": 10.62
+    },
+    "deskew": {
+      "xy_cm": 0.533,
+      "delta_cm": [
+        -0.355,
+        0.398,
+        0.285
+      ],
+      "yaw_deg": -2.818,
+      "matched": 12896,
+      "median_plane_mm": 10.861
+    },
+    "deskew_gt6m": {
+      "xy_cm": 0.524,
+      "delta_cm": [
+        -0.374,
+        0.367,
+        0.528
+      ],
+      "yaw_deg": -2.818,
+      "matched": 11549,
+      "median_plane_mm": 12.036
+    }
+  },
+  {
+    "raw": {
+      "xy_cm": 2.281,
+      "delta_cm": [
+        -2.244,
+        -0.41,
+        0.489
+      ],
+      "yaw_deg": 2.691,
+      "matched": 14255,
+      "median_plane_mm": 19.704
+    },
+    "deskew": {
+      "xy_cm": 1.133,
+      "delta_cm": [
+        -1.032,
+        -0.467,
+        0.434
+      ],
+      "yaw_deg": 2.345,
+      "matched": 14363,
+      "median_plane_mm": 12.68
+    },
+    "deskew_gt6m": {
+      "xy_cm": 1.509,
+      "delta_cm": [
+        -1.464,
+        -0.368,
+        0.862
+      ],
+      "yaw_deg": 2.345,
+      "matched": 11180,
+      "median_plane_mm": 14.17
+    }
+  },
+  {
+    "raw": {
+      "xy_cm": 2.929,
+      "delta_cm": [
+        2.924,
+        0.162,
+        0.342
+      ],
+      "yaw_deg": -1.851,
+      "matched": 12000,
+      "median_plane_mm": 14.913
+    },
+    "deskew": {
+      "xy_cm": 0.831,
+      "delta_cm": [
+        0.595,
+        0.58,
+        0.189
+      ],
+      "yaw_deg": -1.493,
+      "matched": 11950,
+      "median_plane_mm": 10.064
+    },
+    "deskew_gt6m": {
+      "xy_cm": 0.668,
+      "delta_cm": [
+        0.386,
+        0.545,
+        0.142
+      ],
+      "yaw_deg": -1.496,
+      "matched": 9469,
+      "median_plane_mm": 9.569
+    }
+  },
+  {
+    "raw": {
+      "xy_cm": 3.059,
+      "delta_cm": [
+        -3.053,
+        -0.179,
+        0.456
+      ],
+      "yaw_deg": 1.34,
+      "matched": 11018,
+      "median_plane_mm": 13.919
+    },
+    "deskew": {
+      "xy_cm": 1.099,
+      "delta_cm": [
+        -1.017,
+        -0.417,
+        0.333
+      ],
+      "yaw_deg": 1.045,
+      "matched": 11051,
+      "median_plane_mm": 9.65
+    },
+    "deskew_gt6m": {
+      "xy_cm": 1.086,
+      "delta_cm": [
+        -1.003,
+        -0.416,
+        0.709
+      ],
+      "yaw_deg": 1.045,
+      "matched": 9762,
+      "median_plane_mm": 10.208
+    }
+  },
+  {
+    "raw": {
+      "xy_cm": 3.237,
+      "delta_cm": [
+        -3.233,
+        -0.167,
+        0.172
+      ],
+      "yaw_deg": 1.676,
+      "matched": 12661,
+      "median_plane_mm": 17.413
+    },
+    "deskew": {
+      "xy_cm": 0.621,
+      "delta_cm": [
+        -0.58,
+        -0.223,
+        0.061
+      ],
+      "yaw_deg": 1.325,
+      "matched": 12712,
+      "median_plane_mm": 10.136
+    },
+    "deskew_gt6m": {
+      "xy_cm": 0.654,
+      "delta_cm": [
+        -0.59,
+        -0.281,
+        0.414
+      ],
+      "yaw_deg": 1.324,
+      "matched": 11347,
+      "median_plane_mm": 10.85
+    }
+  },
+  {
+    "raw": {
+      "xy_cm": 3.85,
+      "delta_cm": [
+        -3.813,
+        0.537,
+        -0.262
+      ],
+      "yaw_deg": 2.702,
+      "matched": 10698,
+      "median_plane_mm": 14.7
+    },
+    "deskew": {
+      "xy_cm": 0.413,
+      "delta_cm": [
+        0.271,
+        0.311,
+        -0.159
+      ],
+      "yaw_deg": 2.276,
+      "matched": 10702,
+      "median_plane_mm": 9.075
+    },
+    "deskew_gt6m": {
+      "xy_cm": 0.383,
+      "delta_cm": [
+        0.277,
+        0.265,
+        0.129
+      ],
+      "yaw_deg": 2.276,
+      "matched": 9476,
+      "median_plane_mm": 9.731
+    }
+  }
+]

@@ -40,6 +40,7 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/GlobalTerrainCost.msg"
   "msg/SpeedLimitedPath.msg"
   "msg/SpeedProfiledPath.msg"
+  "msg/CurveProfiledPath.msg"
   DEPENDENCIES builtin_interfaces geometry_msgs nav_msgs
 )
 

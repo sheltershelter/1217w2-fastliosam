@@ -38,7 +38,8 @@ public:
 
     bool Solve(const Path::ReferencePath::Ptr & raw_ref_path, const std::vector<std::pair<double, double>> & bounds,
                const std::vector<double> & sample_s,
-               const std::array<double, 3> & init_state, const std::array<double, 3> & end_state_ref, std::vector<cv::Point2d> & optimized_path) const;
+               const std::array<double, 3> & init_state, const std::array<double, 3> & end_state_ref, std::vector<cv::Point2d> & optimized_path,
+               bool * retryable = nullptr, double time_limit_sec = 3.0, double recovery_limit = 0.0) const;
 
 private:
     double weight_l_;

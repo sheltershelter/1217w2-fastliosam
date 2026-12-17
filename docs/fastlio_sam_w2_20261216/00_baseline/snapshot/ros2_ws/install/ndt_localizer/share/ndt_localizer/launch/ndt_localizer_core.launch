@@ -1,0 +1,35 @@
+<launch>
+    <!-- 1.Sub Topics -->
+    <arg name="rviz_pose_topic"      default="/initialpose"/> <!-- 通过Rviz指定初始位置的话题，一般不用改 -->
+    <arg name="map_points_topic"     default="/global_laser_cloud_map" /> <!-- 在该话题指定的点云map下进行定位 -->
+    <arg name="current_points_topic" default="/all_lidars_preprocessed_ros"/> <!-- 实时点云话题 -->
+    <arg name="use_gnss"             default="true"/> <!-- 是否使用GNSS数据辅助定位 -->
+    <arg name="gnss_topic"           default="/odom_by_imu_gnss"/> <!-- GNSS话题 -->
+
+    <!-- 2.Pub Topics -->
+    <arg name="ndt_pose_topic" default="/ndt_out/ndt_pose" /> <!-- 输出的定位数据 -->
+
+    <!-- 4.NDT Main Param, useful for 16/32 lines LiDAR, 一般不需要改动 -->
+    <arg name="trans_epsilon"   default="0.005"  doc="default=0.05,The maximum difference between two consecutive transformations in order to consider convergence" />
+    <arg name="step_size"       default="0.1"   doc="The newton line search maximum step length" />
+    <arg name="resolution"      default="2.0"   doc="The ND voxel grid resolution, default=2.0" />
+    <arg name="max_iterations"  default="50.0" doc="The number of iterations required to calculate alignment, default=300.0" />
+    <arg name="converged_param_transform_probability" default="4.5" doc="NDT收敛阈值, 得分小于此认为定位不够稳定/准确" />
+
+    <!-- 5.Run -->
+    <node pkg="ndt_localizer" type="ndt_localizer_core" name="ndt_localizer_core" output="screen">
+        <param name="rviz_pose_topic"       value="$(arg rviz_pose_topic)" />
+        <param name="map_points_topic"      value="$(arg map_points_topic)" />
+        <param name="current_points_topic"  value="$(arg current_points_topic)" />
+        <param name="use_gnss"              value="$(arg use_gnss)" />
+        <param name="gnss_topic"            value="$(arg gnss_topic)" />
+        
+        <param name="ndt_pose_topic" value="$(arg ndt_pose_topic)" />
+
+        <param name="trans_epsilon"  value="$(arg trans_epsilon)" />
+        <param name="step_size"      value="$(arg step_size)" />
+        <param name="resolution"     value="$(arg resolution)" />
+        <param name="max_iterations" value="$(arg max_iterations)" />
+        <param name="converged_param_transform_probability" value="$(arg converged_param_transform_probability)" />
+    </node>
+</launch>

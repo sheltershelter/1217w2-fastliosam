@@ -1,0 +1,24 @@
+W2 FAST-LIO-SAM Map Calibration Summary
+=======================================
+status: PASS
+source_map_dir: /home/shelter/ros2_ws/docs/rough_check_20261217_100027/height_abcd/B
+source_bag: /home/shelter/data/bags/field_20261217_100027
+global_pcd_points: 2336239
+global_pcd_sha256: 17e83764a9ef3fbb4cc9248992081573f2d23f9bb4e1ca890cb233c3261f0def
+total_keyframes: 270
+synced_keyframes: 270 (outliers_removed=0)
+config_keypoints: 50
+trajectory_length_m: 279.32
+spatial_span_m: 136.22
+yaw_span_deg: 328.9
+origin_lla: (39.819692260, 116.187735683, 79.679)
+ndt_centered_yaw_deg: -100.50
+ndt_centered_origin_xy_m: (0.132, -0.423)
+ndt_centered_keypoints_rmse_m: 0.226 (p95=0.371, max=0.419)
+ndt_legacy_first_origin_yaw_deg: -100.74
+ndt_legacy_first_origin_rmse_m: 0.338 (p95=0.489, max=0.552)
+ndt_2d_rigid_all_inliers_rmse_m: 0.222 (p95=0.353)
+holdout_25pct_rmse_m: 0.211 (p95=0.306)
+lever_arm_5dof_rmse_m: 0.096 (p95=0.157, lx=0.289m, ly=-0.000m, rank=5)
+imu_yaw_consistency_err_deg: 1.04
+imu_to_veh_extrinsic_m: (0.1273, 0.0, -0.2511666667)

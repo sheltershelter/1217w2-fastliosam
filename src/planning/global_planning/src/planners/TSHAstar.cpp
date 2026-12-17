@@ -95,6 +95,10 @@ REGISTER_ENUM_BODY(PathSmoothType,
 void TSHAstar::initParams(const GlobalPlannerParams & params)
 {
     const TSHAstarParams & p = dynamic_cast<const TSHAstarParams &>(params);
+    if (p.map.soft_curvature && (!p.map.continuous_terrain ||
+        !(p.map.recovery_max_curvature > p.sample.path_qp.VEHICLE_KAPPA_MAX &&
+          p.map.recovery_max_curvature <= 3.0 && p.sample.path_qp.WEIGHT_DDL > 0)))
+        throw std::invalid_argument("Soft curvature requires continuous terrain, positive DDL weight and nominal < recovery <= 3");
     params_ = p;
     if (params_.map.continuous_terrain)
     {
@@ -111,6 +115,8 @@ bool TSHAstar::setMap(const cv::Mat & map)
 
 bool TSHAstar::setMap(const cv::Mat & map, const cv::Mat & clearance_costs)
 {
+    init_map_ = init_start_point_ = init_end_point_ = false;
+    start_node_ = end_node_ = nullptr;
     // 保证地图合理
     rows_ = map.rows;
     if (rows_ == 0)
@@ -261,38 +267,41 @@ bool TSHAstar::setMap(const cv::Mat & map, const cv::Mat & clearance_costs)
     return true;
 }
 
+std::string TSHAstar::rejectionReason(double x, double y) const
+{
+    if (!init_map_info_ || !init_map_) return "map_unavailable";
+    const double gx = (x - ori_x_) / res_, gy = (y - ori_y_) / res_;
+    if (!(gx >= 0 && gx < cols_ && gy >= 0 && gy < rows_)) return "outside_map";
+    const cv::Point cell(static_cast<int>(gx), static_cast<int>(gy));
+    if (search_map_[cell.y][cell.x].cost < params_.map.OBSTACLE_THRESHOLD) return {};
+    const double cells = distance_map_.at<float>(cell);
+    const int radius = static_cast<int>(std::ceil(std::min<double>(cells, std::max(rows_, cols_))));
+    bool unknown = false, hard = false;
+    // Inspect only the nearest ring on rejection, including ties.
+    for (int row = std::max(0, cell.y-radius); row <= std::min(rows_-1, cell.y+radius); ++row) {
+        for (int col = std::max(0, cell.x-radius); col <= std::min(cols_-1, cell.x+radius); ++col) {
+            if (std::hypot(col-cell.x, row-cell.y) > cells + 1e-5) continue;
+            const int cost = discrete_map_.at<uchar>(row,col);
+            if (cost == terrain_cost::unknown_unsigned) unknown = true;
+            else if (cost >= params_.map.OBSTACLE_THRESHOLD) hard = true;
+        }
+    }
+    std::ostringstream out;
+    out << "cell=" << cell << " cost=" << int(discrete_map_.at<uchar>(cell))
+        << " nearest=" << (unknown ? (hard ? "unknown+hard" : "unknown") : "hard")
+        << " distance_m=" << cells * res_ << " required_m=" << params_.sample.path_dp.COLLISION_DISTANCE;
+    return out.str();
+}
+
 bool TSHAstar::setStartPoint(const double x, const double y)
 {
-    if (init_map_info_ == false)
-    {
-        std::cout << "设置起点前需设置地图信息！" << '\n';
+    if (!rejectionReason(x, y).empty()) {
         init_start_point_ = false;
+        start_node_ = nullptr;
         return false;
     }
-
-    double x_grid_double = (x - ori_x_) / res_;
-    double y_grid_double = (y - ori_y_) / res_;
-    int x_grid = static_cast<int>(x_grid_double);
-    int y_grid = static_cast<int>(y_grid_double);
-
-    if ((x_grid >= 0 && x_grid < cols_ && y_grid >= 0 && y_grid < rows_) == false)
-    {
-        std::cout << "起点必须设置在地图内部！" << '\n';
-        init_start_point_ = false;
-        return false;
-    }
-
-    if (search_map_[y_grid][x_grid].cost >= params_.map.OBSTACLE_THRESHOLD)
-    {
-        std::cout << "起点必须设置在非障碍物处！" << '\n';
-        init_start_point_ = false;
-        return false;
-    }
-
-    // printf("起点设置成功，位置：(%d, %d)\n", x_grid, y_grid);
-    start_point_.x = x_grid_double;
-    start_point_.y = y_grid_double;
-    start_node_ = &search_map_[y_grid][x_grid];
+    start_point_ = cv::Point2d((x - ori_x_) / res_, (y - ori_y_) / res_);
+    start_node_ = &search_map_[static_cast<int>(start_point_.y)][static_cast<int>(start_point_.x)];
     init_start_point_ = true;
     return true;
 }
@@ -355,36 +364,13 @@ bool TSHAstar::setStartPointYaw(const double yaw)
 
 bool TSHAstar::setEndPoint(const double x, const double y)
 {
-    if (init_map_info_ == false)
-    {
-        std::cout << "设置终点前需设置地图信息！" << '\n';
+    if (!rejectionReason(x, y).empty()) {
         init_end_point_ = false;
+        end_node_ = nullptr;
         return false;
     }
-
-    double x_grid_double = (x - ori_x_) / res_;
-    double y_grid_double = (y - ori_y_) / res_;
-    int x_grid = static_cast<int>(x_grid_double);
-    int y_grid = static_cast<int>(y_grid_double);
-
-    if ((x_grid >= 0 && x_grid < cols_ && y_grid >= 0 && y_grid < rows_) == false)
-    {
-        std::cout << "终点必须设置在地图内部！\n";
-        init_end_point_ = false;
-        return false;
-    }
-
-    if (search_map_[y_grid][x_grid].cost >= params_.map.OBSTACLE_THRESHOLD)
-    {
-        std::cout << "终点必须设置在非障碍物处！\n";
-        init_end_point_ = false;
-        return false;
-    }
-
-    // printf("终点设置成功，位置：(%d, %d)\n", x_grid, y_grid);
-    end_point_.x = x_grid_double;
-    end_point_.y = y_grid_double;
-    end_node_ = &search_map_[y_grid][x_grid];
+    end_point_ = cv::Point2d((x - ori_x_) / res_, (y - ori_y_) / res_);
+    end_node_ = &search_map_[static_cast<int>(end_point_.y)][static_cast<int>(end_point_.x)];
     init_end_point_ = true;
     return true;
 }
@@ -417,22 +403,110 @@ bool TSHAstar::getProcessedMap(cv::Mat & map) const
     return true;
 }
 
+bool TSHAstar::validCurvature(const std::vector<cv::Point2d> & points, double limit)
+{
+    if (points.size() < 3 || !std::isfinite(limit) || limit < 0) return false;
+    for (size_t i = 2; i < points.size(); ++i) {
+        const auto a = points[i-1] - points[i-2];
+        const auto b = points[i] - points[i-1];
+        const double denominator = cv::norm(a) * cv::norm(b) * cv::norm(a + b);
+        if (!(a.dot(b) > 0) || !std::isfinite(denominator) || !(denominator > 1e-10) ||
+            2 * std::abs(a.cross(b)) > limit * denominator)
+            return false;
+    }
+    return true;
+}
+
 bool TSHAstar::getPath(std::vector<cv::Point2d> & path, std::vector<std::vector<cv::Point2d>> & auxiliary_info)
 {
     path.clear();
+    auxiliary_info.clear();
     if (!(init_map_ && init_start_point_ && init_end_point_ && init_map_info_))
     {
         std::cout << "请先设置地图、起点和终点！\n";
         return false;
     }
 
+    const bool retry_corridors = params_.map.continuous_terrain && params_.map.retry_corridors;
+    const bool enabled = retry_corridors || params_.map.soft_curvature;
+    // Original search first. Alternatives add a proximity penalty and bias DP
+    // away from cell boundaries by half a diagonal or just over half a cell.
+    std::vector<Corridor> candidates{{0, 0}};
+    if (retry_corridors)
+        candidates.insert(candidates.end(), {{4, std::sqrt(0.5)}, {4, 0.55}, {1, 0.55}});
+    // Prefer any valid strict corridor over a tight bend. All additional
+    // attempts share the original retry deadline, including the soft QPs.
+    if (params_.map.soft_curvature) {
+        const auto count = candidates.size();
+        for (size_t i = 0; i < count; ++i)
+            candidates.push_back({candidates[i].clearance_weight, candidates[i].buffer_cells, true});
+    }
+    std::vector<cv::Point2d> reserve_path;
+    std::vector<std::vector<cv::Point2d>> reserve_aux;
+    const auto initial_direction = start_node_->direction_to_parent;
+    const auto deadline = std::chrono::steady_clock::now() + std::chrono::milliseconds(200);
+    for (const auto & candidate : candidates) {
+        // A strict linearized QP can produce geometry above the preference
+        // but still inside the recovery cap. Keep it after clearance checks.
+        if (candidate.soft && !reserve_path.empty()) break;
+        const bool retry = candidate.soft || candidate.clearance_weight > 0;
+        if (retry && std::chrono::steady_clock::now() >= deadline) break;
+        // nodesToPath resets the search grid, including its initial heading.
+        start_node_->direction_to_parent = initial_direction;
+        bool retryable = false;
+        if (planCorridor(candidate, deadline, path, auxiliary_info, retryable)) {
+            if (retry && std::chrono::steady_clock::now() >= deadline) {
+                path.clear();
+                auxiliary_info.clear();
+                break;
+            }
+            // The QP bound on l'' + kappa_ref is only a linear approximation.
+            const double cap = candidate.soft ? params_.map.recovery_max_curvature :
+                params_.sample.path_qp.VEHICLE_KAPPA_MAX;
+            if (!enabled || validCurvature(path, cap)) {
+                if (candidate.soft) std::cout << "Soft curvature recovered, cap=" << cap << "\n";
+                if (retry) std::cout << "Corridor recovered weight=" << candidate.clearance_weight
+                    << " buffer_cells=" << candidate.buffer_cells << "\n";
+                return true;
+            }
+            // Without soft QPs only the original strict solution can be
+            // retained. Never relax an alternative or exceed the W2 trial cap.
+            const double reserve_cap = params_.map.soft_curvature ?
+                params_.map.recovery_max_curvature : std::min(1.2, params_.map.recovery_max_curvature);
+            if ((params_.map.soft_curvature || (retry_corridors && !retry)) &&
+                reserve_path.empty() && validCurvature(path, reserve_cap)) {
+                reserve_path.swap(path);
+                reserve_aux.swap(auxiliary_info);
+            } else {
+                std::cout << "Rejected polyline curvature\n";
+            }
+            retryable = true;
+        }
+        path.clear();
+        auxiliary_info.clear();
+        if (!retryable) break;
+    }
+    if (!reserve_path.empty()) {
+        std::cout << "Using clearance-checked path within recovery curvature cap\n";
+        path.swap(reserve_path);
+        auxiliary_info.swap(reserve_aux);
+        return true;
+    }
+    return false;
+}
+
+bool TSHAstar::planCorridor(const Corridor & corridor, std::chrono::steady_clock::time_point deadline,
+                      std::vector<cv::Point2d> & path,
+                           std::vector<std::vector<cv::Point2d>> & auxiliary_info, bool & retryable)
+{
     // 0.初始化helper
     helper_.resetResultInfo();
 
     // 第一大步：搜索过程建立原始参考路径，并进行初步平滑
     // 1.搜索方法规划原始路径
     std::vector<SearchNode *> raw_nodes;
-    if (!generateRawNodes(raw_nodes))
+    retryable = corridor.clearance_weight > 0;
+    if (!generateRawNodes(raw_nodes, corridor.clearance_weight))
     {
         std::cout << "搜索规划失败！目标点不可达！\n";
         resetSearchMap();
@@ -449,6 +523,8 @@ bool TSHAstar::getPath(std::vector<cv::Point2d> & path, std::vector<std::vector<
 
     // 4.完成路径平滑
     std::vector<cv::Point2d> smooth_path;
+    // Smoothing and DP failures are specific to the selected corridor.
+    retryable = true;
     if (!smoothPath(reduced_path, smooth_path) || smooth_path.size() < 7) return false;
     // Search uses cell centers, while the task uses continuous map coordinates.
     // Anchor before reference optimization; never append a goal jump afterward.
@@ -467,14 +543,17 @@ bool TSHAstar::getPath(std::vector<cv::Point2d> & path, std::vector<std::vector<
     // 6.使用dp动态规划开辟凸空间，找到粗解，确定可行域范围
     std::vector<std::pair<double, double>> bounds;
     std::vector<double> sample_s;
-    if (!findPathTunnel(reference_path, bounds, sample_s))
+    if (!findPathTunnel(reference_path, bounds, sample_s, corridor.buffer_cells))
     {
         std::cout << "路径DP失败！\n";
         return false;
     }
 
     // 7. 使用分段加加速度进行平滑，得到最终路径
-    if (!optimizePiecewiseJerkPath(reference_path, bounds, sample_s, path))
+    const double remaining = (corridor.soft || corridor.clearance_weight > 0) ?
+        std::chrono::duration<double>(deadline - std::chrono::steady_clock::now()).count() : 3.0;
+    if (remaining <= 0.0) return false;
+    if (!optimizePiecewiseJerkPath(reference_path, bounds, sample_s, path, retryable, remaining, corridor.soft))
     {
         std::cout << "路径QP失败！\n";
         return false;
@@ -657,7 +736,7 @@ void TSHAstar::resetSearchMap()
     }
 }
 
-bool TSHAstar::generateRawNodes(std::vector<SearchNode *> & raw_nodes)
+bool TSHAstar::generateRawNodes(std::vector<SearchNode *> & raw_nodes, double clearance_weight)
 {
     // 初始节点
     auto start_time = std::chrono::steady_clock::now();
@@ -703,7 +782,13 @@ bool TSHAstar::generateRawNodes(std::vector<SearchNode *> & raw_nodes)
             }
 
             const SearchNode::Direction direction = SearchNode::direction_table[index];
-            const double gi = getG(new_node, direction, this_node->direction_to_parent);
+            double gi = getG(new_node, direction, this_node->direction_to_parent);
+            // Penalize travel near the clearance boundary without editing the costmap.
+            if (clearance_weight > 0) {
+                const double distance = distance_map_.at<float>(new_point) * res_;
+                const double ratio = params_.sample.path_dp.COLLISION_DISTANCE / std::max(distance, 1e-3);
+                gi *= 1.0 + clearance_weight * ratio * ratio;
+            }
             if (new_node->type == SearchNode::NodeType::UNKNOWN)
             {
                 new_node->g = this_node->g + gi;
@@ -1082,16 +1167,22 @@ void TSHAstar::calCostInSampleNodes(std::vector<std::vector<SampleNode>> & sampl
 }
 
 bool TSHAstar::findPathTunnel(const Path::ReferencePath::Ptr & reference_path, std::vector<std::pair<double, double>> & tunnel_bounds,
-                             std::vector<double> & sample_s)
+                             std::vector<double> & sample_s, double buffer_cells)
 {
     // 此处转换后全部都是以栅格为单位，和之前的坐标也保持一致
     const double longitudial_sample_spacing = params_.sample.path_sample.LONGITUDIAL_SAMPLE_SPACING / res_;
-    const double lateral_sample_spacing     = params_.sample.path_sample.LATERAL_SAMPLE_SPACING / res_;
-    const double lateral_sample_range       = params_.sample.path_sample.LATERAL_SAMPLE_RANGE / res_;
-    const double dp_collision_distance      = params_.sample.path_dp.COLLISION_DISTANCE / res_;
-    const double dp_bound_check_interval    = params_.sample.path_dp.BOUND_CHECK_INTERVAL / res_;
+    // Limit the retry lattice width to keep finer sampling bounded.
+    const auto & sample = params_.sample.path_sample;
+    const auto & dp = params_.sample.path_dp;
+    const bool retry = buffer_cells > 0;
+    const double lateral_sample_spacing = retry ? std::min(sample.LATERAL_SAMPLE_SPACING / res_, 0.5)
+                                                : sample.LATERAL_SAMPLE_SPACING / res_;
+    const double lateral_sample_range = (retry ? std::min(sample.LATERAL_SAMPLE_RANGE, 2.0)
+                                               : sample.LATERAL_SAMPLE_RANGE) / res_;
+    const double dp_collision_distance = dp.COLLISION_DISTANCE / res_ + buffer_cells;
+    const double dp_bound_check_interval = retry ? std::min(dp.BOUND_CHECK_INTERVAL / res_, 0.25)
+                                                  : dp.BOUND_CHECK_INTERVAL / res_;
 
-    
     // 1. 沿参考系进行均匀纵向撒点，并记录撒点位置的状态信息
     auto time_t1 = std::chrono::steady_clock::now();
     std::vector<std::vector<SampleNode>> sample_nodes;
@@ -1284,7 +1375,7 @@ bool TSHAstar::findPathTunnel(const Path::ReferencePath::Ptr & reference_path, s
 }
 
 bool TSHAstar::optimizePiecewiseJerkPath(const Path::ReferencePath::Ptr & reference_path, const std::vector<std::pair<double, double>> & bounds,
-                                       const std::vector<double> & sample_s, std::vector<cv::Point2d> & optimized_path)
+                                       const std::vector<double> & sample_s, std::vector<cv::Point2d> & optimized_path, bool & retryable, double time_limit_sec, bool soft)
 {
     // 设置权重等参数
     const std::array<double, 4> lateral_weights   = { params_.sample.path_qp.WEIGHT_L,
@@ -1310,7 +1401,8 @@ bool TSHAstar::optimizePiecewiseJerkPath(const Path::ReferencePath::Ptr & refere
     // 传入求解数据进行求解
     auto start_time = std::chrono::steady_clock::now();
     optimized_path.clear();
-    if (!smoother.Solve(reference_path, bounds, sample_s, { 0.0, 0.0, 0.0 }, { 0.0, 0.0, 0.0 }, optimized_path))
+    if (!smoother.Solve(reference_path, bounds, sample_s, { 0.0, 0.0, 0.0 }, { 0.0, 0.0, 0.0 }, optimized_path, &retryable, time_limit_sec,
+                        soft ? params_.map.recovery_max_curvature * res_ : 0.0))
     {
         return false;
     }
@@ -1318,7 +1410,7 @@ bool TSHAstar::optimizePiecewiseJerkPath(const Path::ReferencePath::Ptr & refere
     // Feasible lateral samples alone do not prove their connecting segments
     // are free. Validate the published polyline in grid coordinates before
     // converting it to map coordinates. Keep the current DP clearance policy;
-    // full footprint/curvature constraints remain separate work.
+    // footprint checks still belong to the local planner.
     const double clearance = params_.sample.path_dp.COLLISION_DISTANCE / res_;
     for (size_t i = 1; i < optimized_path.size(); ++i)
     {
@@ -1331,15 +1423,21 @@ bool TSHAstar::optimizePiecewiseJerkPath(const Path::ReferencePath::Ptr & refere
             return false;
         }
         const int steps = std::max(1, static_cast<int>(std::ceil(length / 0.25)));
+        cv::Point2d previous = from;
         for (int step = 0; step <= steps; ++step)
         {
             const cv::Point2d p = from + (to - from) * (static_cast<double>(step) / steps);
             if (!sample_map_.IsInside(p.x, p.y) ||
-                sample_map_.GetDistance(p.x, p.y) < clearance)
+                sample_map_.GetDistance(p.x, p.y) < clearance ||
+                (params_.map.continuous_terrain && (params_.map.retry_corridors || params_.map.soft_curvature) &&
+                 !sample_map_.ClearCellBox(previous, p, clearance)))
             {
+                if (soft) std::cout << "Soft QP path failed clearance check\n";
+                retryable = true;
                 optimized_path.clear();
                 return false;
             }
+            previous = p;
         }
     }
     auto end_time = std::chrono::steady_clock::now();

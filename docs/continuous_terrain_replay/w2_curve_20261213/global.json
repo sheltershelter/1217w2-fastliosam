@@ -1,0 +1,178 @@
+{
+  "baseline": {
+    "9": {
+      "points": 48,
+      "length_m": 30.824,
+      "grid_m": 1.41421,
+      "interp_m": 1.5123,
+      "peak_k": 0.40009
+    },
+    "10": {
+      "points": 39,
+      "length_m": 24.698,
+      "grid_m": 2.43311,
+      "interp_m": 2.52474,
+      "peak_k": 0.76329
+    },
+    "13": {
+      "points": 23,
+      "length_m": 10.7687,
+      "grid_m": 3.2249,
+      "interp_m": 3.16311,
+      "peak_k": 0.023608
+    },
+    "14": {
+      "points": 29,
+      "length_m": 14.1856,
+      "grid_m": 1.07703,
+      "interp_m": 1.0273,
+      "peak_k": 0.047763
+    },
+    "15": {
+      "points": 17,
+      "length_m": 7.8505,
+      "grid_m": 1.4,
+      "interp_m": 1.31385,
+      "peak_k": 0.076249
+    }
+  },
+  "soft": {
+    "9": {
+      "points": 48,
+      "length_m": 30.824,
+      "grid_m": 1.41421,
+      "interp_m": 1.5123,
+      "peak_k": 0.40009
+    },
+    "10": {
+      "points": 39,
+      "length_m": 24.698,
+      "grid_m": 2.43311,
+      "interp_m": 2.52474,
+      "peak_k": 0.76329
+    },
+    "13": {
+      "points": 23,
+      "length_m": 10.7687,
+      "grid_m": 3.2249,
+      "interp_m": 3.16311,
+      "peak_k": 0.023608
+    },
+    "14": {
+      "points": 29,
+      "length_m": 14.1856,
+      "grid_m": 1.07703,
+      "interp_m": 1.0273,
+      "peak_k": 0.047763
+    },
+    "15": {
+      "points": 17,
+      "length_m": 7.8505,
+      "grid_m": 1.4,
+      "interp_m": 1.31385,
+      "peak_k": 0.076249
+    }
+  },
+  "corridor": {
+    "9": {
+      "points": 48,
+      "length_m": 30.824,
+      "grid_m": 1.41421,
+      "interp_m": 1.5123,
+      "peak_k": 0.40009
+    },
+    "10": {
+      "points": 40,
+      "length_m": 19.3637,
+      "grid_m": 1.0,
+      "interp_m": 1.06468,
+      "peak_k": 0.080352
+    },
+    "11": {
+      "points": 41,
+      "length_m": 20.7574,
+      "grid_m": 0.72111,
+      "interp_m": 0.77025,
+      "peak_k": 0.444759
+    },
+    "12": {
+      "points": 46,
+      "length_m": 24.3091,
+      "grid_m": 0.72111,
+      "interp_m": 0.76467,
+      "peak_k": 0.448985
+    },
+    "13": {
+      "points": 23,
+      "length_m": 10.7687,
+      "grid_m": 3.2249,
+      "interp_m": 3.16311,
+      "peak_k": 0.023608
+    },
+    "14": {
+      "points": 29,
+      "length_m": 14.1856,
+      "grid_m": 1.07703,
+      "interp_m": 1.0273,
+      "peak_k": 0.047763
+    },
+    "15": {
+      "points": 17,
+      "length_m": 7.8505,
+      "grid_m": 1.4,
+      "interp_m": 1.31385,
+      "peak_k": 0.076249
+    }
+  },
+  "both": {
+    "9": {
+      "points": 48,
+      "length_m": 30.824,
+      "grid_m": 1.41421,
+      "interp_m": 1.5123,
+      "peak_k": 0.40009
+    },
+    "10": {
+      "points": 40,
+      "length_m": 19.3637,
+      "grid_m": 1.0,
+      "interp_m": 1.06468,
+      "peak_k": 0.080352
+    },
+    "11": {
+      "points": 41,
+      "length_m": 20.7574,
+      "grid_m": 0.72111,
+      "interp_m": 0.77025,
+      "peak_k": 0.444759
+    },
+    "12": {
+      "points": 46,
+      "length_m": 24.3091,
+      "grid_m": 0.72111,
+      "interp_m": 0.76467,
+      "peak_k": 0.448985
+    },
+    "13": {
+      "points": 23,
+      "length_m": 10.7687,
+      "grid_m": 3.2249,
+      "interp_m": 3.16311,
+      "peak_k": 0.023608
+    },
+    "14": {
+      "points": 29,
+      "length_m": 14.1856,
+      "grid_m": 1.07703,
+      "interp_m": 1.0273,
+      "peak_k": 0.047763
+    },
+    "15": {
+      "points": 17,
+      "length_m": 7.8505,
+      "grid_m": 1.4,
+      "interp_m": 1.31385,
+      "peak_k": 0.076249
+    }
+  }
+}

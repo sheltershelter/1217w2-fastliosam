@@ -1,0 +1,26 @@
+frames 3368 842 removed 75088 cells 12409
+reproduced 2733804
+margin suppresses pos 111
+no_positive_margin newHard lostHard softUp softDown routeHard% 2 0 0 0 2.0335 changedGrid 1
+no_rough_margin newHard lostHard softUp softDown routeHard% 0 0 50805 0 2.0335 changedGrid 50805
+neither_margin newHard lostHard softUp softDown routeHard% 2 0 50804 0 2.0335 changedGrid 50805
+without_vertical newHard lostHard softUp softDown routeHard% 0 0 0 0 2.0335 changedGrid 0
+without_far newHard lostHard softUp softDown routeHard% 0 20486 0 0 2.0335 changedGrid 33351
+duplicate pos+neg 280 far/vertical overlap 10800
+exclude heldout rows 18788 cells 11455
+excluded potential lows 17
+restore_negative_votes newHard lostHard softUp softDown routeHard% 0 0 0 0 2.0335 changedGrid 0
+restore_all_votes_fixed_ground newHard lostHard softUp softDown routeHard% 18 0 0 0 3.394 changedGrid 64
+filtered heldout 115643 676 15 12
+unfiltered heldout 115644 707 42 12
+no_25pct_pos newHard lostHard softUp softDown routeHard% 1009 0 0 0 9.0148 changedGrid 2726
+no_3frames_pos newHard lostHard softUp softDown routeHard% 9 0 0 0 2.0335 changedGrid 28
+near weighted pass min n 3 positive sample insufficient 1139
+same map two clearance True
+walls pos without/with vertical 875 926 unique positive 174
+vertical overlap previously steep 173 negative 148
+pos_denominator_eligible_only newHard lostHard softUp softDown routeHard% 14 0 0 0 2.1051 changedGrid 31
+positive difference 46
+25pct excluded where test also sees positive 3
+clearance mask differences
+2353 0

@@ -1,0 +1,46 @@
+{
+  "bag": "/home/shelter/data/bags/w2_p1_20261211_1513",
+  "open_loop": true,
+  "old_0.25": {
+    "tracking_samples": 1010,
+    "cmd_v_p50_p90_max": [
+      0.4422111085,
+      0.562305192,
+      0.591836751
+    ],
+    "cmd_v_gt_0_40_count": 590,
+    "effective_cap_at_0_4_count": 142,
+    "alignment_samples": 0,
+    "states": {
+      "WAITING": 392,
+      "BLOCKED": 662,
+      "TRACKING": 1060,
+      "REACHED": 116
+    },
+    "shutdown": [
+      0,
+      0
+    ]
+  },
+  "new_0.50": {
+    "tracking_samples": 1016,
+    "cmd_v_p50_p90_max": [
+      0.46088983549999996,
+      0.5597156335,
+      0.591836751
+    ],
+    "cmd_v_gt_0_40_count": 652,
+    "effective_cap_at_0_4_count": 74,
+    "alignment_samples": 0,
+    "states": {
+      "WAITING": 393,
+      "BLOCKED": 661,
+      "TRACKING": 1067,
+      "REACHED": 118
+    },
+    "shutdown": [
+      0,
+      0
+    ]
+  }
+}

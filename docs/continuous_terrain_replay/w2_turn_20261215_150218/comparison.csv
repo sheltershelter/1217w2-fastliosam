@@ -1,0 +1,16 @@
+bag,goal,sample_type,n,pass20,pass_without_ratio
+150218,2,authorized,41,41,41
+150218,6,authorized,30,30,30
+150218,6,logged,1,0,1
+150218,7,logged,4,0,4
+150218,7,map_snapshot,72,0,72
+150218,8,logged,4,0,4
+150218,8,map_snapshot,90,0,90
+151323,1,authorized,37,37,37
+151323,2,logged,6,0,6
+151323,2,map_snapshot,117,0,117
+151323,3,logged,3,0,3
+151323,3,map_snapshot,64,0,64
+151545,1,logged,2,0,2
+151545,1,map_snapshot,94,0,94
+151545,2,map_snapshot,38,0,38

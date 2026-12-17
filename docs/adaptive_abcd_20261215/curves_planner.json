@@ -1,0 +1,66 @@
+{
+  "A": {
+    "status": {
+      "ok": 532,
+      "empty": 14
+    },
+    "n": 546,
+    "candidate_total": 6104,
+    "changed": 0,
+    "candidate_changes": 0,
+    "speed_changes": 0,
+    "path_changes": 0,
+    "jump_n": 525,
+    "jump95": 0.5918,
+    "solver95": 3.561,
+    "path_length": 15.629
+  },
+  "B": {
+    "status": {
+      "ok": 532,
+      "empty": 14
+    },
+    "n": 546,
+    "candidate_total": 6104,
+    "changed": 0,
+    "candidate_changes": 0,
+    "speed_changes": 0,
+    "path_changes": 0,
+    "jump_n": 525,
+    "jump95": 0.5918,
+    "solver95": 3.385,
+    "path_length": 17.494
+  },
+  "C": {
+    "status": {
+      "ok": 532,
+      "empty": 14
+    },
+    "n": 546,
+    "candidate_total": 6104,
+    "changed": 0,
+    "candidate_changes": 0,
+    "speed_changes": 0,
+    "path_changes": 10,
+    "jump_n": 525,
+    "jump95": 0.5918,
+    "solver95": 3.253,
+    "path_length": 15.471
+  },
+  "D": {
+    "status": {
+      "ok": 532,
+      "empty": 14
+    },
+    "n": 546,
+    "candidate_total": 6104,
+    "changed": 0,
+    "candidate_changes": 0,
+    "speed_changes": 0,
+    "path_changes": 0,
+    "jump_n": 525,
+    "jump95": 0.5918,
+    "solver95": 3.378,
+    "path_length": 15.629
+  }
+}
